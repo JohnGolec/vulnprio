@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import httpx
@@ -15,6 +16,7 @@ from vulnprio.cli import EXIT_ERROR, EXIT_OK, EXIT_TIER1_FOUND, app
 from vulnprio.report.json_out import json_schema_text
 
 runner = CliRunner()
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
 
 
 def test_version() -> None:
@@ -26,8 +28,10 @@ def test_version() -> None:
 def test_scan_help_lists_all_options() -> None:
     result = runner.invoke(app, ["scan", "--help"])
     assert result.exit_code == 0
+    # Rich forces color when it detects CI (GITHUB_ACTIONS), splitting "--top" with ANSI codes.
+    plain = ANSI_ESCAPE.sub("", result.output)
     for option in ("--top", "--format", "--out", "--no-llm", "--config", "--refresh", "--verbose"):
-        assert option in result.output
+        assert option in plain
 
 
 def test_scan_missing_file_is_usage_error(tmp_path: Path) -> None:
