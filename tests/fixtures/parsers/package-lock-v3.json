@@ -1,0 +1,19 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {"name": "demo", "version": "1.0.0", "dependencies": {"lodash": "^4.17.20"}},
+    "node_modules/lodash": {"version": "4.17.20", "resolved": "https://registry.npmjs.org/lodash/-/lodash-4.17.20.tgz"},
+    "node_modules/@babel/core": {"version": "7.20.0"},
+    "node_modules/@babel/core/node_modules/semver": {"version": "6.3.0"},
+    "node_modules/semver": {"version": "7.5.1"},
+    "node_modules/other/node_modules/lodash": {"version": "4.17.20"},
+    "node_modules/my-alias": {"name": "minimist", "version": "1.2.5"},
+    "node_modules/workspace-a": {"resolved": "packages/a", "link": true},
+    "packages/a": {"name": "workspace-a", "version": "0.0.1"},
+    "node_modules/gitdep": {"version": "git+ssh://git@github.com/x/y.git#abc"},
+    "node_modules/noversion": {}
+  }
+}

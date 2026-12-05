@@ -1,0 +1,10 @@
+# Intentionally outdated versions with known vulnerabilities, used to demonstrate vulnprio.
+# Do not install or deploy this project.
+flask==2.0.0
+requests==2.25.0
+urllib3==1.26.5
+Jinja2==2.11.2
+PyYAML==5.3.1
+Django==3.2.0
+pillow==8.0.0
+langflow==1.2.0

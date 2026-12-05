@@ -1,0 +1,18 @@
+# Sample requirements file
+--index-url https://pypi.org/simple
+-r base.txt
+requests==2.31.0
+Django==3.2.0  # trailing comment
+PyYAML === 5.3.1
+urllib3[socks]==1.26.5 ; python_version >= "3.8"
+cryptography==41.0.0 \
+    --hash=sha256:aaaa \
+    --hash=sha256:bbbb
+flask>=2.0
+numpy
+pandas==2.*
+-e git+https://github.com/example/proj.git#egg=proj
+mylib @ https://example.com/mylib-1.0.tar.gz
+requests==2.31.0
+zope.interface==5.4.0
+!!!garbage

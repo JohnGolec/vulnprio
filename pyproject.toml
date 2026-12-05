@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vulnprio"
+version = "0.1.0"
+description = "Rank SBOM vulnerabilities by real-world exploit risk and explain the top findings."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "John" }]
+dependencies = [
+    "typer==0.29.3",
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+    "packageurl-python==0.17.6",
+    "cvss==3.6",
+    "anthropic==2.17.0",
+    "packaging==26.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "respx==0.23.1",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+    "pip-audit==2.10.1",
+]
+
+[project.scripts]
+vulnprio = "vulnprio.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["vulnprio*"]
+
+[tool.setuptools.package-data]
+vulnprio = ["py.typed"]
+
+# --- Lint and format ---------------------------------------------------------
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes
+    "I",       # isort
+    "B",       # bugbear
+    "UP",      # pyupgrade
+    "S",       # bandit (security)
+    "SIM",     # simplify
+    "PT",      # pytest style
+    "RUF",     # ruff-specific
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # asserts; fake tokens are not secrets
+
+# --- Types -------------------------------------------------------------------
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["vulnprio", "tests"]
+
+[[tool.mypy.overrides]]
+# These libraries ship without type hints.
+module = ["cvss", "cvss.*", "respx", "respx.*"]
+ignore_missing_imports = true
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+# --- Tests -------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"

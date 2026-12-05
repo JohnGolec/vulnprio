@@ -1,0 +1,40 @@
+# VulnPrioritizer configuration.
+# Every value here is also the built-in default, so this file is only needed
+# when you want to change something. Pass it with: vulnprio scan FILE --config config.toml
+
+[scoring]
+# Tier 1 (Fix now): the CVE is in the CISA KEV catalog. No threshold.
+# Tier 2 (Fix soon): EPSS probability >= this value, OR EPSS percentile >= the next value.
+epss_probability_threshold = 0.10
+epss_percentile_threshold = 0.95
+# Tier 3 (Plan): CVSS base score >= this value.
+cvss_threshold = 7.0
+# Tier 4 (Monitor): everything else.
+
+[llm]
+# Advisory text is untrusted; it is cut to this many characters before it reaches the model.
+max_advisory_chars = 1000
+# Model reasoning effort: low, medium, high, xhigh or max. The model is set with VULNPRIO_MODEL.
+effort = "medium"
+timeout_seconds = 120.0
+# SDK retries for rate limits, overload and network errors (separate from the JSON retry).
+max_retries = 2
+# Output budget per request; adaptive thinking draws from it too.
+max_tokens = 16000
+# Findings sent to the model in one request.
+max_findings_per_request = 10
+
+[http]
+timeout_seconds = 20.0
+max_retries = 3
+backoff_base_seconds = 0.5
+# Maximum number of HTTP requests in flight at once (for example, OSV detail fetches).
+concurrency = 10
+
+[cache]
+# Relative paths resolve against the current working directory.
+dir = ".vulnprio-cache"
+ttl_hours = 24
+
+[input]
+max_file_mb = 50

@@ -1,0 +1,596 @@
+{
+  "$defs": {
+    "ExplanationStats": {
+      "additionalProperties": false,
+      "description": "How the guardrails behaved, for the report and the log.",
+      "properties": {
+        "fell_back": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Fell Back",
+          "type": "integer"
+        },
+        "llm_enabled": {
+          "title": "Llm Enabled",
+          "type": "boolean"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "rejected": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Rejected",
+          "type": "integer"
+        },
+        "requested": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Requested",
+          "type": "integer"
+        },
+        "retried": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Retried",
+          "type": "integer"
+        },
+        "validated": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Validated",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "llm_enabled"
+      ],
+      "title": "ExplanationStats",
+      "type": "object"
+    },
+    "ReportExplanation": {
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "recommended_action": {
+          "title": "Recommended Action",
+          "type": "string"
+        },
+        "source": {
+          "description": "\"llm\" (validated model output) or \"template\"",
+          "title": "Source",
+          "type": "string"
+        },
+        "why_it_matters": {
+          "title": "Why It Matters",
+          "type": "string"
+        }
+      },
+      "required": [
+        "why_it_matters",
+        "recommended_action",
+        "source"
+      ],
+      "title": "ReportExplanation",
+      "type": "object"
+    },
+    "ReportFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "advisory_complete": {
+          "title": "Advisory Complete",
+          "type": "boolean"
+        },
+        "advisory_id": {
+          "title": "Advisory Id",
+          "type": "string"
+        },
+        "advisory_url": {
+          "title": "Advisory Url",
+          "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "cve_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cve Id"
+        },
+        "cvss_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cvss Score"
+        },
+        "cvss_severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cvss Severity"
+        },
+        "cvss_vector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cvss Vector"
+        },
+        "cvss_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cvss Version"
+        },
+        "ecosystem": {
+          "title": "Ecosystem",
+          "type": "string"
+        },
+        "epss": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Epss"
+        },
+        "epss_percentile": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Epss Percentile"
+        },
+        "epss_state": {
+          "title": "Epss State",
+          "type": "string"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportExplanation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Present for the top findings only"
+        },
+        "fix_available": {
+          "title": "Fix Available",
+          "type": "boolean"
+        },
+        "fixed_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null when no fix is available",
+          "title": "Fixed Version"
+        },
+        "installed_version": {
+          "title": "Installed Version",
+          "type": "string"
+        },
+        "kev": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null when there is no CVE or KEV was unavailable",
+          "title": "Kev"
+        },
+        "kev_date_added": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kev Date Added"
+        },
+        "kev_ransomware_use": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kev Ransomware Use"
+        },
+        "kev_state": {
+          "title": "Kev State",
+          "type": "string"
+        },
+        "package": {
+          "title": "Package",
+          "type": "string"
+        },
+        "purl": {
+          "title": "Purl",
+          "type": "string"
+        },
+        "rank": {
+          "title": "Rank",
+          "type": "integer"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "rule": {
+          "description": "kev, epss_probability, epss_percentile, cvss or default",
+          "title": "Rule",
+          "type": "string"
+        },
+        "summary": {
+          "description": "Third-party advisory text; treat as untrusted",
+          "title": "Summary",
+          "type": "string"
+        },
+        "tier": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Tier",
+          "type": "integer"
+        },
+        "tier_label": {
+          "title": "Tier Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rank",
+        "tier",
+        "tier_label",
+        "rule",
+        "reason",
+        "caveats",
+        "package",
+        "ecosystem",
+        "installed_version",
+        "purl",
+        "advisory_id",
+        "cve_id",
+        "aliases",
+        "summary",
+        "advisory_url",
+        "advisory_complete",
+        "kev",
+        "kev_state",
+        "kev_date_added",
+        "kev_ransomware_use",
+        "epss",
+        "epss_percentile",
+        "epss_state",
+        "cvss_score",
+        "cvss_version",
+        "cvss_severity",
+        "cvss_vector",
+        "fixed_version",
+        "fix_available"
+      ],
+      "title": "ReportFinding",
+      "type": "object"
+    },
+    "ReportSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "components_scanned": {
+          "title": "Components Scanned",
+          "type": "integer"
+        },
+        "components_skipped": {
+          "title": "Components Skipped",
+          "type": "integer"
+        },
+        "duplicates_removed": {
+          "title": "Duplicates Removed",
+          "type": "integer"
+        },
+        "explanations": {
+          "$ref": "#/$defs/ExplanationStats"
+        },
+        "findings_with_fix": {
+          "title": "Findings With Fix",
+          "type": "integer"
+        },
+        "input_file": {
+          "description": "File name only, never the full path",
+          "title": "Input File",
+          "type": "string"
+        },
+        "input_format": {
+          "title": "Input Format",
+          "type": "string"
+        },
+        "lookup_failed_components": {
+          "description": "Components OSV could not be queried for (first 50)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Lookup Failed Components",
+          "type": "array"
+        },
+        "skipped_reasons": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Skipped Reasons",
+          "type": "object"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceStatus"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "thresholds": {
+          "$ref": "#/$defs/ScoringConfig"
+        },
+        "tier1_check_complete": {
+          "description": "False when OSV or KEV data is missing, so tier 1 could be undercounted",
+          "title": "Tier1 Check Complete",
+          "type": "boolean"
+        },
+        "tiers": {
+          "items": {
+            "$ref": "#/$defs/TierCount"
+          },
+          "title": "Tiers",
+          "type": "array"
+        },
+        "total_findings": {
+          "title": "Total Findings",
+          "type": "integer"
+        },
+        "unavailable_sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unavailable Sources",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "input_file",
+        "input_format",
+        "components_scanned",
+        "components_skipped",
+        "skipped_reasons",
+        "duplicates_removed",
+        "total_findings",
+        "tiers",
+        "findings_with_fix",
+        "sources",
+        "unavailable_sources",
+        "lookup_failed_components",
+        "tier1_check_complete",
+        "thresholds",
+        "explanations",
+        "warnings"
+      ],
+      "title": "ReportSummary",
+      "type": "object"
+    },
+    "ScoringConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "cvss_threshold": {
+          "default": 7.0,
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Cvss Threshold",
+          "type": "number"
+        },
+        "epss_percentile_threshold": {
+          "default": 0.95,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Epss Percentile Threshold",
+          "type": "number"
+        },
+        "epss_probability_threshold": {
+          "default": 0.1,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Epss Probability Threshold",
+          "type": "number"
+        }
+      },
+      "title": "ScoringConfig",
+      "type": "object"
+    },
+    "SourceStatus": {
+      "additionalProperties": false,
+      "description": "Whether a data source could be used in this run, and how fresh its data is.",
+      "properties": {
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "default": "",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "available"
+      ],
+      "title": "SourceStatus",
+      "type": "object"
+    },
+    "TierCount": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "tier": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Tier",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tier",
+        "label",
+        "count"
+      ],
+      "title": "TierCount",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "other_findings": {
+      "items": {
+        "$ref": "#/$defs/ReportFinding"
+      },
+      "title": "Other Findings",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "summary": {
+      "$ref": "#/$defs/ReportSummary"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "top_findings": {
+      "items": {
+        "$ref": "#/$defs/ReportFinding"
+      },
+      "title": "Top Findings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "tool_version",
+    "generated_at",
+    "summary",
+    "top_findings",
+    "other_findings"
+  ],
+  "title": "vulnprio report",
+  "type": "object"
+}

@@ -1,0 +1,28 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "demo",
+  "packages": [
+    {"name": "demo", "SPDXID": "SPDXRef-root", "versionInfo": "NOASSERTION"},
+    {
+      "name": "lodash", "SPDXID": "SPDXRef-lodash", "versionInfo": "4.17.20",
+      "externalRefs": [
+        {"referenceCategory": "SECURITY", "referenceType": "cpe23Type", "referenceLocator": "cpe:2.3:a:lodash:lodash:4.17.20:*:*:*:*:*:*:*"},
+        {"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:npm/lodash@4.17.20"}
+      ]
+    },
+    {
+      "name": "PyYAML", "SPDXID": "SPDXRef-pyyaml", "versionInfo": "5.3.1",
+      "externalRefs": [{"referenceCategory": "PACKAGE_MANAGER", "referenceType": "purl", "referenceLocator": "pkg:pypi/PyYAML"}]
+    },
+    {
+      "name": "mystery", "SPDXID": "SPDXRef-mystery", "versionInfo": "NOASSERTION",
+      "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:pypi/mystery"}]
+    },
+    {
+      "name": "bad", "SPDXID": "SPDXRef-bad", "versionInfo": "1.0",
+      "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "not-a-purl"}]
+    }
+  ]
+}
