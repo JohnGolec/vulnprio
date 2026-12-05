@@ -1,6 +1,9 @@
 # Constraints that pin transitive dependencies for CI. Regenerate after changing pyproject.toml
 # by reinstalling into a fresh venv and replacing everything below this header with:
 #   pip freeze --exclude-editable
+# Kept by hand (pip freeze omits it): Python 3.11 ships setuptools 65.5.0, which has known
+# vulnerabilities, so CI upgrades it to this version, the same one pyproject.toml builds with.
+setuptools==84.2.1
 annotated-doc==0.0.7
 annotated-types==0.8.0
 anthropic==2.17.0
