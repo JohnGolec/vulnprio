@@ -14,7 +14,7 @@ and its output is checked against the data before it reaches the report.
 Requires Python 3.11 or later.
 
 ```sh
-git clone <this repo> && cd vuln-prioritizer
+git clone <this repo> && cd vulnprio
 python3 -m venv .venv && source .venv/bin/activate
 pip install -c requirements-lock.txt -e .
 
