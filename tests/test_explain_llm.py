@@ -18,6 +18,7 @@ from vulnprio.explain import (
     ExplanationSource,
     ExplanationStats,
     LLMError,
+    LLMExplanation,
     LLMReply,
     build_user_message,
     explain_findings,
@@ -160,7 +161,6 @@ def test_repeated_id_is_rejected() -> None:
 def test_version_check(action: str, ok: bool) -> None:
     ranked = rank_one(finding("CVE-2026-0001", cvss=9.0, fixed="2.0.0"))
     item = {**good(ranked), "recommended_action": action}
-    from vulnprio.explain import LLMExplanation
 
     assert (fact_check(LLMExplanation.model_validate(item), ranked) is None) is ok
 
@@ -171,6 +171,24 @@ def test_versions_named() -> None:
     assert versions_named("See CVE-2021-44228 and GHSA-jfh8-c2jp-5v3q.") == []
 
 
+def test_versions_named_keeps_prerelease_suffixes() -> None:
+    # Found by the explanation eval: "1.10.1.rc0" used to be read as "1.10.1", so a
+    # correct recommendation of a pre-release fix was rejected by the fact check.
+    assert versions_named("Upgrade to 1.10.1.rc0.") == ["1.10.1.rc0"]
+    assert versions_named("then 1.10.1rc0, or 2.0.0-rc.1") == ["1.10.1rc0", "2.0.0-rc.1"]
+    assert versions_named("from 1.2.0 to 1.3.0.") == ["1.2.0", "1.3.0"]
+
+
+def test_prerelease_fix_recommendation_passes_fact_check() -> None:
+    ranked = rank_one(finding(fixed="2.0.0-rc.1"))
+    item = LLMExplanation(
+        cve_id="CVE-2026-0001",
+        why_it_matters="x",
+        recommended_action="Upgrade to the first stable release after 2.0.0-rc.1.",
+    )
+    assert fact_check(item, ranked) is None
+
+
 def test_go_v_prefix_accepted_both_ways() -> None:
     base = finding("CVE-2021-38561", cvss=7.5)
     component = Component(
@@ -178,7 +196,6 @@ def test_go_v_prefix_accepted_both_ways() -> None:
     )
     match = base.match.model_copy(update={"component": component, "fixed_version": "0.3.7"})
     ranked = rank_one(base.model_copy(update={"match": match}))
-    from vulnprio.explain import LLMExplanation
 
     for action in ("Upgrade to v0.3.7.", "Upgrade to 0.3.7."):
         item = LLMExplanation(
@@ -325,8 +342,25 @@ def test_input_is_structured_json_from_tool_data() -> None:
     assert item["cvss"]["base_score"] == 5.0
     assert set(item) == {
         "cve_id", "advisory_id", "package", "ecosystem", "installed_version", "fixed_version",
-        "tier", "tier_label", "tier_reason", "kev", "epss", "cvss", "advisory_text",
+        "fixed_version_is_prerelease", "tier", "tier_label", "tier_reason", "kev", "epss",
+        "cvss", "advisory_text",
     }  # fmt: skip
+
+
+def test_epss_is_sent_as_the_report_shows_it() -> None:
+    ranked = rank_one(finding(epss=0.99992, percentile=0.99985))
+    message = build_user_message([ranked], CONFIG.max_advisory_chars)
+    epss = json.loads(message[message.index("{") :])["findings"][0]["epss"]
+    assert epss == {"status": "present", "probability_next_30_days": "0.99",
+                    "percentile": "99.9th"}  # fmt: skip
+
+
+def test_prerelease_fix_is_flagged() -> None:
+    ranked = rank_one(finding(fixed="2.0.0-rc.1"))
+    message = build_user_message([ranked], CONFIG.max_advisory_chars)
+    item = json.loads(message[message.index("{") :])["findings"][0]
+    assert item["fixed_version"] == "2.0.0-rc.1"
+    assert item["fixed_version_is_prerelease"] is True
 
 
 def test_advisory_text_is_delimited_and_cannot_close_the_delimiter() -> None:

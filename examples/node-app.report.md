@@ -1,6 +1,6 @@
 # Vulnerability report: node-app.spdx.json
 
-Generated 2026-12-04 20:43 UTC by vulnprio 0.1.0 from SPDX JSON input.
+Generated 2026-12-09 18:13 UTC by vulnprio 0.1.0 from SPDX JSON input.
 
 ## Summary
 
@@ -13,8 +13,8 @@ Generated 2026-12-04 20:43 UTC by vulnprio 0.1.0 from SPDX JSON input.
 | Source | Status | As of | Version | Notes |
 |---|---|---|---|---|
 | OSV.dev | ok | 2026-12-04 20:42 UTC |  |  |
-| FIRST EPSS | ok | 2026-12-04 20:42 UTC | scores dated 2026-12-04 |  |
-| CISA KEV | ok | 2026-12-04 20:42 UTC | catalog 2026.12.04 |  |
+| FIRST EPSS | ok | 2026-12-09 17:45 UTC | scores dated 2026-12-09 |  |
+| CISA KEV | ok | 2026-12-09 17:04 UTC | catalog 2026.12.08 |  |
 
 ## Top findings
 
@@ -28,7 +28,7 @@ Generated 2026-12-04 20:43 UTC by vulnprio 0.1.0 from SPDX JSON input.
 | 6 | 3 Plan | minimist | 1.2.5 | CVE-2021-44906 | no | 0.04 (91st) | 9.8 (v3.1) | 1.2.6 | CVSS 9.8 (Critical, v3.1) |
 | 7 | 3 Plan | lodash | 4.17.20 | CVE-2026-4800 | no | 0.03 (88th) | 8.1 (v3.1) | 4.18.0 | CVSS 8.1 (High, v3.1) |
 | 8 | 3 Plan | axios | 0.21.1 | CVE-2026-25639 | no | 0.02 (86th) | 7.5 (v3.1) | 0.30.3 | CVSS 7.5 (High, v3.1) |
-| 9 | 3 Plan | node-fetch | 2.6.0 | CVE-2022-0235 | no | 0.01 (78th) | 8.8 (v3.0) | 2.6.7 | CVSS 8.8 (High, v3.0) |
+| 9 | 3 Plan | node-fetch | 2.6.0 | CVE-2022-0235 | no | 0.01 (79th) | 8.8 (v3.0) | 2.6.7 | CVSS 8.8 (High, v3.0) |
 | 10 | 3 Plan | body-parser | 1.19.0 | CVE-2024-45590 | no | 0.0095 (62nd) | 7.5 (v3.1) | 1.20.3 | CVSS 7.5 (High, v3.1) |
 
 ## Explanations
@@ -117,29 +117,29 @@ _Template text (LLM disabled with --no-llm)_ · Advisory: GHSA-qwcr-r2fm-qrc7 <h
 
 | # | Tier | Package | Installed | Vulnerability | KEV | EPSS (pctl) | CVSS | Fixed in |
 |---|---|---|---|---|---|---|---|---|
-| 11 | 3 Plan | path-to-regexp | 0.1.7 | CVE-2024-45296 | no | 0.0093 (61st) | 7.5 (v3.1) | 0.1.13 |
-| 12 | 3 Plan | axios | 0.21.1 | CVE-2026-42033 | no | 0.0089 (60th) | 7.4 (v3.1) | 0.31.1 |
+| 11 | 3 Plan | path-to-regexp | 0.1.7 | CVE-2024-45296 | no | 0.0093 (62nd) | 7.5 (v3.1) | 0.1.13 |
+| 12 | 3 Plan | axios | 0.21.1 | CVE-2026-42033 | no | 0.0089 (61st) | 7.4 (v3.1) | 0.31.1 |
 | 13 | 3 Plan | axios | 0.21.1 | CVE-2026-44495 | no | 0.0085 (59th) | 7.0 (v3.1) | 0.31.1 |
-| 14 | 3 Plan | axios | 0.21.1 | CVE-2026-42039 | no | 0.0080 (57th) | 7.5 (v3.1) | 0.31.1 |
+| 14 | 3 Plan | axios | 0.21.1 | CVE-2026-42039 | no | 0.0080 (58th) | 7.5 (v3.1) | 0.31.1 |
 | 15 | 3 Plan | axios | 0.21.1 | CVE-2025-27152 | no | 0.0079 (57th) | 7.7 (v4.0) | 0.30.0 |
 | 16 | 3 Plan | path-to-regexp | 0.1.7 | CVE-2024-52798 | no | 0.0078 (57th) | 7.5 (v3.1) | 0.1.12 |
 | 17 | 3 Plan | axios | 0.21.1 | CVE-2026-42043 | no | 0.0072 (55th) | 7.2 (v3.1) | 0.31.1 |
 | 18 | 3 Plan | axios | 0.21.1 | CVE-2026-44487 | no | 0.0068 (54th) | 8.2 (v4.0) | 0.32.0 |
-| 19 | 3 Plan | axios | 0.21.1 | CVE-2026-44486 | no | 0.0055 (47th) | 7.5 (v3.1) | 0.32.0 |
-| 20 | 3 Plan | jsonwebtoken | 8.5.1 | CVE-2022-23539 | no | 0.0053 (46th) | 8.1 (v3.1) | 9.0.0 |
-| 21 | 3 Plan | body-parser | 1.19.0 | CVE-2026-111181 | no | 0.0047 (42nd) | 7.5 (v3.1) | 1.20.9 |
+| 19 | 3 Plan | body-parser | 1.19.0 | CVE-2026-111181 | no | 0.0055 (47th) | 7.5 (v3.1) | 1.20.9 |
+| 20 | 3 Plan | axios | 0.21.1 | CVE-2026-44486 | no | 0.0055 (47th) | 7.5 (v3.1) | 0.32.0 |
+| 21 | 3 Plan | jsonwebtoken | 8.5.1 | CVE-2022-23539 | no | 0.0053 (46th) | 8.1 (v3.1) | 9.0.0 |
 | 22 | 3 Plan | axios | 0.21.1 | CVE-2026-42035 | no | 0.0041 (38th) | 7.4 (v3.1) | 0.31.1 |
 | 23 | 4 Monitor | lodash | 4.17.20 | CVE-2020-28500 | no | 0.07 (94th) | 5.3 (v3.1) | 4.17.21 |
-| 24 | 4 Monitor | axios | 0.21.1 | CVE-2026-40175 | no | 0.02 (81st) | 4.8 (v3.1) | 0.31.0 |
+| 24 | 4 Monitor | axios | 0.21.1 | CVE-2026-40175 | no | 0.02 (83rd) | 4.8 (v3.1) | 0.31.0 |
 | 25 | 4 Monitor | lodash | 4.17.20 | CVE-2025-13465 | no | 0.01 (79th) | 6.5 (v3.1) | 4.17.23 |
-| 26 | 4 Monitor | node-fetch | 2.6.0 | CVE-2020-15168 | no | 0.01 (77th) | 2.6 (v3.1) | 2.6.1 |
+| 26 | 4 Monitor | node-fetch | 2.6.0 | CVE-2020-15168 | no | 0.01 (78th) | 2.6 (v3.1) | 2.6.1 |
 | 27 | 4 Monitor | axios | 0.21.1 | CVE-2025-62718 | no | 0.01 (70th) | 4.8 (v3.1) | 0.31.0 |
 | 28 | 4 Monitor | jsonwebtoken | 8.5.1 | CVE-2022-23541 | no | 0.0082 (58th) | 5.0 (v3.1) | 9.0.0 |
 | 29 | 4 Monitor | express | 4.17.1 | CVE-2024-29041 | no | 0.0078 (57th) | 6.1 (v3.1) | 4.19.2 |
 | 30 | 4 Monitor | cookie | 0.4.0 | CVE-2024-47764 | no | 0.0074 (56th) | none | 0.7.0 |
 | 31 | 4 Monitor | axios | 0.21.1 | CVE-2023-45857 | no | 0.0072 (55th) | 6.5 (v3.1) | 0.28.0 |
 | 32 | 4 Monitor | serve-static | 1.14.1 | CVE-2024-43800 | no | 0.0063 (51st) | 5.0 (v3.1) | 1.16.0 |
-| 33 | 4 Monitor | axios | 0.21.1 | CVE-2026-42041 | no | 0.0061 (50th) | 4.8 (v3.1) | 0.31.1 |
+| 33 | 4 Monitor | axios | 0.21.1 | CVE-2026-42041 | no | 0.0061 (51st) | 4.8 (v3.1) | 0.31.1 |
 | 34 | 4 Monitor | jsonwebtoken | 8.5.1 | CVE-2022-23540 | no | 0.0058 (49th) | 6.4 (v3.1) | 9.0.0 |
 | 35 | 4 Monitor | send | 0.17.1 | CVE-2024-43799 | no | 0.0054 (47th) | 5.0 (v3.1) | 0.19.0 |
 | 36 | 4 Monitor | qs | 6.7.0 | CVE-2026-2391 | no | 0.0053 (46th) | 3.7 (v3.1) | 6.14.2 |

@@ -12,10 +12,12 @@ from html import escape
 from vulnprio.parsers.common import printable
 from vulnprio.report.common import (
     cvss_text,
+    diff_text,
     epss_text,
     explanation_label,
     fixed_text,
     kev_text,
+    no_findings_text,
     reason_text,
     source_as_of,
     vuln_id,
@@ -80,11 +82,14 @@ def render_html(report: Report) -> str:
     for t in s.tiers:
         add(f'<div class="card"><span class="t{t.tier}">{t.tier} {e(t.label)}</span>'
             f"<b>{t.count}</b></div>")  # fmt: skip
-    add(f'<div class="card">Findings<b>{s.total_findings}</b></div>')
+    label = "New findings" if s.diff is not None else "Findings"
+    add(f'<div class="card">{label}<b>{s.total_findings}</b></div>')
     add(f'<div class="card">With a fix<b>{s.findings_with_fix}</b></div>')
     add("</div>")
     skipped = ", ".join(f"{n} {reason}" for reason, n in s.skipped_reasons.items())
     add("<ul>")
+    if s.diff is not None:
+        add(f"<li>{e(diff_text(s.diff))}</li>")
     add(
         f"<li>Components: {s.components_scanned} scanned, {s.components_skipped} skipped"
         + (f" ({e(skipped)})" if skipped else "")
@@ -151,7 +156,7 @@ def render_html(report: Report) -> str:
                     f"{e(f.advisory_id)}</a></p>"
                 )
     else:
-        add("<p>No known vulnerabilities found.</p>")
+        add(f"<p>{e(no_findings_text(report))}</p>")
 
     add("<h2>All other findings</h2>")
     add(

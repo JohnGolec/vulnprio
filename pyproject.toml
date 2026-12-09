@@ -21,6 +21,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# The HTTP API (vulnprio serve). Optional so the CLI install stays small.
+api = [
+    "fastapi==0.166.0",
+    "uvicorn==0.56.0",
+]
 dev = [
     "pytest==9.2.0",
     "respx==0.23.1",
@@ -66,7 +71,7 @@ select = [
 python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["vulnprio", "tests"]
+files = ["vulnprio", "tests", "evals"]
 
 [[tool.mypy.overrides]]
 # These libraries ship without type hints.

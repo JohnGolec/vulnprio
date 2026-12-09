@@ -2,7 +2,8 @@
 
 Exit codes:
     0  no tier-1 (Fix now) findings, and the tier-1 check was complete
-    1  at least one tier-1 finding (use this to gate CI)
+    1  at least one tier-1 finding (use this to gate CI); with --diff, at least one
+       tier-1 finding that the baseline does not have
     2  usage or runtime error, or no tier-1 findings but OSV or KEV data was missing,
        so a "pass" cannot be trusted (the report is still written)
 """
@@ -18,12 +19,14 @@ from typing import Annotated
 
 import typer
 
-from vulnprio.config import ConfigError, load_config
+from vulnprio import envfile
+from vulnprio.config import Config, ConfigError, load_config
 from vulnprio.parsers import InputError
 from vulnprio.pipeline import ScanOptions
 from vulnprio.pipeline import scan as run_scan
 from vulnprio.report import RENDERERS, Report
 from vulnprio.report.json_out import json_schema_text
+from vulnprio.report.model import report_exit_code
 
 EXIT_OK = 0
 EXIT_TIER1_FOUND = 1
@@ -107,22 +110,27 @@ def scan(
         Path | None,
         typer.Option("--config", exists=True, dir_okay=False, help="Path to config.toml."),
     ] = None,
+    baseline: Annotated[
+        Path | None,
+        typer.Option(
+            "--diff",
+            exists=True,
+            dir_okay=False,
+            readable=True,
+            metavar="BASELINE",
+            help="Report only vulnerabilities that are not in this baseline SBOM or manifest.",
+        ),
+    ] = None,
     refresh: Annotated[
         bool, typer.Option("--refresh", help="Ignore cached data and fetch fresh.")
     ] = False,
     verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Debug logging.")] = False,
 ) -> None:
     """Scan one SBOM or manifest and write a prioritized vulnerability report."""
-    _setup_logging(verbose)
-    try:
-        config = load_config(config_path)
-    except ConfigError as exc:
-        typer.echo(f"Error: {exc}", err=True)
-        raise typer.Exit(EXIT_ERROR) from exc
-
+    config = _start(verbose, config_path)
     options = ScanOptions(top=top, use_llm=not no_llm, refresh=refresh)
     try:
-        report = asyncio.run(run_scan(input_file, config, options))
+        report = asyncio.run(run_scan(input_file, config, options, baseline=baseline))
     except InputError as exc:
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(EXIT_ERROR) from exc
@@ -141,16 +149,54 @@ def scan(
 
 
 @app.command()
+def serve(
+    host: Annotated[str, typer.Option(help="Interface to listen on.")] = "127.0.0.1",
+    port: Annotated[int, typer.Option(min=1, max=65535, help="Port to listen on.")] = 8000,
+    config_path: Annotated[
+        Path | None,
+        typer.Option("--config", exists=True, dir_okay=False, help="Path to config.toml."),
+    ] = None,
+    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Debug logging.")] = False,
+) -> None:
+    """Serve the scan as an HTTP API (POST an SBOM to /scan, get the JSON report).
+
+    Needs the optional dependencies: pip install "vulnprio[api]".
+    """
+    config = _start(verbose, config_path)
+    try:
+        import uvicorn
+
+        from vulnprio.api import create_app
+    except ImportError as exc:
+        typer.echo('Error: the API needs extra packages: pip install "vulnprio[api]"', err=True)
+        raise typer.Exit(EXIT_ERROR) from exc
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        log.warning("Listening on %s: the API has no authentication", host)
+    uvicorn.run(create_app(config), host=host, port=port, log_level="info", server_header=False)
+
+
+@app.command()
 def schema() -> None:
     """Print the JSON Schema of the --format json report."""
     typer.echo(json_schema_text(), nl=False)
 
 
+def _start(verbose: bool, config_path: Path | None) -> Config:
+    """Shared command setup: logging, the .env file, and the config."""
+    _setup_logging(verbose)
+    envfile.load_env_file(envfile.DEFAULT_ENV_FILE)
+    try:
+        return load_config(config_path)
+    except ConfigError as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(EXIT_ERROR) from exc
+
+
 def exit_code(report: Report) -> int:
-    if report.tier1_count:
-        log.info("%d tier-1 (Fix now) findings: exit code %d", report.tier1_count, EXIT_TIER1_FOUND)
-        return EXIT_TIER1_FOUND
-    if not report.summary.tier1_check_complete:
-        log.warning("No tier-1 findings, but OSV or KEV data was missing: exit code %d", EXIT_ERROR)
-        return EXIT_ERROR
-    return EXIT_OK
+    code = report_exit_code(report)
+    if code == EXIT_TIER1_FOUND:
+        new = "new " if report.summary.diff is not None else ""
+        log.info("%d %stier-1 (Fix now) findings: exit code %d", report.tier1_count, new, code)
+    elif code == EXIT_ERROR:
+        log.warning("No tier-1 findings, but OSV or KEV data was missing: exit code %d", code)
+    return code

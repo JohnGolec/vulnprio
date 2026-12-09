@@ -101,3 +101,22 @@ def _maven_key(version: str) -> Any | None:
 def _trim_release(items: list[tuple[int, int, str]]) -> None:
     while items and (items[-1] == (1, 0, "") or items[-1][:2] == (0, _MAVEN_RELEASE)):
         items.pop()
+
+
+def is_prerelease(ecosystem: Ecosystem, version: str) -> bool:
+    """True for alpha, beta, release-candidate, dev and snapshot versions.
+
+    Go pseudo-versions count as prereleases. An unparseable version is not called one.
+    """
+    if ecosystem is Ecosystem.PYPI:
+        try:
+            return Version(version).is_prerelease
+        except InvalidVersion:
+            return False
+    if ecosystem in (Ecosystem.NPM, Ecosystem.GO):
+        match = _SEMVER.match(version.strip())
+        return bool(match and match["pre"])
+    key = _maven_key(version)
+    if key is None:
+        return False
+    return any(kind == 0 and rank < _MAVEN_RELEASE for kind, rank, _ in key[1])

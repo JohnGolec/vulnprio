@@ -13,12 +13,18 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
 
 from vulnprio.config import ScoringConfig
-from vulnprio.explain import Explanation, ExplanationStats, fixed_version_display
+from vulnprio.diff import DiffResult
+from vulnprio.explain import (
+    Explanation,
+    ExplanationStats,
+    fixed_version_display,
+    fixed_version_is_prerelease,
+)
 from vulnprio.models import Component, DataState, SourceStatus
 from vulnprio.parsers.common import ParseResult
 from vulnprio.scoring import RankedFinding, Tier, tier_counts
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 MAX_LISTED_FAILURES = 50
 
 
@@ -68,9 +74,29 @@ class ReportFinding(_Model):
     cvss_severity: str | None
     cvss_vector: str | None
     fixed_version: str | None = Field(description="null when no fix is available")
+    fixed_version_prerelease: bool = Field(
+        default=False,
+        description="True when the only known fix is a pre-release (alpha, beta, rc, dev); "
+        "upgrade to the first stable release after it",
+    )
     fix_available: bool
     explanation: ReportExplanation | None = Field(
         default=None, description="Present for the top findings only"
+    )
+
+
+class DiffSummary(_Model):
+    """Present when the scan compared the input with a baseline (--diff)."""
+
+    baseline_file: str = Field(description="File name only, never the full path")
+    baseline_format: str
+    baseline_components: int
+    new_findings: int = Field(description="Not in the baseline; the only findings listed")
+    existing_findings: int = Field(description="Also in the baseline; left out of this report")
+    resolved_findings: int = Field(description="In the baseline only")
+    baseline_lookup_failed_components: list[str] = Field(
+        description="Baseline components OSV could not be queried for (first 50); their "
+        "vulnerabilities are reported as new"
     )
 
 
@@ -95,6 +121,9 @@ class ReportSummary(_Model):
     thresholds: ScoringConfig
     explanations: ExplanationStats
     warnings: list[str]
+    diff: DiffSummary | None = Field(
+        default=None, description="Set with --diff; findings and tiers then cover new ones only"
+    )
 
 
 class Report(_Model):
@@ -123,6 +152,7 @@ def build_report(
     thresholds: ScoringConfig,
     tool_version: str,
     generated_at: datetime,
+    diff: DiffSummary | None = None,
 ) -> Report:
     top_ranked, rest = ranked[:top], ranked[top:]
     if len(explanations) != len(top_ranked):
@@ -149,6 +179,7 @@ def build_report(
         thresholds=thresholds,
         explanations=explanation_stats,
         warnings=list(parsed.warnings),
+        diff=diff,
     )
     return Report(
         tool_version=tool_version,
@@ -194,6 +225,7 @@ def _finding(ranked: RankedFinding, explanation: Explanation | None) -> ReportFi
         cvss_severity=finding.cvss.severity if finding.cvss else None,
         cvss_vector=finding.cvss.vector if finding.cvss else None,
         fixed_version=fixed_version_display(match),
+        fixed_version_prerelease=fixed_version_is_prerelease(match),
         fix_available=ranked.fix_available,
         explanation=(
             ReportExplanation(
@@ -206,3 +238,30 @@ def _finding(ranked: RankedFinding, explanation: Explanation | None) -> ReportFi
             else None
         ),
     )
+
+
+def build_diff_summary(
+    baseline_name: str,
+    baseline: ParseResult,
+    failed_components: Sequence[Component],
+    result: DiffResult,
+) -> DiffSummary:
+    return DiffSummary(
+        baseline_file=baseline_name,
+        baseline_format=baseline.input_format.value,
+        baseline_components=len(baseline.components),
+        new_findings=len(result.new),
+        existing_findings=result.existing,
+        resolved_findings=result.resolved,
+        baseline_lookup_failed_components=[
+            f"{c.name}@{c.version}" for c in failed_components[:MAX_LISTED_FAILURES]
+        ],
+    )
+
+
+def report_exit_code(report: Report) -> int:
+    """The CLI's exit code for a report: 1 with tier-1 findings; otherwise 2 when the tier-1
+    check was incomplete (OSV or KEV data missing), else 0."""
+    if report.tier1_count:
+        return 1
+    return 0 if report.summary.tier1_check_complete else 2

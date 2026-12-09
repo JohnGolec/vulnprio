@@ -4,7 +4,7 @@ escapes it for its own format."""
 from __future__ import annotations
 
 from vulnprio.models import SourceStatus
-from vulnprio.report.model import ReportFinding
+from vulnprio.report.model import DiffSummary, Report, ReportFinding
 from vulnprio.scoring import format_percentile, format_probability
 
 NO_FIX = "no fix available"
@@ -35,7 +35,31 @@ def cvss_text(f: ReportFinding) -> str:
 
 
 def fixed_text(f: ReportFinding) -> str:
-    return f.fixed_version or NO_FIX
+    if f.fixed_version is None:
+        return NO_FIX
+    return f.fixed_version + (" (pre-release)" if f.fixed_version_prerelease else "")
+
+
+def diff_text(d: DiffSummary) -> str:
+    """One line describing a --diff comparison. Plain text; callers escape it."""
+    text = (
+        f"Compared with baseline {d.baseline_file} ({d.baseline_format}, "
+        f"{d.baseline_components} components): {d.new_findings} new, "
+        f"{d.existing_findings} already in the baseline and left out of this report, "
+        f"{d.resolved_findings} resolved"
+    )
+    if d.baseline_lookup_failed_components:
+        text += (
+            f"; OSV lookup failed for {len(d.baseline_lookup_failed_components)} baseline "
+            "components, so their vulnerabilities count as new"
+        )
+    return text
+
+
+def no_findings_text(report: Report) -> str:
+    if report.summary.diff is not None:
+        return "No new vulnerabilities compared with the baseline."
+    return "No known vulnerabilities found."
 
 
 def reason_text(f: ReportFinding) -> str:

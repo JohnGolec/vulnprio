@@ -1,5 +1,58 @@
 {
   "$defs": {
+    "DiffSummary": {
+      "additionalProperties": false,
+      "description": "Present when the scan compared the input with a baseline (--diff).",
+      "properties": {
+        "baseline_components": {
+          "title": "Baseline Components",
+          "type": "integer"
+        },
+        "baseline_file": {
+          "description": "File name only, never the full path",
+          "title": "Baseline File",
+          "type": "string"
+        },
+        "baseline_format": {
+          "title": "Baseline Format",
+          "type": "string"
+        },
+        "baseline_lookup_failed_components": {
+          "description": "Baseline components OSV could not be queried for (first 50); their vulnerabilities are reported as new",
+          "items": {
+            "type": "string"
+          },
+          "title": "Baseline Lookup Failed Components",
+          "type": "array"
+        },
+        "existing_findings": {
+          "description": "Also in the baseline; left out of this report",
+          "title": "Existing Findings",
+          "type": "integer"
+        },
+        "new_findings": {
+          "description": "Not in the baseline; the only findings listed",
+          "title": "New Findings",
+          "type": "integer"
+        },
+        "resolved_findings": {
+          "description": "In the baseline only",
+          "title": "Resolved Findings",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "baseline_file",
+        "baseline_format",
+        "baseline_components",
+        "new_findings",
+        "existing_findings",
+        "resolved_findings",
+        "baseline_lookup_failed_components"
+      ],
+      "title": "DiffSummary",
+      "type": "object"
+    },
     "ExplanationStats": {
       "additionalProperties": false,
       "description": "How the guardrails behaved, for the report and the log.",
@@ -229,6 +282,12 @@
           "description": "null when no fix is available",
           "title": "Fixed Version"
         },
+        "fixed_version_prerelease": {
+          "default": false,
+          "description": "True when the only known fix is a pre-release (alpha, beta, rc, dev); upgrade to the first stable release after it",
+          "title": "Fixed Version Prerelease",
+          "type": "boolean"
+        },
         "installed_version": {
           "title": "Installed Version",
           "type": "string"
@@ -352,6 +411,18 @@
         "components_skipped": {
           "title": "Components Skipped",
           "type": "integer"
+        },
+        "diff": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiffSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set with --diff; findings and tiers then cover new ones only"
         },
         "duplicates_removed": {
           "title": "Duplicates Removed",
@@ -565,7 +636,7 @@
       "type": "array"
     },
     "schema_version": {
-      "default": "1.0",
+      "default": "1.1",
       "title": "Schema Version",
       "type": "string"
     },

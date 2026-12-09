@@ -12,10 +12,12 @@ import html
 from vulnprio.parsers.common import printable
 from vulnprio.report.common import (
     cvss_text,
+    diff_text,
     epss_text,
     explanation_label,
     fixed_text,
     kev_text,
+    no_findings_text,
     reason_text,
     source_as_of,
     vuln_id,
@@ -52,7 +54,10 @@ def render_markdown(report: Report) -> str:
         + (f" ({skipped})" if skipped else "")
         + (f", {s.duplicates_removed} duplicates removed" if s.duplicates_removed else "")
     )
-    add(f"- **Findings:** {s.total_findings} ({s.findings_with_fix} with a fix available)")
+    if s.diff is not None:
+        add(f"- **Diff:** {md(diff_text(s.diff))}")
+    label = "New findings" if s.diff is not None else "Findings"
+    add(f"- **{label}:** {s.total_findings} ({s.findings_with_fix} with a fix available)")
     add("- **By tier:** " + " · ".join(f"{t.tier} {t.label}: **{t.count}**" for t in s.tiers))
     e = s.explanations
     if e.llm_enabled:
@@ -100,7 +105,7 @@ def render_markdown(report: Report) -> str:
         add("|---|---|---|---|---|---|---|---|---|---|")
         lines.extend(_top_row(f) for f in report.top_findings)
     else:
-        add("No known vulnerabilities found.")
+        add(no_findings_text(report))
     add("")
 
     if report.top_findings:

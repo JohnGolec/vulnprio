@@ -29,7 +29,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -c requirements-lock.txt --upgrade setuptools
-          python -m pip install -c requirements-lock.txt -e ".[dev]"
+          python -m pip install -c requirements-lock.txt -e ".[dev,api]"
 
       - name: Lint
         run: ruff check .

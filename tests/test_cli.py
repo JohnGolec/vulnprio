@@ -30,7 +30,9 @@ def test_scan_help_lists_all_options() -> None:
     assert result.exit_code == 0
     # Rich forces color when it detects CI (GITHUB_ACTIONS), splitting "--top" with ANSI codes.
     plain = ANSI_ESCAPE.sub("", result.output)
-    for option in ("--top", "--format", "--out", "--no-llm", "--config", "--refresh", "--verbose"):
+    options = ("--top", "--format", "--out", "--no-llm", "--config", "--diff", "--refresh",
+               "--verbose")  # fmt: skip
+    for option in options:
         assert option in plain
 
 

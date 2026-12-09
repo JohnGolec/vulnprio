@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 
 from vulnprio.models import Ecosystem
-from vulnprio.sources.versions import version_key
+from vulnprio.sources.versions import is_prerelease, version_key
 
 
 def _ordered(ecosystem: Ecosystem, versions: list[str]) -> None:
@@ -62,3 +62,27 @@ def test_maven_equivalent_spellings(a: str, b: str) -> None:
 )
 def test_unparseable_versions_return_none(ecosystem: Ecosystem, version: str) -> None:
     assert version_key(ecosystem, version) is None
+
+
+@pytest.mark.parametrize(
+    ("ecosystem", "version", "expected"),
+    [
+        (Ecosystem.PYPI, "1.10.1.rc0", True),
+        (Ecosystem.PYPI, "1.11.0.dev3", True),
+        (Ecosystem.PYPI, "1.10.1", False),
+        (Ecosystem.PYPI, "1.10.1.post1", False),
+        (Ecosystem.NPM, "2.0.0-rc.1", True),
+        (Ecosystem.NPM, "2.0.0", False),
+        (Ecosystem.NPM, "2.0.0+build.5", False),
+        (Ecosystem.GO, "v0.0.0-20230101000000-abcdef123456", True),
+        (Ecosystem.GO, "v0.3.7", False),
+        (Ecosystem.MAVEN, "2.0-beta9", True),
+        (Ecosystem.MAVEN, "1.0-SNAPSHOT", True),
+        (Ecosystem.MAVEN, "2.15.0", False),
+        (Ecosystem.MAVEN, "31.1-jre", False),
+        (Ecosystem.MAVEN, "1.0-sp1", False),
+        (Ecosystem.PYPI, "not a version", False),
+    ],
+)
+def test_is_prerelease(ecosystem: Ecosystem, version: str, expected: bool) -> None:
+    assert is_prerelease(ecosystem, version) is expected

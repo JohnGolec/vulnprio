@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from tests.report_helpers import fixture_report, hostile_report
+from vulnprio.report.common import fixed_text
 from vulnprio.report.markdown import md, render_markdown
 
 
@@ -78,3 +79,13 @@ def test_md_escape_helper() -> None:
     assert md("[x](y)") == "\\[x\\](y)"
     assert md("<b>&") == "&lt;b&gt;&amp;"
     assert md("line1\nline2\x1b[31m") == "line1 line2?\\[31m"
+
+
+def test_prerelease_fix_is_labeled_in_tables() -> None:
+
+    f = (
+        hostile_report()
+        .top_findings[0]
+        .model_copy(update={"fixed_version": "1.10.1.rc0", "fixed_version_prerelease": True})
+    )
+    assert fixed_text(f) == "1.10.1.rc0 (pre-release)"

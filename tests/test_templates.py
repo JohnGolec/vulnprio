@@ -84,3 +84,11 @@ def test_stats_count_every_template() -> None:
         0,
         2,
     )
+
+
+def test_prerelease_fix_recommends_the_next_stable_release() -> None:
+    e = template_explanation(rank_one(finding(fixed="2.0.0-rc.1")), NOTE)
+    assert e.recommended_action == (
+        "Upgrade pkg from 1.0.0 to the first stable release after 2.0.0-rc.1; "
+        "the fix first shipped in pre-release 2.0.0-rc.1."
+    )

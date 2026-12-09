@@ -28,7 +28,7 @@ from vulnprio.models import Advisory, Component, Ecosystem, Severity, SourceStat
 from vulnprio.parsers.common import normalize_pypi_name, printable
 from vulnprio.sources.cache import JsonCache
 from vulnprio.sources.http import HttpClient, SourceError
-from vulnprio.sources.versions import version_key
+from vulnprio.sources.versions import is_prerelease, version_key
 
 log = logging.getLogger(__name__)
 
@@ -347,36 +347,65 @@ def build_matches(
 
 
 def fixed_version(record: OsvRecord, component: Component) -> str | None:
-    """The lowest version that fixes ``record`` for the range holding the installed version.
+    """The version to upgrade to: the lowest fix above the installed version that no range
+    marks as affected, preferring a stable release over a pre-release.
 
-    Falls back to the lowest fix above the installed version when no range can be shown to
-    contain it, and returns None ("no fix available") when there is no usable fix event.
+    The search starts with the fix for the range holding the installed version. When no
+    range can be shown to contain it, every fix above the installed version is considered.
+    Returns None ("no fix available") when there is no usable fix event. When OSV lists
+    only a pre-release fix (say 1.10.1rc0), that is returned; callers can check
+    ``is_prerelease`` and recommend the first stable release after it.
     """
-    installed = version_key(component.ecosystem, component.version)
+    ecosystem = component.ecosystem
+    installed = version_key(ecosystem, component.version)
     if installed is None:
         return None
+    ranges: list[list[tuple[Any, str, str]]] = []
     in_range: list[tuple[Any, str]] = []
     above: list[tuple[Any, str]] = []
     for affected in _affected_for(record, component):
         for rng in affected.ranges:
             if rng.type.upper() not in ("SEMVER", "ECOSYSTEM"):
                 continue  # GIT ranges hold commit hashes, not versions
-            fix = _fix_in_range(component.ecosystem, installed, rng.events)
-            if fix is not None:
-                in_range.append(fix)
+            keyed = _keyed_events(ecosystem, rng.events)
+            if keyed is not None:
+                ranges.append(keyed)
+                fix = _next_fix(keyed, installed)
+                if fix is not None:
+                    in_range.append(fix)
             for event in rng.events:
-                key = version_key(component.ecosystem, event.fixed) if event.fixed else None
+                key = version_key(ecosystem, event.fixed) if event.fixed else None
                 if event.fixed and key is not None and key > installed:
                     above.append((key, event.fixed))
-    candidates = in_range or above
-    return min(candidates, key=lambda c: c[0])[1] if candidates else None
+    if not in_range and not above:
+        return None
+
+    def unaffected(candidate: tuple[Any, str]) -> bool:
+        return not any(_is_affected(keyed, candidate[0]) for keyed in ranges)
+
+    def stable(candidate: tuple[Any, str]) -> bool:
+        return not is_prerelease(ecosystem, candidate[1])
+
+    # In order: a stable fix for the installed version's range; a stable fix from any
+    # range that leaves the version unaffected everywhere; then the pre-release fixes.
+    for pool in (
+        [c for c in in_range if stable(c)],
+        [c for c in above if stable(c) and unaffected(c)],
+        in_range,
+        [c for c in above if unaffected(c)],
+        above,
+    ):
+        if pool:
+            return min(pool, key=lambda c: c[0])[1]
+    return None
 
 
-def _fix_in_range(
-    ecosystem: Ecosystem, installed: Any, events: Sequence[OsvEvent]
-) -> tuple[Any, str] | None:
-    """Apply OSV's range algorithm. If ``installed`` is affected, return the next fix."""
-    keyed: list[tuple[Any, str, str]] = []  # (key, kind, version)
+def _keyed_events(
+    ecosystem: Ecosystem, events: Sequence[OsvEvent]
+) -> list[tuple[Any, str, str]] | None:
+    """Events as (key, kind, version) sorted by key, or None if any version cannot be
+    ordered (then the range cannot be evaluated safely)."""
+    keyed: list[tuple[Any, str, str]] = []
     for event in events:
         for kind in ("introduced", "fixed", "last_affected", "limit"):
             value = getattr(event, kind)
@@ -386,24 +415,31 @@ def _fix_in_range(
                 continue
             key = version_key(ecosystem, value)
             if key is None:
-                return None  # cannot order this range safely
+                return None
             keyed.append((key, kind, value))
+    return sorted(keyed, key=lambda e: e[0])
 
+
+def _is_affected(keyed: Sequence[tuple[Any, str, str]], version: Any) -> bool:
+    """OSV's range algorithm: is ``version`` inside this range?"""
     limits = [k for k, kind, _ in keyed if kind == "limit"]
-    if limits and not any(installed < limit for limit in limits):
-        return None
+    if limits and not any(version < limit for limit in limits):
+        return False
     affected = False
-    for key, kind, _ in sorted(keyed, key=lambda e: e[0]):
-        if kind == "introduced" and installed >= key:
+    for key, kind, _ in keyed:
+        if kind == "introduced" and version >= key:
             affected = True
-        elif (kind == "fixed" and installed >= key) or (
-            kind == "last_affected" and installed > key
-        ):
+        elif (kind == "fixed" and version >= key) or (kind == "last_affected" and version > key):
             affected = False
-    if not affected:
+    return affected
+
+
+def _next_fix(keyed: Sequence[tuple[Any, str, str]], installed: Any) -> tuple[Any, str] | None:
+    """If ``installed`` is inside this range, the lowest fix above it."""
+    if not _is_affected(keyed, installed):
         return None
-    fixes = sorted((k, v) for k, kind, v in keyed if kind == "fixed" and k > installed)
-    return fixes[0] if fixes else None
+    fixes = [(k, v) for k, kind, v in keyed if kind == "fixed" and k > installed]
+    return min(fixes, key=lambda f: f[0]) if fixes else None
 
 
 def _affected_for(record: OsvRecord, component: Component) -> list[OsvAffected]:

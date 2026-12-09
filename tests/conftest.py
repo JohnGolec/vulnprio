@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import socket
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -26,5 +27,14 @@ def _block_network(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch: pytest.MonkeyPatch) -> None:
     """Keep the developer's real API key and model choice out of tests."""
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    monkeypatch.delenv("VULNPRIO_MODEL", raising=False)
+    for name in ("ANTHROPIC_API_KEY", "VULNPRIO_MODEL"):
+        # setenv first so teardown restores the original state even if a test (or the
+        # .env loader) sets the variable later; delenv alone records nothing when unset.
+        monkeypatch.setenv(name, "")
+        monkeypatch.delenv(name)
+
+
+@pytest.fixture(autouse=True)
+def _no_env_file(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """The repository's own .env (with a real key) must never load into a test run."""
+    monkeypatch.setattr("vulnprio.envfile.DEFAULT_ENV_FILE", tmp_path / "no.env")
