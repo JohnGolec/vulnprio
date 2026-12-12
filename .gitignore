@@ -29,3 +29,9 @@ htmlcov/
 
 # Local scan output (sample reports live in examples/ and are committed)
 /report.*
+# Ad hoc whole-repo SBOM and Grype output used to cross-check vulnprio
+/vulnprio.cdx.json
+/vulns.txt
+
+aws.txt
+build_spec.txt
