@@ -21,6 +21,7 @@ from tests.osv_helpers import mock_osv
 from tests.report_helpers import ALL_PURLS, HOSTILE_TEXT, hostile_report, write_bom
 from tests.test_agent_graph import KEV_EVIDENCE, ScriptedModel, assessment, research_then_finish
 from tests.test_anthropic_client import FAKE_KEY
+from tests.test_cli import ANSI_ESCAPE
 from vulnprio.agent.models import (
     AgentResult,
     AgentSource,
@@ -366,9 +367,11 @@ def test_build_report_requires_one_result_per_top_finding() -> None:
 
 
 def test_help_lists_the_agent_flags() -> None:
-    result = CliRunner().invoke(app, ["scan", "--help"], env={"NO_COLOR": "1", "COLUMNS": "200"})
-    assert "--agent" in result.output
-    assert "--agent-max-steps" in result.output
+    result = CliRunner().invoke(app, ["scan", "--help"], env={"COLUMNS": "200"})
+    # Rich forces styling when it detects CI (GITHUB_ACTIONS), splitting "--agent" with ANSI codes.
+    plain = ANSI_ESCAPE.sub("", result.output)
+    assert "--agent" in plain
+    assert "--agent-max-steps" in plain
 
 
 @pytest.mark.parametrize("value", ["0", "51", "x"])
