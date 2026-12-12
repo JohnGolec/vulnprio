@@ -1,0 +1,222 @@
+{
+  "advisory_id": "GHSA-r73j-pqj5-w3x7",
+  "case_id": "pillow-42310",
+  "epss": {
+    "cve_id": "CVE-2026-42310",
+    "percentile": 0.07014,
+    "probability": 0.00174,
+    "score_date": "2026-12-11"
+  },
+  "kev": null,
+  "nvd": {
+    "format": "NVD_CVE",
+    "resultsPerPage": 1,
+    "startIndex": 0,
+    "timestamp": "2026-12-12T06:39:40.004",
+    "totalResults": 1,
+    "version": "2.0",
+    "vulnerabilities": [
+      {
+        "cve": {
+          "id": "CVE-2026-42310",
+          "lastModified": "2026-07-24T21:10:00.143",
+          "published": "2026-05-09T06:16:10.273",
+          "references": [
+            {
+              "source": "security-advisories@github.com",
+              "tags": [
+                "Patch"
+              ],
+              "url": "https://github.com/python-pillow/Pillow/commit/3bf614e4b8615d0ce1d5039efaf6db447fe7c468"
+            },
+            {
+              "source": "security-advisories@github.com",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/python-pillow/Pillow/pull/9519"
+            },
+            {
+              "source": "security-advisories@github.com",
+              "tags": [
+                "Product",
+                "Release Notes"
+              ],
+              "url": "https://github.com/python-pillow/Pillow/releases/tag/12.2.0"
+            },
+            {
+              "source": "security-advisories@github.com",
+              "tags": [
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/python-pillow/Pillow/security/advisories/GHSA-r73j-pqj5-w3x7"
+            }
+          ],
+          "vulnStatus": "Analyzed"
+        }
+      }
+    ]
+  },
+  "osv_record": {
+    "affected": [
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/05/GHSA-r73j-pqj5-w3x7/GHSA-r73j-pqj5-w3x7.json"
+        },
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "pillow",
+          "purl": "pkg:pypi/pillow"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "4.2.0"
+              },
+              {
+                "fixed": "12.2.0"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "10.0.0",
+          "10.0.1",
+          "10.1.0",
+          "10.2.0",
+          "10.3.0",
+          "10.4.0",
+          "11.0.0",
+          "11.1.0",
+          "11.2.1",
+          "11.3.0",
+          "12.0.0",
+          "12.1.0",
+          "12.1.1",
+          "4.2.0",
+          "4.2.1",
+          "4.3.0",
+          "5.0.0",
+          "5.1.0",
+          "5.2.0",
+          "5.3.0",
+          "5.4.0",
+          "5.4.0.dev0",
+          "5.4.1",
+          "6.0.0",
+          "6.1.0",
+          "6.2.0",
+          "6.2.1",
+          "6.2.2",
+          "7.0.0",
+          "7.1.0",
+          "7.1.1",
+          "7.1.2",
+          "7.2.0",
+          "8.0.0",
+          "8.0.1",
+          "8.1.0",
+          "8.1.1",
+          "8.1.2",
+          "8.2.0",
+          "8.3.0",
+          "8.3.1",
+          "8.3.2",
+          "8.4.0",
+          "9.0.0",
+          "9.0.1",
+          "9.1.0",
+          "9.1.1",
+          "9.2.0",
+          "9.3.0",
+          "9.4.0",
+          "9.5.0"
+        ]
+      }
+    ],
+    "aliases": [
+      "BIT-pillow-2026-42310",
+      "CVE-2026-42310",
+      "PYSEC-2026-2874"
+    ],
+    "database_specific": {
+      "cwe_ids": [
+        "CWE-835"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2026-05-04T20:19:30Z",
+      "nvd_published_at": "2026-05-09T06:16:10Z",
+      "severity": "MODERATE"
+    },
+    "details": "### Impact\nAn attacker can supply a malicious PDF that causes the process to hang indefinitely, consuming 100% CPU and making the application unresponsive.\n\n### Patches\nPatched version: 12.2.0.\n\nPdfParser (introduced in Pillow 4.2.0) follows Prev pointers in PDF trailers to read cross-reference sections. If a\ntrailer's Prev pointer references an offset that has already been processed \u2014 either pointing to itself or forming a\nlonger cycle \u2014 the parser enters an infinite loop. Pillow now tracks previously processed trailer offsets and raises an\nerror if a cycle is detected.\n\n### Workarounds\nUse any version but the affected versions: >= 4.2.0, < 12.2.0\n\n### Resources\n - Fix: https://github.com/python-pillow/Pillow/pull/9519",
+    "id": "GHSA-r73j-pqj5-w3x7",
+    "modified": "2026-09-10T03:50:55.309086884Z",
+    "published": "2026-05-04T20:19:30Z",
+    "references": [
+      {
+        "type": "WEB",
+        "url": "https://github.com/python-pillow/Pillow/security/advisories/GHSA-r73j-pqj5-w3x7"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42310"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/python-pillow/Pillow/pull/9519"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/python-pillow/Pillow/commit/3bf614e4b8615d0ce1d5039efaf6db447fe7c468"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://github.com/python-pillow/Pillow"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/python-pillow/Pillow/releases/tag/12.2.0"
+      }
+    ],
+    "schema_version": "1.9.0",
+    "severity": [
+      {
+        "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "type": "CVSS_V3"
+      },
+      {
+        "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "type": "CVSS_V4"
+      }
+    ],
+    "summary": "Pillow has a PDF Parsing Trailer Infinite Loop (DoS)"
+  },
+  "pages": {
+    "https://github.com/python-pillow/Pillow": {
+      "text": "GitHub - python-pillow/Pillow: Python Imaging Library (fork) \u00b7 GitHub\n\nRepository navigation\nPillow\nPublic\nSponsor\nNotificationsYou must be signed in to change notification settings\nFork2.7k (2.7k)\nStar14.1k (14.1k)You must be signed in to star a repository\nAbout\nPython Imaging Library (fork)\npython-pillow.org\nTopics\nccross-platformimageimage-processingpilpillowpythonpython-3\nResources\nReadme\nLicense\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n14.1k stars\nWatchers\n222 watching\nForks\n2.7k forks\nReport repository\nmain\nBranchesTags\nGo to file\nCode\nOpen more actions menu\nLatest commit\nHistory\n22,181 Commits\n22,181 Commits\nFolders and files\nNameName\nLast commit message\nLast commit date\n.ci\n.ci\n.github\n.github\nTests\nTests\n_custom_build\n_custom_build\nchecks\nchecks\ndepends\ndepends\ndocs\ndocs\npatches\npatches\nsrc\nsrc\nwheels\nwheels\nwinbuild\nwinbuild\n.clang-format\n.clang-format\n.editorconfig\n.editorconfig\n.git-blame-ignore-revs\n.git-blame-ignore-revs\n.gitattributes\n.gitattributes\n.gitignore\n.gitignore\n.gitmodules\n.gitmodules\n.pre-commit-config.yaml\n.pre-commit-config.yaml\n.readthedocs.yml\n.readthedocs.yml\nAGENTS.md\nAGENTS.md\nCHANGES.rst\nCHANGES.rst\nLICENSE\nLICENSE\nMANIFEST.in\nMANIFEST.in\nMakefile\nMakefile\nREADME.md\nREADME.md\nRELEASING.md\nRELEASING.md\ncodecov.yml\ncodecov.yml\nconftest.py\nconftest.py\npyproject.toml\npyproject.toml\nselftest.py\nselftest.py\nsetup.py\nsetup.py\ntox.ini\ntox.ini\nwheels_test.py\nwheels_test.py\nView all files\nRepository files navigation\nPillow\nPython Imaging Library (Fork)\nPillow is the friendly PIL fork by Jeffrey 'Alex' Clark and\ncontributors.\nPIL is the Python Imaging Library by Fredrik Lundh and contributors.\nDevelopment is supported by:\nThanks.dev (since 2023)\nGitHub Sponsors (since 2026)\ndocs\ntests\npackage\nsocial\nOverview\nThe Python Imaging Library adds image processing capabilities to your Python interpreter.\nThis library provides extensive file format support, an efficient internal representation, and fairly powerful image processing capabilities.\nThe core image library is designed for fast access to data stored in a few basic pixel formats. It should provide a solid foundation for a general image processing tool.\nMore information\nDocumentation\nInstallation\nHandbook\nContribute\nIssues\nPull requests\nRelease notes\nChangelog\nPre-fork\nReport a vulnerability\nTo report sensitive vulnerability information, report it privately on GitHub.\nDO NOT report sensitive vulnerability information in public.\nAbout\nPython Imaging Library (fork)\npython-pillow.org\nTopics\nccross-platformimageimage-processingpilpillowpythonpython-3\nResources\nReadme\nLicense\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n14.1k stars\nWatchers\n222 watching\nForks\n2.7k forks\nReport repository\nReleases\nSponsor this project\nUsed by\nContributors\nLanguages"
+    },
+    "https://github.com/python-pillow/Pillow/commit/3bf614e4b8615d0ce1d5039efaf6db447fe7c468": {
+      "text": "Raise an error if the trailer chain loops back on itself (#9519) \u00b7 python-pillow/Pillow@3bf614e \u00b7 GitHub\n\nRepository navigation\nCommit 3bf614e\nBrowse filesBrowse the repository at this point in the historyBrowse files\nhugovk\nauthored\nRaise an error if the trailer chain loops back on itself (#9519)\n1 parent 3cb854e commit 3bf614e\nCopy full SHA for 3bf614e\n3 files changed\n+13-2Lines changed: 13 additions & 2 deletions\nFile tree\nExpand file treeCollapse file tree\nOpen diff view settings\nFilter options\nTests\nimages\ntrailer_loop.pdf\ntest_pdfparser.py\nsrc/PIL\nPdfParser.py\nExpand file treeCollapse file tree\nOpen diff view settings\nCollapse file\n\u200eTests/images/trailer_loop.pdf\u200e\nCopy file name to clipboard\n1.78 KB\nBinary file not shown.\nCollapse file\n\u200eTests/test_pdfparser.py\u200e\nCopy file name to clipboardExpand all lines: Tests/test_pdfparser.py\n+5Lines changed: 5 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -125,3 +125,8 @@ def test_duplicate_xref_entry() -> None:\n125125\npdf = PdfParser(\"Tests/images/duplicate_xref_entry.pdf\")\n126126\nassert pdf.xref_table.existing_entries[6][0] == 1197\n127127\npdf.close()\n128+\n129+\n130+\ndef test_trailer_loop() -> None:\n131+\nwith pytest.raises(PdfFormatError, match=\"trailer loop found\"):\n132+\nPdfParser(\"Tests/images/trailer_loop.pdf\")\nCollapse file\n\u200esrc/PIL/PdfParser.py\u200e\nCopy file name to clipboardExpand all lines: src/PIL/PdfParser.py\n+8-2Lines changed: 8 additions & 2 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -685,7 +685,9 @@ def read_trailer(self) -> None:\n685685\nif b\"Prev\" in self.trailer_dict:\n686686\nself.read_prev_trailer(self.trailer_dict[b\"Prev\"])\n687687\n688-\ndef read_prev_trailer(self, xref_section_offset: int) -> None:\n688+\ndef read_prev_trailer(\n689+\nself, xref_section_offset: int, processed_offsets: list[int] = []\n690+\n) -> None:\n689691\nassert self.buf is not None\n690692\ntrailer_offset = self.read_xref_table(xref_section_offset=xref_section_offset)\n691693\nm = self.re_trailer_prev.search(\n@@ -700,7 +702,11 @@ def read_prev_trailer(self, xref_section_offset: int) -> None:\n700702\n)\n701703\ntrailer_dict = self.interpret_trailer(trailer_data)\n702704\nif b\"Prev\" in trailer_dict:\n703-\nself.read_prev_trailer(trailer_dict[b\"Prev\"])\n705+\nprocessed_offsets.append(xref_section_offset)\n706+\ncheck_format_condition(\n707+\ntrailer_dict[b\"Prev\"] not in processed_offsets, \"trailer loop found\"\n708+\n)\n709+\nself.read_prev_trailer(trailer_dict[b\"Prev\"], processed_offsets)\n704710\n705711\nre_whitespace_optional = re.compile(whitespace_optional)\n706712\nre_name = re.compile(\n0 commit comments\nComments\n0 (0)"
+    },
+    "https://github.com/python-pillow/Pillow/pull/9519": {
+      "text": "Raise an error if the trailer chain loops back on itself by hugovk \u00b7 Pull Request #9519 \u00b7 python-pillow/Pillow \u00b7 GitHub\n\nRepository navigation\nRaise an error if the trailer chain loops back on itself - #9519\n#9519\nMerged\nradarhere merged 1 commit into\npython-pillow:mainpython-pillow/Pillow:mainfrom\nhugovk:trailer_loophugovk/Pillow:trailer_loopCopy head branch name\nMar 31, 2026\nMerged\nRaise an error if the trailer chain loops back on itself#9519\nradarhere merged 1 commit into\npython-pillow:mainpython-pillow/Pillow:mainfrom\nhugovk:trailer_loophugovk/Pillow:trailer_loopCopy head branch name\nConversation\nhugovk\ncommented\nMar 31, 2026\nCopy link\nCopy Markdown\nMember\nThe test file from the issue has a trailer that references itself. I've instead created a test file where trailer A references trailer B which references trailer A again.\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nAll reactions\nRaise an error if the trailer chain loops back on itself\nc98a51d\nhugovk\nadded this to the\n12.2.0 milestone\nMar 31, 2026\nHide details\nView details\nradarhere\nmerged commit 3bf614e\ninto\npython-pillow:main\nMar 31, 2026\n55 checks passed\nUh oh!\nThere was an error while loading. Please reload this page.\nhugovk\ndeleted the\ntrailer_loop\nbranch\nApril 1, 2026 03:28\nluketainton\npushed a commit\nto luketainton/repos_webexmemebot\nthat referenced\nthis pull request\nApr 1, 2026\nfix(deps): update dependency pillow to <12.2.1,>=12.2.0 (#579)\n\u2026\na5dedfd\nThis PR contains the following updates:\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [pillow](https://github.com/python-pillow/Pillow) ([changelog](https://github.com/python-pillow/Pillow/releases)) | `<12.1.2,>=12.1.1` \u2192 `<12.2.1,>=12.2.0` | ![age](https://developer.mend.io/api/mc/badges/age/pypi/pillow/12.2.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/pypi/pillow/12.1.1/12.2.0?slim=true) |\n---\n### Release Notes\n<details>\n<summary>python-pillow/Pillow (pillow)</summary>\n### [`v12.2.0`](https://github.com/python-pillow/Pillow/releases/tag/12.2.0)\n[Compare Source](python-pillow/Pillow@12.1.1...12.2.0)\n<https://pillow.readthedocs.io/en/stable/releasenotes/12.2.0.html>\n#### Documentation\n- Update 12.2.0 release notes [#&#8203;9522](python-pillow/Pillow#9522) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n- Add loader plugins: AMOS abk, Atari Degas, 40+ more obscure formats via Netpbm [#&#8203;9482](python-pillow/Pillow#9482) \\[[@&#8203;bitplane](https://github.com/bitplane)]\n- Update Python versions [#&#8203;9515](python-pillow/Pillow#9515) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Jeffrey A. Clark -> Jeffrey 'Alex' Clark [#&#8203;9513](python-pillow/Pillow#9513) \\[[@&#8203;aclark4life](https://github.com/aclark4life)]\n- Add release notes for [#&#8203;9394](python-pillow/Pillow#9394), [#&#8203;9419](python-pillow/Pillow#9419) and [#&#8203;9456](python-pillow/Pillow#9456) [#&#8203;9467](python-pillow/Pillow#9467) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Add Amiga Workbench .info loader to 3rd party plugins list [#&#8203;9459](python-pillow/Pillow#9459) \\[[@&#8203;bitplane](https://github.com/bitplane)]\n- Merge PFM documentation into PPM [#&#8203;9434](python-pillow/Pillow#9434) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Update macOS tested Pillow versions [#&#8203;9431](python-pillow/Pillow#9431) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Fix CVE number [#&#8203;9430](python-pillow/Pillow#9430) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n#### Dependencies\n- Update xz to 5.8.3 [#&#8203;9523](python-pillow/Pillow#9523) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Update libjpeg-turbo to 3.1.4.1 [#&#8203;9507](python-pillow/Pillow#9507) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Update libpng to 1.6.56 [#&#8203;9499](python-pillow/Pillow#9499) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Update freetype to 2.14.3 [#&#8203;9485](python-pillow/Pillow#9485) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Updated libavif to 1.4.1 [#&#8203;9479](python-pillow/Pillow#9479) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Updated harfbuzz to 13.2.1 [#&#8203;9461](python-pillow/Pillow#9461) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Update Ghostscript to 10.7.0 [#&#8203;9469](python-pillow/Pillow#9469) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Update harfbuzz to 13.0.1 [#&#8203;9453](python-pillow/Pillow#9453) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Update libavif to 1.4.0 [#&#8203;9460](python-pillow/Pillow#9460) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Update freetype to 2.14.2 [#&#8203;9449](python-pillow/Pillow#9449) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Update actions/download-artifact action to v8 [#&#8203;9451](python-pillow/Pillow#9451) \\[@&#8203;[renovate\\[bot\\]](https://github.com/apps/renovate)]\n- Updated libpng to 1.6.55 [#&#8203;9425](python-pillow/Pillow#9425) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n#### Testing\n- Cleanup .spider extension in the same test where it is added [#&#8203;9517](python-pillow/Pillow#9517) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Run tests in parallel via tox for 3.5x speedup [#&#8203;9516](python-pillow/Pillow#9516) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n- Enable colour in CI logs [#&#8203;9486](python-pillow/Pillow#9486) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n- Update Ghostscript to 10.7.0 [#&#8203;9469](python-pillow/Pillow#9469) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Simplify TGA test code [#&#8203;9477](python-pillow/Pillow#9477) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Update tests to check for ValueError when encoding an empty image [#&#8203;9464](python-pillow/Pillow#9464) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Upgrade CI from `macos-15-intel` to `macos-26-intel` [#&#8203;9454](python-pillow/Pillow#9454) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n- Add check-case-conflict hook [#&#8203;9446](python-pillow/Pillow#9446) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Specify platform when pulling docker image [#&#8203;9440](python-pillow/Pillow#9440) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- GHA: Cache libavif and webp builds for Ubuntu [#&#8203;9437](python-pillow/Pillow#9437) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n- Update macOS tested Pillow versions [#&#8203;9431](python-pillow/Pillow#9431) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n#### Other changes\n- Check calloc return value [#&#8203;9527](python-pillow/Pillow#9527) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Check all allocs in the Arrow tree [#&#8203;9488](python-pillow/Pillow#9488) \\[[@&#8203;wiredfool](https://github.com/wiredfool)]\n- Reject non-numeric elements inside list coords [#&#8203;9526](python-pillow/Pillow#9526) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n- Move variable declaration inside define [#&#8203;9525](python-pillow/Pillow#9525) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Resize tall images vertically first [#&#8203;9524](python-pillow/Pillow#9524) \\[[@&#8203;radarhere](https://github.com/radarhere)]\n- Avoid overflow by not adding extents together [#&#8203;9520](python-pillow/Pillow#9520) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n- Use long for glyph position [#&#8203;9518](python-pillow/Pillow#9518) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n- Raise an error if the trailer chain loops back on itself [#&#8203;9519](python-pillow/Pillow#9519) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n- Only read as much data from gzip-decompressed data as necessary [#&#8203;9521](python-pillow/Pillow#9521) \\[[@&#8203;hugovk](https://github.com/hugovk)]\n- Allow None extents in C setimage() [#&#8203;9504](python-pillow"
+    },
+    "https://github.com/python-pillow/Pillow/releases/tag/12.2.0": {
+      "text": "Release 12.2.0 \u00b7 python-pillow/Pillow \u00b7 GitHub\n\nRepository navigation\n12.2.0\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nNo results found\nView all tags\ngithub-actions\nreleased this\n01 Apr 14:52\n\u00b7\n1647 commits\nto refs/heads/main\nsince this release\n12.2.0\n3c41c09\nhttps://pillow.readthedocs.io/en/stable/releasenotes/12.2.0.html\nDocumentation\nUpdate 12.2.0 release notes #9522 [@hugovk]\nAdd loader plugins: AMOS abk, Atari Degas, 40+ more obscure formats via Netpbm #9482 [@bitplane]\nUpdate Python versions #9515 [@radarhere]\nJeffrey A. Clark -> Jeffrey 'Alex' Clark #9513 [@aclark4life]\nAdd release notes for #9394, #9419 and #9456 #9467 [@radarhere]\nAdd Amiga Workbench .info loader to 3rd party plugins list #9459 [@bitplane]\nMerge PFM documentation into PPM #9434 [@radarhere]\nUpdate macOS tested Pillow versions #9431 [@radarhere]\nFix CVE number #9430 [@hugovk]\nDependencies\nUpdate xz to 5.8.3 #9523 [@radarhere]\nUpdate libjpeg-turbo to 3.1.4.1 #9507 [@radarhere]\nUpdate libpng to 1.6.56 #9499 [@radarhere]\nUpdate freetype to 2.14.3 #9485 [@radarhere]\nUpdated libavif to 1.4.1 #9479 [@radarhere]\nUpdated harfbuzz to 13.2.1 #9461 [@radarhere]\nUpdate Ghostscript to 10.7.0 #9469 [@radarhere]\nUpdate harfbuzz to 13.0.1 #9453 [@radarhere]\nUpdate libavif to 1.4.0 #9460 [@radarhere]\nUpdate freetype to 2.14.2 #9449 [@radarhere]\nUpdate actions/download-artifact action to v8 #9451 [@renovate[bot]]\nUpdated libpng to 1.6.55 #9425 [@radarhere]\nTesting\nCleanup .spider extension in the same test where it is added #9517 [@radarhere]\nRun tests in parallel via tox for 3.5x speedup #9516 [@hugovk]\nEnable colour in CI logs #9486 [@hugovk]\nUpdate Ghostscript to 10.7.0 #9469 [@radarhere]\nSimplify TGA test code #9477 [@radarhere]\nUpdate tests to check for ValueError when encoding an empty image #9464 [@radarhere]\nUpgrade CI from macos-15-intel to macos-26-intel #9454 [@hugovk]\nAdd check-case-conflict hook #9446 [@radarhere]\nSpecify platform when pulling docker image #9440 [@radarhere]\nGHA: Cache libavif and webp builds for Ubuntu #9437 [@hugovk]\nUpdate macOS tested Pillow versions #9431 [@radarhere]\nOther changes\nCheck calloc return value #9527 [@radarhere]\nCheck all allocs in the Arrow tree #9488 [@wiredfool]\nReject non-numeric elements inside list coords #9526 [@hugovk]\nMove variable declaration inside define #9525 [@radarhere]\nResize tall images vertically first #9524 [@radarhere]\nAvoid overflow by not adding extents together #9520 [@hugovk]\nUse long for glyph position #9518 [@hugovk]\nRaise an error if the trailer chain loops back on itself #9519 [@hugovk]\nOnly read as much data from gzip-decompressed data as necessary #9521 [@hugovk]\nAllow None extents in C setimage() #9504 [@radarhere]\nUse critical sections to protect FontObject #9498 [@colesbury]\nAdd ImageText.Text.wrap() to wrap text #9286 [@radarhere]\nAlways call StubHandler open() when opening StubImageFile #9412 [@radarhere]\nImproved BCn overflow check #9043 [@radarhere]\nImage will never be None #9512 [@radarhere]\nRaise EOFError when seeking too far in PSD #9388 [@radarhere]\nRaise error if ImageGrab subprocess gives non-zero returncode #9321 [@radarhere]\nAllow for different palette entry sizes when correcting BMP pixel data offset #9472 [@radarhere]\nIgnore unspecified extra samples for TIFF separate planar configuration #9514 [@radarhere]\nAdd PERF to lint and fix findings #9510 [@hugovk]\nSwitch iOS back to macos-15-intel #9509 [@radarhere]\nCatch struct.error #9505 [@radarhere]\nCheck PyCapsule_GetPointer and PyBytes_FromStringAndSize return values #9508 [@radarhere]\nFix missing null dereference checks #9489 [@wiredfool]\nCI: Retry failed downloads #9506 [@hugovk]\nUse PyModule_AddObjectRef #9503 [@radarhere]\nRelease reference to encoder on error #9500 [@radarhere]\nFixed AVIF and WEBP dealloc #9501 [@radarhere]\nCheck PyType_Ready return values #9502 [@radarhere]\nCheck if PyObject_CallMethod result is NULL #9494 [@radarhere]\nDo not use palette from grayscale or bilevel colorspace when reading JPEG2000 images #9468 [@radarhere]\nIf TGA v2 extension area specifies no alpha, fill alpha channel #9478 [@radarhere]\nSet image pixels individually on 32-bit Windows #9492 [@radarhere]\nAdd error messages before returning NULL when encoding #9493 [@radarhere]\nFix _getxy refcount leaks #9487 [@hugovk]\nFix invalid test font #9483 [@radarhere]\nAdd Exif tag \"FrameRate\" #9470 [@zhiyuanouyang]\nSupport reading JPEG2000 images with CMYK palettes #9456 [@radarhere]\nSimplify setimage() by always passing extents #9395 [@radarhere]\nIf bitmap buffer is empty, do not render anything #8324 [@radarhere]\nChange to ValueError when encoding an empty image #9394 [@radarhere]\nAdd FontFile.to_imagefont() #9419 [@fjhenigman]\n[pre-commit.ci] pre-commit autoupdate #9450 [@pre-commit-ci[bot]]\nUse walrus operator #9448 [@radarhere]\nOnly close file handle in ImagePalette.save() if it was opened internally #9444 [@bysiber]\nFix self.decode typo #9445 [@bysiber]\nFix BMP RLE delta escape reading from wrong file position #9443 [@bysiber]\nCorrect error check when encoding AVIF images #9442 [@radarhere]\nFix unexpected error when saving zero dimension images #9391 [@radarhere]\nUse uppercase format ID for PALM #9435 [@radarhere]\nContributors\nwiredfool, aclark4life, and 7 other contributors\nAssets\n2\nLoading\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83d\udc4d\n1\nluigifab reacted with thumbs up emoji\n\ud83c\udf89\n1\nEDM115 reacted with hooray emoji\nAll reactions\n\ud83d\udc4d\n1 reaction\n\ud83c\udf89\n1 reaction\n2 people reacted"
+    },
+    "https://github.com/python-pillow/Pillow/security/advisories/GHSA-r73j-pqj5-w3x7": {
+      "text": "PDF Parsing Trailer Infinite Loop (DoS) \u00b7 Advisory \u00b7 python-pillow/Pillow \u00b7 GitHubpip\n\nRepository navigation\nPDF Parsing Trailer Infinite Loop (DoS)\nModerate\naclark4life\npublished\nGHSA-r73j-pqj5-w3x7\nApr 23, 2026\nPackage\nPillow\n(pip)\nAffected versions\n>= 5.1.0, < 12.2.0\nPatched versions\n12.2.0\nDescription\nImpact\nAn attacker can supply a malicious PDF that causes the process to hang indefinitely, consuming 100% CPU and making the application unresponsive.\nPatches\nPatched version: 12.2.0.\nPdfParser (introduced in Pillow 5.1.0) follows Prev pointers in PDF trailers to read cross-reference sections. If a\ntrailer's Prev pointer references an offset that has already been processed \u2014 either pointing to itself or forming a\nlonger cycle \u2014 the parser enters an infinite loop. Pillow now tracks previously processed trailer offsets and raises an\nerror if a cycle is detected.\nWorkarounds\nUse any version but the affected versions: >= 5.1.0, < 12.2.0\nReferences\nFix: #9519 (#9519)\nSeverity\nModerate\nCVE ID\nCVE-2026-42310\nWeaknesses\nWeakness\nCWE-835\nLoop with Unreachable Exit Condition\nThe product contains an iteration or loop with an exit condition that cannot be reached, i.e., an infinite loop.\nLearn more on MITRE.\nCredits\nkexinoh\nReporter\nradarhere\nRemediation developer"
+    },
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-42310": {
+      "redirect_to": "https://nvd.nist.gov/vuln/detail/cve-2026-42310"
+    },
+    "https://nvd.nist.gov/vuln/detail/cve-2026-42310": {
+      "text": "NVD - Home"
+    }
+  },
+  "recorded_at": "2026-12-12"
+}

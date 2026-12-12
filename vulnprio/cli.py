@@ -12,15 +12,16 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 from enum import StrEnum
 from importlib.metadata import version as package_version
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import typer
 
 from vulnprio import envfile
-from vulnprio.config import Config, ConfigError, load_config
+from vulnprio.config import API_KEY_ENV_VAR, Config, ConfigError, load_config, model_id
 from vulnprio.parsers import InputError
 from vulnprio.pipeline import ScanOptions
 from vulnprio.pipeline import scan as run_scan
@@ -131,7 +132,7 @@ def scan(
             "--agent",
             help="Research public exploit evidence for the top findings with an AI agent and "
             "add an exploit-maturity label. Never changes tiers. Needs ANTHROPIC_API_KEY and "
-            'pip install "vulnprio[agent]".',
+            'pip install "vulnprio\\[agent]".',
         ),
     ] = False,
     agent_max_steps: Annotated[
@@ -140,7 +141,7 @@ def scan(
             "--agent-max-steps",
             min=1,
             max=50,
-            help="Tool calls allowed per finding with --agent (default: [agent] max_steps, 8).",
+            help="Tool calls allowed per finding with --agent (default: \\[agent] max_steps, 8).",
         ),
     ] = None,
     verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Debug logging.")] = False,
@@ -187,7 +188,7 @@ def serve(
 ) -> None:
     """Serve the scan as an HTTP API (POST an SBOM to /scan, get the JSON report).
 
-    Needs the optional dependencies: pip install "vulnprio[api]".
+    Needs the optional dependencies: pip install "vulnprio\\[api]".
     """
     config = _start(verbose, config_path)
     try:
@@ -200,6 +201,98 @@ def serve(
     if host not in ("127.0.0.1", "localhost", "::1"):
         log.warning("Listening on %s: the API has no authentication", host)
     uvicorn.run(create_app(config), host=host, port=port, log_level="info", server_header=False)
+
+
+@app.command("eval-agent")
+def eval_agent(
+    cases: Annotated[
+        Path,
+        typer.Option(
+            "--cases",
+            file_okay=False,
+            help="Directory holding cases.json, fixtures/ and recordings/.",
+        ),
+    ] = Path("evals/agent"),
+    live: Annotated[
+        bool,
+        typer.Option(
+            "--live",
+            help="Call the model (needs ANTHROPIC_API_KEY), save its replies, then score them. "
+            "The tools still use the recorded fixtures.",
+        ),
+    ] = False,
+    recording: Annotated[
+        Path | None,
+        typer.Option(
+            "--recording",
+            dir_okay=False,
+            help="Recording to replay or write (default: <cases>/recordings/<model>.json).",
+        ),
+    ] = None,
+    config_path: Annotated[
+        Path | None,
+        typer.Option("--config", exists=True, dir_okay=False, help="Path to config.toml."),
+    ] = None,
+    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Debug logging.")] = False,
+) -> None:
+    """Score the exploit-research agent on fixed cases with known exploit status.
+
+    Offline by default: recorded tool responses and recorded model replies. Exits 1 when
+    precision for "exploit found" is below \\[agent] eval_min_precision, 2 on errors.
+    Needs the optional dependencies: pip install "vulnprio\\[agent]".
+    """
+    config = _start(verbose, config_path)
+    try:
+        from vulnprio.agent.claude import ClaudeAgentModel
+        from vulnprio.agent.evaluation import (
+            EvalError,
+            recording_path,
+            results_path,
+            run_eval,
+            save_recording,
+        )
+    except ImportError as exc:
+        typer.echo(
+            'Error: eval-agent needs extra packages: pip install "vulnprio[agent]"', err=True
+        )
+        raise typer.Exit(EXIT_ERROR) from exc
+
+    model_name = model_id()
+    live_model: ClaudeAgentModel | None = None
+    if live:
+        api_key = os.environ.get(API_KEY_ENV_VAR, "").strip()
+        if not api_key:
+            typer.echo(f"Error: --live needs {API_KEY_ENV_VAR}", err=True)
+            raise typer.Exit(EXIT_ERROR)
+        live_model = ClaudeAgentModel(api_key, model_name, config.llm)
+
+    async def run() -> tuple[Any, Any]:
+        try:
+            return await run_eval(
+                cases,
+                config,
+                model_name=model_name,
+                live_model=live_model,
+                recording_file=recording,
+            )
+        finally:
+            if live_model is not None:
+                await live_model.aclose()
+
+    try:
+        report, new_recording = asyncio.run(run())
+    except EvalError as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(EXIT_ERROR) from exc
+    if new_recording is not None:
+        target = recording or recording_path(cases, model_name)
+        save_recording(new_recording, target)
+        results = results_path(cases, model_name)
+        results.parent.mkdir(parents=True, exist_ok=True)
+        results.write_text(report.to_markdown(), encoding="utf-8")
+        log.info("Saved the recording to %s and the results to %s", target, results)
+    typer.echo(report.to_text(), nl=False)
+    raise typer.Exit(report.exit_code())
 
 
 @app.command()

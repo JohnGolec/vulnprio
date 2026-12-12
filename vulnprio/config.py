@@ -86,6 +86,8 @@ class AgentConfig(_Section):
     max_reference_chars: int = Field(default=4000, ge=500, le=20_000)
     # Reference pages larger than this are refused.
     max_reference_kb: int = Field(default=2048, ge=64, le=16_384)
+    # vulnprio eval-agent fails when precision for "exploit found" is below this.
+    eval_min_precision: float = Field(default=0.8, ge=0.0, le=1.0)
 
     @field_validator("vendor_domains")
     @classmethod

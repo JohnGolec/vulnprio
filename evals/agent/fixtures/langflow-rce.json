@@ -1,0 +1,572 @@
+{
+  "advisory_id": "GHSA-rvqx-wpfh-mfx7",
+  "case_id": "langflow-rce",
+  "epss": {
+    "cve_id": "CVE-2025-3248",
+    "percentile": 0.99984,
+    "probability": 0.99982,
+    "score_date": "2026-12-11"
+  },
+  "kev": {
+    "cve_id": "CVE-2025-3248",
+    "date_added": "2025-05-05",
+    "due_date": "2025-05-26",
+    "name": "Langflow Missing Authentication Vulnerability",
+    "ransomware_use": true
+  },
+  "nvd": {
+    "format": "NVD_CVE",
+    "resultsPerPage": 1,
+    "startIndex": 0,
+    "timestamp": "2026-12-12T06:37:22.954",
+    "totalResults": 1,
+    "version": "2.0",
+    "vulnerabilities": [
+      {
+        "cve": {
+          "id": "CVE-2025-3248",
+          "lastModified": "2026-10-08T16:16:52.420",
+          "published": "2025-04-07T15:15:44.897",
+          "references": [
+            {
+              "source": "disclosure@vulncheck.com",
+              "tags": [
+                "Patch"
+              ],
+              "url": "https://github.com/langflow-ai/langflow/pull/6911"
+            },
+            {
+              "source": "disclosure@vulncheck.com",
+              "tags": [
+                "Release Notes"
+              ],
+              "url": "https://github.com/langflow-ai/langflow/releases/tag/1.3.0"
+            },
+            {
+              "source": "disclosure@vulncheck.com",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.horizon3.ai/attack-research/disclosures/unsafe-at-any-speed-abusing-python-exec-for-unauth-rce-in-langflow-ai/"
+            },
+            {
+              "source": "disclosure@vulncheck.com",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.vulncheck.com/advisories/langflow-unauthenticated-rce"
+            },
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "tags": [
+                "US Government Resource"
+              ],
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-3248"
+            }
+          ],
+          "vulnStatus": "Analyzed"
+        }
+      }
+    ]
+  },
+  "osv_record": {
+    "affected": [
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2025/06/GHSA-rvqx-wpfh-mfx7/GHSA-rvqx-wpfh-mfx7.json"
+        },
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "langflow",
+          "purl": "pkg:pypi/langflow"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.3.0"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "0.0.31",
+          "0.0.32",
+          "0.0.33",
+          "0.0.40",
+          "0.0.44",
+          "0.0.45",
+          "0.0.46",
+          "0.0.52",
+          "0.0.53",
+          "0.0.54",
+          "0.0.55",
+          "0.0.56",
+          "0.0.57",
+          "0.0.58",
+          "0.0.61",
+          "0.0.62",
+          "0.0.63",
+          "0.0.64",
+          "0.0.65",
+          "0.0.66",
+          "0.0.67",
+          "0.0.68",
+          "0.0.69",
+          "0.0.70",
+          "0.0.71",
+          "0.0.72",
+          "0.0.73",
+          "0.0.74",
+          "0.0.75",
+          "0.0.76",
+          "0.0.78",
+          "0.0.79",
+          "0.0.80",
+          "0.0.81",
+          "0.0.83",
+          "0.0.84",
+          "0.0.85",
+          "0.0.86",
+          "0.0.87",
+          "0.0.88",
+          "0.0.89",
+          "0.1.0",
+          "0.1.2",
+          "0.1.3",
+          "0.1.4",
+          "0.1.5",
+          "0.1.6",
+          "0.1.7",
+          "0.2.0",
+          "0.2.1",
+          "0.2.10",
+          "0.2.11",
+          "0.2.12",
+          "0.2.13",
+          "0.2.2",
+          "0.2.3",
+          "0.2.4",
+          "0.2.5",
+          "0.2.6",
+          "0.2.7",
+          "0.2.8",
+          "0.2.9",
+          "0.3.0",
+          "0.3.1",
+          "0.3.2",
+          "0.3.3",
+          "0.3.4",
+          "0.4.0",
+          "0.4.1",
+          "0.4.10",
+          "0.4.11",
+          "0.4.12",
+          "0.4.14",
+          "0.4.15",
+          "0.4.16",
+          "0.4.17",
+          "0.4.18",
+          "0.4.19",
+          "0.4.2",
+          "0.4.20",
+          "0.4.21",
+          "0.4.3",
+          "0.4.4",
+          "0.4.5",
+          "0.4.6",
+          "0.4.7",
+          "0.4.8",
+          "0.4.9",
+          "0.5.0",
+          "0.5.0a0",
+          "0.5.0a1",
+          "0.5.0a2",
+          "0.5.0a3",
+          "0.5.0a4",
+          "0.5.0a5",
+          "0.5.0a6",
+          "0.5.0b0",
+          "0.5.0b2",
+          "0.5.0b3",
+          "0.5.0b4",
+          "0.5.0b5",
+          "0.5.0b6",
+          "0.5.1",
+          "0.5.10",
+          "0.5.11",
+          "0.5.12",
+          "0.5.2",
+          "0.5.3",
+          "0.5.4",
+          "0.5.5",
+          "0.5.6",
+          "0.5.7",
+          "0.5.8",
+          "0.5.9",
+          "0.6.0",
+          "0.6.0rc1",
+          "0.6.1",
+          "0.6.10",
+          "0.6.11",
+          "0.6.12",
+          "0.6.14",
+          "0.6.15",
+          "0.6.16",
+          "0.6.17",
+          "0.6.18",
+          "0.6.19",
+          "0.6.2",
+          "0.6.3",
+          "0.6.3a0",
+          "0.6.3a1",
+          "0.6.3a2",
+          "0.6.3a3",
+          "0.6.3a4",
+          "0.6.3a5",
+          "0.6.3a6",
+          "0.6.3a7",
+          "0.6.4",
+          "0.6.4a0",
+          "0.6.4a1",
+          "0.6.5",
+          "0.6.5a0",
+          "0.6.5a1",
+          "0.6.5a10",
+          "0.6.5a11",
+          "0.6.5a12",
+          "0.6.5a13",
+          "0.6.5a2",
+          "0.6.5a3",
+          "0.6.5a4",
+          "0.6.5a5",
+          "0.6.5a6",
+          "0.6.5a7",
+          "0.6.5a8",
+          "0.6.5a9",
+          "0.6.6",
+          "0.6.7",
+          "0.6.7a1",
+          "0.6.7a2",
+          "0.6.7a3",
+          "0.6.7a5",
+          "0.6.8",
+          "0.6.9",
+          "1.0.0",
+          "1.0.0a0",
+          "1.0.0a1",
+          "1.0.0a10",
+          "1.0.0a11",
+          "1.0.0a12",
+          "1.0.0a13",
+          "1.0.0a14",
+          "1.0.0a15",
+          "1.0.0a17",
+          "1.0.0a18",
+          "1.0.0a19",
+          "1.0.0a2",
+          "1.0.0a20",
+          "1.0.0a21",
+          "1.0.0a22",
+          "1.0.0a23",
+          "1.0.0a24",
+          "1.0.0a25",
+          "1.0.0a26",
+          "1.0.0a27",
+          "1.0.0a28",
+          "1.0.0a29",
+          "1.0.0a3",
+          "1.0.0a30",
+          "1.0.0a31",
+          "1.0.0a32",
+          "1.0.0a33",
+          "1.0.0a34",
+          "1.0.0a35",
+          "1.0.0a36",
+          "1.0.0a37",
+          "1.0.0a38",
+          "1.0.0a39",
+          "1.0.0a4",
+          "1.0.0a40",
+          "1.0.0a41",
+          "1.0.0a42",
+          "1.0.0a43",
+          "1.0.0a44",
+          "1.0.0a45",
+          "1.0.0a46",
+          "1.0.0a47",
+          "1.0.0a48",
+          "1.0.0a49",
+          "1.0.0a5",
+          "1.0.0a50",
+          "1.0.0a51",
+          "1.0.0a52",
+          "1.0.0a53",
+          "1.0.0a55",
+          "1.0.0a56",
+          "1.0.0a57",
+          "1.0.0a58",
+          "1.0.0a59",
+          "1.0.0a6",
+          "1.0.0a60",
+          "1.0.0a61",
+          "1.0.0a7",
+          "1.0.0a8",
+          "1.0.0a9",
+          "1.0.0rc0",
+          "1.0.0rc1",
+          "1.0.1",
+          "1.0.10",
+          "1.0.11",
+          "1.0.12",
+          "1.0.13",
+          "1.0.14",
+          "1.0.15",
+          "1.0.16",
+          "1.0.17",
+          "1.0.18",
+          "1.0.19",
+          "1.0.19.post1",
+          "1.0.19.post2",
+          "1.0.2",
+          "1.0.3",
+          "1.0.4",
+          "1.0.5",
+          "1.0.6",
+          "1.0.7",
+          "1.0.8",
+          "1.0.9",
+          "1.1.0",
+          "1.1.1",
+          "1.1.2",
+          "1.1.3",
+          "1.1.4",
+          "1.1.4.post1",
+          "1.2.0"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2025/06/GHSA-rvqx-wpfh-mfx7/GHSA-rvqx-wpfh-mfx7.json"
+        },
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "langflow-base",
+          "purl": "pkg:pypi/langflow-base"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0.3.0"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "0.0.13",
+          "0.0.14",
+          "0.0.15",
+          "0.0.16",
+          "0.0.17",
+          "0.0.18",
+          "0.0.19",
+          "0.0.20",
+          "0.0.21",
+          "0.0.22",
+          "0.0.23",
+          "0.0.24",
+          "0.0.25",
+          "0.0.26",
+          "0.0.27",
+          "0.0.28",
+          "0.0.29",
+          "0.0.30",
+          "0.0.31",
+          "0.0.32",
+          "0.0.33",
+          "0.0.34",
+          "0.0.35",
+          "0.0.36",
+          "0.0.37",
+          "0.0.38",
+          "0.0.39",
+          "0.0.40",
+          "0.0.41",
+          "0.0.42",
+          "0.0.43",
+          "0.0.44",
+          "0.0.45",
+          "0.0.46",
+          "0.0.47",
+          "0.0.48",
+          "0.0.49",
+          "0.0.50",
+          "0.0.51",
+          "0.0.52",
+          "0.0.53",
+          "0.0.54",
+          "0.0.55",
+          "0.0.56",
+          "0.0.57",
+          "0.0.58",
+          "0.0.59",
+          "0.0.60",
+          "0.0.61",
+          "0.0.62",
+          "0.0.63",
+          "0.0.64",
+          "0.0.66",
+          "0.0.67",
+          "0.0.68",
+          "0.0.69",
+          "0.0.70",
+          "0.0.71",
+          "0.0.72",
+          "0.0.73",
+          "0.0.74",
+          "0.0.75",
+          "0.0.76",
+          "0.0.77",
+          "0.0.78",
+          "0.0.79",
+          "0.0.80",
+          "0.0.81",
+          "0.0.82",
+          "0.0.83",
+          "0.0.84",
+          "0.0.85",
+          "0.0.86",
+          "0.0.87",
+          "0.0.88",
+          "0.0.89",
+          "0.0.90",
+          "0.0.91",
+          "0.0.92",
+          "0.0.93",
+          "0.0.94",
+          "0.0.95",
+          "0.0.96",
+          "0.0.97",
+          "0.0.98",
+          "0.0.99",
+          "0.1.0",
+          "0.1.1",
+          "0.1.2",
+          "0.1.3",
+          "0.1.4",
+          "0.1.4.post1",
+          "0.2.0"
+        ]
+      }
+    ],
+    "aliases": [
+      "CVE-2025-3248",
+      "PYSEC-2025-36",
+      "PYSEC-2026-380"
+    ],
+    "database_specific": {
+      "cwe_ids": [
+        "CWE-94"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2025-06-17T20:14:26Z",
+      "nvd_published_at": null,
+      "severity": "CRITICAL"
+    },
+    "details": "Langflow versions prior to 1.3.0 are susceptible to code injection in the /api/v1/validate/code endpoint. A remote and unauthenticated attacker can send crafted HTTP requests to execute arbitrary code.",
+    "id": "GHSA-rvqx-wpfh-mfx7",
+    "modified": "2026-10-27T17:00:04.069278735Z",
+    "published": "2025-06-17T20:14:26Z",
+    "references": [
+      {
+        "type": "WEB",
+        "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-rvqx-wpfh-mfx7"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3248"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/langflow-ai/langflow/pull/6911"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/langflow-ai/langflow/commit/faac4db133de32fcb6d483fa9ff52f40ce42bdc0"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://github.com/langflow-ai/langflow"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/langflow-ai/langflow/releases/tag/1.3.0"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/pypa/advisory-database/tree/main/vulns/langflow-base/PYSEC-2026-380.yaml"
+      },
+      {
+        "type": "WEB",
+        "url": "https://pypi.org/project/langflow-base"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-3248"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.horizon3.ai/attack-research/disclosures/unsafe-at-any-speed-abusing-python-exec-for-unauth-rce-in-langflow-ai"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.vulncheck.com/advisories/langflow-unauthenticated-rce"
+      }
+    ],
+    "related": [
+      "CVE-2026-33017"
+    ],
+    "schema_version": "1.9.2",
+    "severity": [
+      {
+        "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:A",
+        "type": "CVSS_V4"
+      }
+    ],
+    "summary": "Langflow Unauth RCE"
+  },
+  "pages": {
+    "https://github.com/langflow-ai/langflow": {
+      "text": "GitHub - langflow-ai/langflow: Langflow is a powerful tool for building and deploying AI-powered agents and workflows. \u00b7 GitHub\n\nRepository navigation\nlangflow\nPublic\nNotificationsYou must be signed in to change notification settings\nFork10.5k (10.5k)\nStar157k (157k)You must be signed in to star a repository\nAbout\nLangflow is a powerful tool for building and deploying AI-powered agents and workflows.\nwww.langflow.org\nTopics\nagentschatgptgenerative-ailarge-language-modelsmultiagentreact-flow\nResources\nReadme\nMIT license\nCode of conduct\nCode of conduct\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n157.2k stars\nWatchers\n506 watching\nForks\n10.5k forks\nReport repository\nmain\nBranchesTags\nGo to file\nCode\nOpen more actions menu\nLatest commit\nHistory\n20,080 Commits\n20,080 Commits\nFolders and files\nNameName\nLast commit message\nLast commit date\n.agents/skills\n.agents/skills\n.cursor\n.cursor\n.devcontainer\n.devcontainer\n.github\n.github\n.hashicorp/vault-radar\n.hashicorp/vault-radar\n.release-artifacts\n.release-artifacts\n.vscode\n.vscode\ndeploy\ndeploy\ndesign\ndesign\ndocker\ndocker\ndocker_example\ndocker_example\ndocs\ndocs\nregressions\nregressions\nscripts\nscripts\nsrc\nsrc\n.coderabbit.yaml\n.coderabbit.yaml\n.composio.lock\n.composio.lock\n.dockerignore\n.dockerignore\n.env.example\n.env.example\n.eslintrc.json\n.eslintrc.json\n.gitattributes\n.gitattributes\n.gitignore\n.gitignore\n.pre-commit-config.yaml\n.pre-commit-config.yaml\n.secrets.baseline\n.secrets.baseline\n.whitesource\n.whitesource\nAGENTS-example.md\nAGENTS-example.md\nAGENTS.md\nAGENTS.md\nBUNDLE_API.md\nBUNDLE_API.md\nCLAUDE.md\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nCONTRIBUTING.md\nDESIGN.md\nDESIGN.md\nDEVELOPMENT.md\nDEVELOPMENT.md\nLICENSE\nLICENSE\nMakefile\nMakefile\nMakefile.frontend\nMakefile.frontend\nREADME.md\nREADME.md\nRELEASE.md\nRELEASE.md\nSECURITY.md\nSECURITY.md\nci-skip-analysis.md\nci-skip-analysis.md\ncodecov.yml\ncodecov.yml\npackage-lock.json\npackage-lock.json\npackage.json\npackage.json\npyproject.toml\npyproject.toml\nrender.yaml\nrender.yaml\nty-baseline.json\nty-baseline.json\nuv.lock\nuv.lock\nwss-generated.config\nwss-generated.config\nView all files\nRepository files navigation\nLangflow is a powerful platform for building and deploying AI-powered agents and workflows. It provides developers with both a visual authoring experience and built-in API and MCP servers that turn every workflow into a tool that can be integrated into applications built on any framework or stack. Langflow comes with batteries included and supports all major LLMs, vector databases and a growing library of AI tools.\n\u2728 Highlight features\nVisual builder interface to quickly get started and iterate.\nSource code access lets you customize any component using Python.\nInteractive playground to immediately test and refine your flows with step-by-step control.\nMulti-agent orchestration with conversation management and retrieval.\nDeploy as an API or export as JSON for Python apps.\nDeploy as an MCP server and turn your flows into tools for MCP clients.\nObservability with LangSmith, LangFuse and other integrations.\nEnterprise-ready security and scalability.\n\ud83d\udda5\ufe0f Langflow Desktop\nLangflow Desktop is the easiest way to get started with Langflow. All dependencies are included, so you don't need to manage Python environments or install packages manually.\nAvailable for Windows and macOS.\n\ud83d\udce5 Download Langflow Desktop\n\u26a1\ufe0f Quickstart\nInstall locally (recommended)\nRequires Python 3.11 through 3.14 and uv (recommended package manager).\nInstall\nFrom a fresh directory, run:\nuv pip install langflow -U\nThe latest Langflow package is installed.\nFor more information, see Install and run the Langflow OSS Python package.\nRun\nOfficial release packages and tagged source archives disable automatic login by default. Set LANGFLOW_SUPERUSER_PASSWORD before starting Langflow, then sign in with the username langflow (or your configured LANGFLOW_SUPERUSER). Development branches retain automatic login by default. See authentication configuration.\nTo start Langflow, run:\nuv run langflow run\nLangflow starts at http://127.0.0.1:7860.\nThat's it! You're ready to build with Langflow! \ud83c\udf89\n\ud83d\udce6 Other install options\nRun from source\nIf you've cloned this repository and want to contribute, run this command from the repository root:\nmake run_cli\nFor more information, see DEVELOPMENT.md.\nDocker\nSet and export a strong password before starting the container (Bash):\nread -rsp \"Langflow administrator password: \" LANGFLOW_SUPERUSER_PASSWORD; echo\nexport LANGFLOW_SUPERUSER_PASSWORD\ndocker run -p 7860:7860 -e LANGFLOW_SUPERUSER_PASSWORD langflowai/langflow:latest\nLangflow is available at http://localhost:7860/. Sign in as langflow with the password you entered. Official Docker images require authentication by default.\nIf you already have an auto-login installation, follow the upgrade instructions before switching defaults.\nFor configuration options, see the Docker deployment guide.\n\ud83d\udee1\ufe0f Security\nFor security information, see our Security Policy.\n\ud83d\ude80 Deployment\nLangflow is completely open source and you can deploy it to all major deployment clouds. To learn how to deploy Langflow, see our Langflow deployment guides.\n\u2b50 Stay up-to-date\nStar Langflow on GitHub to be instantly notified of new releases.\n\ud83d\udc4b Contribute\nWe welcome contributions from developers of all levels. If you'd like to contribute, please check our contributing guidelines and help make Langflow more accessible.\n\u2764\ufe0f Contributors\nAbout\nLangflow is a powerful tool for building and deploying AI-powered agents and workflows.\nwww.langflow.org\nTopics\nagentschatgptgenerative-ailarge-language-modelsmultiagentreact-flow\nResources\nReadme\nMIT license\nCode of conduct\nCode of conduct\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n157.2k stars\nWatchers\n506 watching\nForks\n10.5k forks\nReport repository\nReleases\nUsed by\nContributors\nLanguages"
+    },
+    "https://github.com/langflow-ai/langflow/commit/faac4db133de32fcb6d483fa9ff52f40ce42bdc0": {
+      "text": "fix: auth current user on code validation (#6911) \u00b7 langflow-ai/langflow@faac4db \u00b7 GitHub\n\nRepository navigation\nCommit faac4db\nBrowse filesBrowse the repository at this point in the historyBrowse files\n3 peopleauthored\nfix: auth current user on code validation (#6911)\n* Add user auth for /code endpoint\n* import\n* revert\n* [autofix.ci] apply automated fixes\n* [autofix.ci] apply automated fixes (attempt 2/3)\n* ruff\n* fix tests\n* [autofix.ci] apply automated fixes\n* ruff\n---------\nCo-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>\nCo-authored-by: Nadir J <31660040+NadirJ@users.noreply.github.com>\n1 parent e1ee081 commit faac4db\nCopy full SHA for faac4db\n3 files changed\n+36-12Lines changed: 36 additions & 12 deletions\nFile tree\nExpand file treeCollapse file tree\nOpen diff view settings\nFilter options\nsrc/backend\nbase/langflow/api/v1\nvalidate.py\ntests/unit\napi/v1\ntest_validate.py\ntest_endpoints.py\nExpand file treeCollapse file tree\nOpen diff view settings\nCollapse file\n\u200esrc/backend/base/langflow/api/v1/validate.py\u200e\nCopy file name to clipboardExpand all lines: src/backend/base/langflow/api/v1/validate.py\n+2-1Lines changed: 2 additions & 1 deletion\nOriginal file line numberDiff line numberDiff line change\n@@ -1,6 +1,7 @@\n11\nfrom fastapi import APIRouter, HTTPException\n22\nfrom loguru import logger\n33\n4+\nfrom langflow.api.utils import CurrentActiveUser\n45\nfrom langflow.api.v1.base import Code, CodeValidationResponse, PromptValidationResponse, ValidatePromptRequest\n56\nfrom langflow.base.prompts.api_utils import process_prompt_template\n67\nfrom langflow.utils.validate import validate_code\n@@ -10,7 +11,7 @@\n1011\n1112\n1213\n@router.post(\"/code\", status_code=200)\n13-\nasync def post_validate_code(code: Code) -> CodeValidationResponse:\n14+\nasync def post_validate_code(code: Code, _current_user: CurrentActiveUser) -> CodeValidationResponse:\n1415\ntry:\n1516\nerrors = validate_code(code.code)\n1617\nreturn CodeValidationResponse(\nCollapse file\n\u200esrc/backend/tests/unit/api/v1/test_validate.py\u200e\nCopy file name to clipboardExpand all lines: src/backend/tests/unit/api/v1/test_validate.py\n+26-4Lines changed: 26 additions & 4 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -1,14 +1,16 @@\n1+\nimport pytest\n12\nfrom fastapi import status\n23\nfrom httpx import AsyncClient\n34\n45\n5-\nasync def test_post_validate_code(client: AsyncClient):\n6+\n@pytest.mark.usefixtures(\"active_user\")\n7+\nasync def test_post_validate_code(client: AsyncClient, logged_in_headers):\n68\ngood_code = \"\"\"\n79\nfrom pprint import pprint\n810\nvar = {\"a\": 1, \"b\": 2}\n911\npprint(var)\n1012\n\"\"\"\n11-\nresponse = await client.post(\"api/v1/validate/code\", json={\"code\": good_code})\n13+\nresponse = await client.post(\"api/v1/validate/code\", json={\"code\": good_code}, headers=logged_in_headers)\n1214\nresult = response.json()\n1315\n1416\nassert response.status_code == status.HTTP_200_OK\n@@ -17,7 +19,8 @@ async def test_post_validate_code(client: AsyncClient):\n1719\nassert \"function\" in result, \"The result must have a 'function' key\"\n1820\n1921\n20-\nasync def test_post_validate_prompt(client: AsyncClient):\n22+\n@pytest.mark.usefixtures(\"active_user\")\n23+\nasync def test_post_validate_prompt(client: AsyncClient, logged_in_headers):\n2124\nbasic_case = {\n2225\n\"name\": \"string\",\n2326\n\"template\": \"string\",\n@@ -48,10 +51,29 @@ async def test_post_validate_prompt(client: AsyncClient):\n4851\n\"metadata\": {},\n4952\n},\n5053\n}\n51-\nresponse = await client.post(\"api/v1/validate/prompt\", json=basic_case)\n54+\nresponse = await client.post(\"api/v1/validate/prompt\", json=basic_case, headers=logged_in_headers)\n5255\nresult = response.json()\n5356\n5457\nassert response.status_code == status.HTTP_200_OK\n5558\nassert isinstance(result, dict), \"The result must be a dictionary\"\n5659\nassert \"frontend_node\" in result, \"The result must have a 'frontend_node' key\"\n5760\nassert \"input_variables\" in result, \"The result must have an 'input_variables' key\"\n61+\n62+\n63+\n@pytest.mark.usefixtures(\"active_user\")\n64+\nasync def test_post_validate_prompt_with_invalid_data(client: AsyncClient, logged_in_headers):\n65+\ninvalid_case = {\n66+\n\"name\": \"string\",\n67+\n# Missing required fields\n68+\n\"frontend_node\": {\"template\": {}, \"is_input\": True},\n69+\n}\n70+\nresponse = await client.post(\"api/v1/validate/prompt\", json=invalid_case, headers=logged_in_headers)\n71+\nassert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY\n72+\n73+\n74+\nasync def test_post_validate_code_with_unauthenticated_user(client: AsyncClient):\n75+\ncode = \"\"\"\n76+\nprint(\"Hello World\")\n77+\n\"\"\"\n78+\nresponse = await client.post(\"api/v1/validate/code\", json={\"code\": code}, headers={\"Authorization\": \"Bearer fake\"})\n79+\nassert response.status_code == status.HTTP_401_UNAUTHORIZED\nCollapse file\n\u200esrc/backend/tests/unit/test_endpoints.py\u200e\nCopy file name to clipboardExpand all lines: src/backend/tests/unit/test_endpoints.py\n+8-7Lines changed: 8 additions & 7 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -127,15 +127,16 @@ async def test_get_all(client: AsyncClient, logged_in_headers):\n127127\nassert \"ChatOutput\" in json_response[\"outputs\"]\n128128\n129129\n130-\nasync def test_post_validate_code(client: AsyncClient):\n130+\n@pytest.mark.usefixtures(\"active_user\")\n131+\nasync def test_post_validate_code(client: AsyncClient, logged_in_headers):\n131132\n# Test case with a valid import and function\n132133\ncode1 = \"\"\"\n133134\nimport math\n134135\n135136\ndef square(x):\n136137\nreturn x ** 2\n137138\n\"\"\"\n138-\nresponse1 = await client.post(\"api/v1/validate/code\", json={\"code\": code1})\n139+\nresponse1 = await client.post(\"api/v1/validate/code\", json={\"code\": code1}, headers=logged_in_headers)\n139140\nassert response1.status_code == 200\n140141\nassert response1.json() == {\"imports\": {\"errors\": []}, \"function\": {\"errors\": []}}\n141142\n@@ -146,7 +147,7 @@ def square(x):\n146147\ndef square(x):\n147148\nreturn x ** 2\n148149\n\"\"\"\n149-\nresponse2 = await client.post(\"api/v1/validate/code\", json={\"code\": code2})\n150+\nresponse2 = await client.post(\"api/v1/validate/code\", json={\"code\": code2}, headers=logged_in_headers)\n150151\nassert response2.status_code == 200\n151152\nassert response2.json() == {\n152153\n\"imports\": {\"errors\": [\"No module named 'non_existent_module'\"]},\n@@ -160,19 +161,19 @@ def square(x):\n160161\ndef square(x)\n161162\nreturn x ** 2\n162163\n\"\"\"\n163-\nresponse3 = await client.post(\"api/v1/validate/code\", json={\"code\": code3})\n164+\nresponse3 = await client.post(\"api/v1/validate/code\", json={\"code\": code3}, headers=logged_in_headers)\n164165\nassert response3.status_code == 200\n165166\nassert response3.json() == {\n166167\n\"imports\": {\"errors\": []},\n167168\n\"function\": {\"errors\": [\"expected ':' (<unknown>, line 4)\"]},\n168169\n}\n169170\n170171\n# Test case with invalid JSON payload\n171-\nresponse4 = await client.post(\"api/v1/validate/code\", json={\"invalid_key\": code1})\n172+\nresponse4 = await client.post(\"api/v1/validate/code\", json={\"invalid_key\": code1}, headers=logged_in_headers)\n172173\nassert response4.status_code == 422\n173174\n174175\n# Test case with an empty code string\n175-\nresponse5 = await client.post(\"api/v1/validate/code\", json={\"code\": \"\"})\n176+\nresponse5 = await client.post(\"api/v1/validate/code\", json={\"code\": \"\"}, headers=logged_in_headers)\n176177\nassert response5.status_code == 200\n177178\nassert response5.json() == {\"imports\": {\"errors\": []}, \"function\": {\"errors\": []}}\n178179\n@@ -183,7 +184,7 @@ def square(x)\n183184\ndef square(x)\n184185\nreturn x ** 2\n185186\n\"\"\"\n186-\nresponse6 = await client.post(\"api/v1/validate/code\", json={\"code\": code6})\n187+\nresponse6 = await client.post(\"api/v1/validate/code\", json={\"code\": code6}, headers=logged_in_headers)\n187188\nassert response6.status_code == 200\n188189\nassert response6.json() == {\n189190\n\"imports\": {\"errors\": []},\n0 commit comments\nComments\n0 (0)"
+    },
+    "https://github.com/langflow-ai/langflow/pull/6911": {
+      "text": "fix: auth current user on code validation by jordanrfrazier \u00b7 Pull Request #6911 \u00b7 langflow-ai/langflow \u00b7 GitHub\n\nRepository navigation\nfix: auth current user on code validation - #6911\n#6911\nMerged\njordanrfrazier merged 11 commits into\nmainlangflow-ai/langflow:mainfrom\nadd-current-user-authlangflow-ai/langflow:add-current-user-authCopy head branch name\nMar 5, 2025\nMerged\nfix: auth current user on code validation#6911\njordanrfrazier merged 11 commits into\nmainlangflow-ai/langflow:mainfrom\nadd-current-user-authlangflow-ai/langflow:add-current-user-authCopy head branch name\nConversation\njordanrfrazier\ncommented\nMar 4, 2025\nCopy link\nCopy Markdown\nCollaborator\nAuth current user on /code endpoint.\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nAll reactions\njordanrfrazier\nadded 2 commits\nMarch 3, 2025 18:26\nAdd user auth for /code endpoint\ndbae45f\nimport\n32e8666\ndosubot\nBot\nadded\nsize:XS\nThis PR changes 0-9 lines, ignoring generated files.\nbug\nSomething isn't working\nlabels\nMar 4, 2025\ngithub-actions\nBot\nadded\nbug\nSomething isn't working\nand removed\nbug\nSomething isn't working\nlabels\nMar 4, 2025\nrevert\n8d9ff7d\ngithub-actions\nBot\nadded\nbug\nSomething isn't working\nand removed\nbug\nSomething isn't working\nlabels\nMar 4, 2025\n[autofix.ci] apply automated fixes\n2c99c0a\ngithub-actions\nBot\nadded\nbug\nSomething isn't working\nand removed\nbug\nSomething isn't working\nlabels\nMar 4, 2025\n[autofix.ci] apply automated fixes (attempt 2/3)\n9fb1205\ngithub-actions\nBot\nadded\nbug\nSomething isn't working\nand removed\nbug\nSomething isn't working\nlabels\nMar 4, 2025\ncodspeed\nBot\ncommented\nMar 4, 2025\n\u2022\nedited\nLoading\nUh oh!\nThere was an error while loading. Please reload this page.\nCopy link\nCopy Markdown\nCodSpeed Performance Report\nMerging #6911 will degrade performances by 35.9%\nComparing add-current-user-auth (40eab67) with main (e5f654a)\nSummary\n\u26a1 1 improvements\n\u274c 1 regressions\n\u2705 17 untouched benchmarks\n\u26a0\ufe0f Please fix the performance issues or acknowledge them on CodSpeed.\nBenchmarks breakdown\nBenchmark\nBASE\nHEAD\nChange\n\u274c\ntest_build_flow_invalid_job_id\n8 ms\n12.5 ms\n-35.9%\n\u26a1\ntest_cancel_nonexistent_build\n13.8 ms\n10.5 ms\n+31.15%\nAll reactions\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nzzzming\napproved these changes\nMar 4, 2025\nView reviewed changes\ndosubot\nBot\nadded\nthe\nlgtm\nThis PR has been approved by a maintainer\nlabel\nMar 4, 2025\nruff\n1f2993f\ngithub-actions\nBot\nadded\nbug\nSomething isn't working\nand removed\nbug\nSomething isn't working\nlabels\nMar 4, 2025\nNadirJ\napproved these changes\nMar 4, 2025\nView reviewed changes\nMerge branch 'main' into add-current-user-auth\n44a8294\ngithub-actions\nBot\nadded\nbug\nSomething isn't working\nand removed\nbug\nSomething isn't working\nlabels\nMar 4, 2025\njordanrfrazier\nenabled auto-merge\nMarch 4, 2025 16:46\nMerge branch 'main' into add-current-user-auth\n40eab67\ngithub-actions\nBot\nadded\nbug\nSomething isn't working\nand removed\nbug\nSomething isn't working\nlabels\nMar 5, 2025\nfix tests\nf3f5691\n16 hidden items\nLoad more\u2026\ndosubot\nBot\nadded\nsize:M\nThis PR changes 30-99 lines, ignoring generated files.\nand removed\nsize:XS\nThis PR changes 0-9 lines, ignoring generated files.\nlabels\nMar 5, 2025\ngithub-actions\nBot\nadded\nbug\nSomething isn't working\nand removed\nbug\nSomething isn't working\nlabels\nMar 5, 2025\n[autofix.ci] apply automated fixes\n9386750\ngithub-actions\nBot\nadded\nbug\nSomething isn't working\nand removed\nbug\nSomething isn't working\nlabels\nMar 5, 2025\nruff\nb631488\ngithub-actions\nBot\nadded\nbug\nSomething isn't working\nand removed\nbug\nSomething isn't working\nlabels\nMar 5, 2025\njordanrfrazier\nadded this pull request to the merge queue\nMar 5, 2025\nMerged\nvia the queue into\nmain\nwith commit faac4db\nMar 5, 2025\njordanrfrazier\ndeleted the\nadd-current-user-auth\nbranch\nMarch 5, 2025 17:24\nYukiyukiyeah\npushed a commit\nthat referenced\nthis pull request\nMar 31, 2025\nfix: auth current user on code validation (#6911)\n\u2026\n4985f62\n* Add user auth for /code endpoint\n* import\n* revert\n* [autofix.ci] apply automated fixes\n* [autofix.ci] apply automated fixes (attempt 2/3)\n* ruff\n* fix tests\n* [autofix.ci] apply automated fixes\n* ruff\n---------\nCo-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>\nCo-authored-by: Nadir J <31660040+NadirJ@users.noreply.github.com>\nTakahiro-Yoko\nmentioned this pull request\nApr 12, 2025\nAdd Langflow unauth RCE module (CVE-2025-3248)\nrapid7/metasploit-framework#20022\nMerged\nottusp\ncommented\nAug 11, 2025\nCopy link\nCopy Markdown\nThis PR solves #696\nAll reactions\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nfDarkShadow\nmentioned this pull request\nJun 30, 2026\nCVE-2025-3248 \u2014 Langflow AI Unauthenticated Remote Code Execution via /api/v1/validate/code (KEV, CVSS 9.8, EPSS 1.000)\nfDarkShadow/noctis#186\nClosed\nLEEKIYOON-SEC\nmentioned this pull request\nJul 18, 2026\n[Argus] CVE-2025-3248: Langflow 1.3.0 \ubbf8\ub9cc \ubc84\uc804\uc758 /api/v1/validate/code \uc5d4\ub4dc\ud3ec\uc778\ud2b8\ub97c \ud1b5\ud55c \uc778\uc99d\ub418\uc9c0 \uc54a\uc740 \uc6d0\uaca9 \ucf54\ub4dc \uc2e4\ud589(RCE) \ucde8\uc57d\uc810\nLEEKIYOON-SEC/Argus-DEV#1420\nOpen\nSign up for free\nto join this conversation on GitHub.\nAlready have an account?\nSign in to comment\nReviewers\nzzzming\nzzzming approved these changes\nNadirJ\nNadirJ approved these changes\nUh oh!\nThere was an error while loading. Please reload this page.\nAssignees\nNo one assigned\nLabels\nbug\nSomething isn't working\nlgtm\nThis PR has been approved by a maintainer\nsize:M\nThis PR changes 30-99 lines, ignoring generated files.\nProjects\nNone yet\nMilestone\nNo milestone\nDevelopment\nSuccessfully merging this pull request may close these issues.\nUh oh!\nThere was an error while loading. Please reload this page.\n4 participants\nAdd this suggestion to a batch that can be applied as a single commit.This suggestion is invalid because no changes were made to the code.Suggestions cannot be applied while the pull request is closed.Suggestions cannot be applied while viewing a subset of changes.Only one suggestion per line can be applied in a batch.Add this suggestion to a batch that can be applied as a single commit.Applying suggestions on deleted lines is not supported.You must change the existing code in this line in order to create a valid suggestion.Outdated suggestions cannot be applied.This suggestion has been applied or marked resolved.Suggestions cannot be applied from pending reviews.Suggestions cannot be applied on multi-line comments.Suggestions cannot be applied while the pull request is queued to merge.Suggestion cannot be applied right now. Please check back later."
+    },
+    "https://github.com/langflow-ai/langflow/releases/tag/1.3.0": {
+      "text": "Release 1.3.0 \u00b7 langflow-ai/langflow \u00b7 GitHub\n\nRepository navigation\n1.3.0\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nNo results found\nView all tags\ngithub-actions\nreleased this\n31 Mar 21:25\n\u00b7\n4512 commits\nto refs/heads/main\nsince this release\n1.3.0\n6c2ff92\nThis commit was created on GitHub.com and signed with GitHub\u2019s verified signature.\nGPG key ID: B5690EEEBB952194\nVerified\nLearn about vigilant mode.\nWhat's Changed\n\u2728 New Features\nfeat: adding provider icon to agent by @edwinjosechittilappilly in #6741\nfeat: add search agent template by @VinciGit00 in #6730\nfeat: implement S3 bucket uploader component and unit test by @pedrocassalpacheco in #6146\nfeat: add map and extract endpoints with v1 updates for scrape and crawl by @aparupganguly in #6787\nfeat: Add more icons and QOL improvements to Astra DB component by @erichare in #6918\nfeat: add GPT4.5 to OpenAI model constants by @edwinjosechittilappilly in #6886\nfeat: Add JSON field extraction and enhanced URL validation by @Cristhianzl in #6051\nfeat: Enhance Webhook component by @Cristhianzl in #6313\nfeat: improving tool mode metadata updates and tables refresh by @edwinjosechittilappilly in #6935\nfeat: Add feature flag customization and astra tracking by @mfortman11 in #6963\nfeat: deprecate freeze and rename freeze path button by @lucaseduoli in #6821\nfeat: Add possibility to save flow to FS by @cbornet in #6841\nfeat: display the color itself instead of gray if there's only one color in the handle by @ogabrielluiz in #6980\nfeat: Change Anthropic SVG icon by @Cristhianzl in #6968\nfeat: add tool filter by @edwinjosechittilappilly in #6951\nFeat: add a support for OpenSearch and AstraDB components to yield the langchain vector_store connection object by @pedrocassalpacheco in #6998\nfeat: Add updateHiddenOutputs helper function to manage output visibility by @Cristhianzl in #6932\nfeat: Sync flows from FS to DB if flow has fs_path by @cbornet in #7043\nfeat: add a unified language model component. by @rodrigosnader in #6994\nfeat: add regex pattern extractor component by @raphaelchristi in #6015\nfeat: add pokedex agent template by @mendonk in #6885\nfeat: apify starter template by @MQ37 in #6784\nfeat: Needle Search Tool With Template by @JANHMS in #6648\nfeat: New parser component with multiple input types and stringify add on by @edwinjosechittilappilly in #6652\nfeat: Dynamic outputs for file component by @erichare in #7005\nfeat: Update AgentQL integration with new features by @colriot in #7089\nfeat: add agent component to skip update in template loading. by @edwinjosechittilappilly in #7077\nfeat: add detailed view for prompt component by @lucaseduoli in #7036\nfeat: Quality of Life improvements for Astra Component by @deon-sanchez in #6953\nfeat: create \"Diet Analysis\" tempalate by @ethanyu99 in #6660\nfeat: Publish Flow, API code update and UI components by @anovazzi1 in #6140\nfeat: add new Tab input by @lucaseduoli in #7032\nfeat: adds new JSON viewer by @anovazzi1 in #5407\nfeat: financial agent template by @jhpiedrahitao in #6246\nfeat: change params for models by @rodrigosnader in #6992\nfeat: Add dataframe output to data list components by @rodrigosnader in #6987\nfeat: add dataframe support for vector stores by @rodrigosnader in #6990\nfeat: gmail component by @abhishekpatil4 in #6915\nfeat: adds file management feature under feature flag, adds file dialog, adds files page by @lucaseduoli in #6134\nfeat: NVIDIA Model Component - QoL and detailed thinking toggle for reasoning models by @jordanrfrazier in #7070\nFeat: introducing Graph RAG component by @pedrocassalpacheco in #7056\nfeat: Add LambdaFilter for enhanced data filtering by @rodrigosnader in #7095\nfeat: add legacy tag deprecated components by @edwinjosechittilappilly in #7142\nfeat: voice mode by @phact in #4642\nfeat: add text sentiment analysis template by @Victor-w-Madeira in #6945\nfeat: enhance APIRequestComponent with new output methods by @rodrigosnader in #7148\nfeat: Add cURL command unescaping for API request parsing by @rodrigosnader in #7026\nfeat: Add truncation notification for large outputs by @Cristhianzl in #7212\nfeat: add new Opik Tracer by @Lothiraldan in #6928\nfeat: Enhance AstraDB tool component with vector search and metadata filter by @smatiolids in #6887\nfeat: enhance URL component with recursive crawling by @rodrigosnader in #7006\nfeat: add watsonx component by @galatro in #7080\nfeat: remove graph rag template by @Cristhianzl in #7289\nfeat: Add watsonx embedding component by @thiau in #7292\nfeat: Composio Component Upgrade by @deon-sanchez in #6905\nfeat: voice mode tts endpoint by @phact in #7294\nfeat: lmprove MCP langflow port selection and error handling by @edwinjosechittilappilly in #7327\nfeat: expose serialization truncation constants in /config route by @italojohnny in #7316\nfeat: add a unified local vector store by @rodrigosnader in #6995\nfeat: Update AgentQL templates by @desi003 in #7165\nfeat: deprecate Parsing component and replace them in starter projects by @edwinjosechittilappilly in #6697\n\ud83d\udc1b Bug Fixes\nfix: Fix crashes and enhance test reliability with session IDs by @ogabrielluiz in #6683\nfix: prevent UnboundLocalError in MessageStoreComponent by @YuhangWuAI in #6802\nfix: changed edge position on minimized and not updated node by @lucaseduoli in #6816\nfix: edges moving on just cloned flows by @lucaseduoli in #6819\nfix: changed stop build icon on components by @lucaseduoli in #6817\nfix: adds table dropdown cell editor using options defined in TableInput column by @lucaseduoli in #6825\nfix: update sqlalchemy dependencies in pyproject.toml by @ogabrielluiz in #6854\nfix: Remove unnecessary logger warning in NVIDIA ingest component by @ogabrielluiz in #6843\nfix: Add optional PostgreSQL dependencies for SQLAlchemy in langflow-base by @ogabrielluiz in #6865\nfix: Increase timeouts in Portfolio Website Code Generator test for improved reliability (nightly fix) by @Cristhianzl in #6908\nfix: langfuse trace get the right parent span by @tianzhipeng-git in #6844\nfix: Delete old logo and old dashboard by @deon-sanchez in #6884\nfix: update data validation in Data model by @ogabrielluiz in #6789\nfix: Send request origin in AgentQL request Headers by @wjwjtf in #6833\nfix: auth current user on code validation by @jordanrfrazier in #6911\nfix: set prepared threshold to none for migrations by @jordanrfrazier in #6912\nfix: remove empty space for hidden column by @edwinjosechittilappilly in #6954\nfix: changed badge to toggle on editable boolean fields on table component by @lucaseduoli in #6956\nfix: React Console Warnings and Accessibility Issues in Langflow Frontend by @Cristhianzl in #6950\nfix: improve ref naming causing fallback error on icons + regression test by @Cristhianzl in #6989\nfix: ensure end_all_traces is called at the end of all flow build events by @italojohnny in #6991\nfix: add code button decoration when throwing custom component in screen by @lucaseduoli in #6823\nfix: Add robust auto-login system with exponential backoff to fix authentication redirects in make command environments by @Cristhianzl in #6848\nfix: Update LoopComponent to use data instead of item by @ogabrielluiz in #7013\nfix: make header flow title occupy remaining space by @lucaseduoli in #7016\nfix: make chat input handle overflow by @lucaseduoli in #7014\nfix: make edit sticky notes mode occupy whole note by @lucaseduoli in #7012\nfix: bump frontend version to current version and add command to bump frontend version in Makefile by @lucaseduoli in #6948\nfix: allow Components with no Inputs to have tool mode by @ogabrielluiz in #6958\nfix: readded output inspection shortcut by @lucaseduoli in #6812\nfix: Disable retries in usePostValidateComponentCode mutation by @Cristhianzl in #7044\nfix: docker test trigger for poetry is wrong now is uv by @yihong0618 in #6743\nfix: Rename AgentQL components and add prompt parameter by @wjwjtf in #6834\nfix: p"
+    },
+    "https://github.com/langflow-ai/langflow/security/advisories/GHSA-rvqx-wpfh-mfx7": {
+      "text": "Langflow Unauth RCE \u00b7 Advisory \u00b7 langflow-ai/langflow \u00b7 GitHub\n\nRepository navigation\nLangflow Unauth RCE\nCritical\nkerinin\npublished\nGHSA-rvqx-wpfh-mfx7\nJun 17, 2025\nPackage\nlangflow\nAffected versions\n< 1.3.0\nPatched versions\n1.3.0\nDescription\nLangflow versions prior to 1.3.0 are susceptible to code injection in the /api/v1/validate/code endpoint. A remote and unauthenticated attacker can send crafted HTTP requests to execute arbitrary code.\nSeverity\nCritical\nCVE ID\nCVE-2025-3248\nWeaknesses\nNo CWEs"
+    },
+    "https://github.com/pypa/advisory-database/blob/main/vulns/langflow-base/PYSEC-2026-380.yaml": {
+      "text": "advisory-database/vulns/langflow-base/PYSEC-2026-380.yaml at main \u00b7 pypa/advisory-database \u00b7 GitHub\n\nRepository navigation\nFilesExpand file tree\nmain\n/\nPYSEC-2026-380.yaml\nCopy path\nBlame\nMore file actions\nBlame\nMore file actions\nLatest commit\nHistory\nHistory\nHistory\n138 lines (138 loc) \u00b7 2.61 KB\nmain\n/\nPYSEC-2026-380.yaml\nCopy path\nTop\nFile metadata and controls\nCode\nBlame\n138 lines (138 loc) \u00b7 2.61 KB\nRaw\nCopy raw file\nDownload raw file\nOpen symbols panel\nEdit and raw actions\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n120\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n135\n136\n137\n138\nid: PYSEC-2026-380\npublished: \"2026-06-29T11:50:38.282690Z\"\nmodified: \"2026-07-01T20:22:55.660388Z\"\naliases:\n- CVE-2025-3248\n- GHSA-rvqx-wpfh-mfx7\nsummary: Langflow Unauth RCE\ndetails: Langflow versions prior to 1.3.0 are susceptible to code injection in the /api/v1/validate/code endpoint. A remote and unauthenticated attacker can send crafted HTTP requests to execute arbitrary code.\naffected:\n- package:\nname: langflow-base\necosystem: PyPI\npurl: pkg:pypi/langflow-base\nranges:\n- type: ECOSYSTEM\nevents:\n- introduced: \"0\"\n- fixed: 0.3.0\nversions:\n- 0.0.13\n- 0.0.14\n- 0.0.15\n- 0.0.16\n- 0.0.17\n- 0.0.18\n- 0.0.19\n- 0.0.20\n- 0.0.21\n- 0.0.22\n- 0.0.23\n- 0.0.24\n- 0.0.25\n- 0.0.26\n- 0.0.27\n- 0.0.28\n- 0.0.29\n- 0.0.30\n- 0.0.31\n- 0.0.32\n- 0.0.33\n- 0.0.34\n- 0.0.35\n- 0.0.36\n- 0.0.37\n- 0.0.38\n- 0.0.39\n- 0.0.40\n- 0.0.41\n- 0.0.42\n- 0.0.43\n- 0.0.44\n- 0.0.45\n- 0.0.46\n- 0.0.47\n- 0.0.48\n- 0.0.49\n- 0.0.50\n- 0.0.51\n- 0.0.52\n- 0.0.53\n- 0.0.54\n- 0.0.55\n- 0.0.56\n- 0.0.57\n- 0.0.58\n- 0.0.59\n- 0.0.60\n- 0.0.61\n- 0.0.62\n- 0.0.63\n- 0.0.64\n- 0.0.66\n- 0.0.67\n- 0.0.68\n- 0.0.69\n- 0.0.70\n- 0.0.71\n- 0.0.72\n- 0.0.73\n- 0.0.74\n- 0.0.75\n- 0.0.76\n- 0.0.77\n- 0.0.78\n- 0.0.79\n- 0.0.80\n- 0.0.81\n- 0.0.82\n- 0.0.83\n- 0.0.84\n- 0.0.85\n- 0.0.86\n- 0.0.87\n- 0.0.88\n- 0.0.89\n- 0.0.90\n- 0.0.91\n- 0.0.92\n- 0.0.93\n- 0.0.94\n- 0.0.95\n- 0.0.96\n- 0.0.97\n- 0.0.98\n- 0.0.99\n- 0.1.0\n- 0.1.1\n- 0.1.2\n- 0.1.3\n- 0.1.4\n- 0.1.4.post1\n- 0.2.0\nreferences:\n- type: WEB\nurl: https://github.com/langflow-ai/langflow/security/advisories/GHSA-rvqx-wpfh-mfx7\n- type: ADVISORY\nurl: https://nvd.nist.gov/vuln/detail/CVE-2025-3248\n- type: WEB\nurl: https://github.com/langflow-ai/langflow/pull/6911\n- type: WEB\nurl: https://github.com/langflow-ai/langflow/commit/faac4db133de32fcb6d483fa9ff52f40ce42bdc0\n- type: PACKAGE\nurl: https://github.com/langflow-ai/langflow\n- type: WEB\nurl: https://github.com/langflow-ai/langflow/releases/tag/1.3.0\n- type: WEB\nurl: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-3248\n- type: WEB\nurl: https://www.horizon3.ai/attack-research/disclosures/unsafe-at-any-speed-abusing-python-exec-for-unauth-rce-in-langflow-ai\n- type: WEB\nurl: https://www.vulncheck.com/advisories/langflow-unauthenticated-rce\n- type: PACKAGE\nurl: https://pypi.org/project/langflow-base\n- type: ADVISORY\nurl: https://github.com/advisories/GHSA-rvqx-wpfh-mfx7\nseverity:\n- type: CVSS_V4\nscore: CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:A"
+    },
+    "https://github.com/pypa/advisory-database/tree/main/vulns/langflow-base/PYSEC-2026-380.yaml": {
+      "redirect_to": "https://github.com/pypa/advisory-database/blob/main/vulns/langflow-base/PYSEC-2026-380.yaml"
+    }
+  },
+  "recorded_at": "2026-12-12"
+}

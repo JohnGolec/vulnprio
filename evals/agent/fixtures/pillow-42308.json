@@ -1,0 +1,256 @@
+{
+  "advisory_id": "GHSA-wjx4-4jcj-g98j",
+  "case_id": "pillow-42308",
+  "epss": {
+    "cve_id": "CVE-2026-42308",
+    "percentile": 0.0168,
+    "probability": 0.00116,
+    "score_date": "2026-12-11"
+  },
+  "kev": null,
+  "nvd": {
+    "format": "NVD_CVE",
+    "resultsPerPage": 1,
+    "startIndex": 0,
+    "timestamp": "2026-12-12T06:39:11.554",
+    "totalResults": 1,
+    "version": "2.0",
+    "vulnerabilities": [
+      {
+        "cve": {
+          "id": "CVE-2026-42308",
+          "lastModified": "2026-07-24T21:10:00.143",
+          "published": "2026-05-09T06:16:09.793",
+          "references": [
+            {
+              "source": "security-advisories@github.com",
+              "tags": [
+                "Product",
+                "Release Notes"
+              ],
+              "url": "https://github.com/python-pillow/Pillow/releases/tag/12.2.0"
+            },
+            {
+              "source": "security-advisories@github.com",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/python-pillow/Pillow/security/advisories/GHSA-wjx4-4jcj-g98j"
+            }
+          ],
+          "vulnStatus": "Analyzed"
+        }
+      }
+    ]
+  },
+  "osv_record": {
+    "affected": [
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/05/GHSA-wjx4-4jcj-g98j/GHSA-wjx4-4jcj-g98j.json"
+        },
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "pillow",
+          "purl": "pkg:pypi/pillow"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "12.2.0"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "1.0",
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "1.5",
+          "1.6",
+          "1.7.0",
+          "1.7.1",
+          "1.7.2",
+          "1.7.3",
+          "1.7.4",
+          "1.7.5",
+          "1.7.6",
+          "1.7.7",
+          "1.7.8",
+          "10.0.0",
+          "10.0.1",
+          "10.1.0",
+          "10.2.0",
+          "10.3.0",
+          "10.4.0",
+          "11.0.0",
+          "11.1.0",
+          "11.2.1",
+          "11.3.0",
+          "12.0.0",
+          "12.1.0",
+          "12.1.1",
+          "2.0.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.2",
+          "2.3.0",
+          "2.3.1",
+          "2.3.2",
+          "2.4.0",
+          "2.5.0",
+          "2.5.1",
+          "2.5.2",
+          "2.5.3",
+          "2.6.0",
+          "2.6.1",
+          "2.6.2",
+          "2.7.0",
+          "2.8.0",
+          "2.8.1",
+          "2.8.2",
+          "2.9.0",
+          "3.0.0",
+          "3.1.0",
+          "3.1.0.rc1",
+          "3.1.0rc1",
+          "3.1.1",
+          "3.1.2",
+          "3.2.0",
+          "3.3.0",
+          "3.3.1",
+          "3.3.2",
+          "3.3.3",
+          "3.4.0",
+          "3.4.1",
+          "3.4.2",
+          "4.0.0",
+          "4.1.0",
+          "4.1.1",
+          "4.2.0",
+          "4.2.1",
+          "4.3.0",
+          "5.0.0",
+          "5.1.0",
+          "5.2.0",
+          "5.3.0",
+          "5.4.0",
+          "5.4.0.dev0",
+          "5.4.1",
+          "6.0.0",
+          "6.1.0",
+          "6.2.0",
+          "6.2.1",
+          "6.2.2",
+          "7.0.0",
+          "7.1.0",
+          "7.1.1",
+          "7.1.2",
+          "7.2.0",
+          "8.0.0",
+          "8.0.1",
+          "8.1.0",
+          "8.1.1",
+          "8.1.2",
+          "8.2.0",
+          "8.3.0",
+          "8.3.1",
+          "8.3.2",
+          "8.4.0",
+          "9.0.0",
+          "9.0.1",
+          "9.1.0",
+          "9.1.1",
+          "9.2.0",
+          "9.3.0",
+          "9.4.0",
+          "9.5.0"
+        ]
+      }
+    ],
+    "aliases": [
+      "BIT-pillow-2026-42308",
+      "CVE-2026-42308",
+      "PYSEC-2026-165"
+    ],
+    "database_specific": {
+      "cwe_ids": [
+        "CWE-190"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2026-05-04T20:18:45Z",
+      "nvd_published_at": "2026-05-09T06:16:09Z",
+      "severity": "MODERATE"
+    },
+    "details": "If a font advances for each glyph by an exceeding large amount, when Pillow keeps track of the current position, it may lead to an integer overflow. This has been fixed.",
+    "id": "GHSA-wjx4-4jcj-g98j",
+    "modified": "2026-09-10T03:50:47.950262681Z",
+    "published": "2026-05-04T20:18:45Z",
+    "references": [
+      {
+        "type": "WEB",
+        "url": "https://github.com/python-pillow/Pillow/security/advisories/GHSA-wjx4-4jcj-g98j"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42308"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/pypa/advisory-database/tree/main/vulns/pillow/PYSEC-2026-165.yaml"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://github.com/python-pillow/Pillow"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/python-pillow/Pillow/releases/tag/12.2.0"
+      }
+    ],
+    "schema_version": "1.9.0",
+    "severity": [
+      {
+        "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "type": "CVSS_V3"
+      },
+      {
+        "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "type": "CVSS_V4"
+      }
+    ],
+    "summary": "Pillow has an integer overflow when processing fonts"
+  },
+  "pages": {
+    "https://github.com/pypa/advisory-database/blob/main/vulns/pillow/PYSEC-2026-165.yaml": {
+      "text": "advisory-database/vulns/pillow/PYSEC-2026-165.yaml at main \u00b7 pypa/advisory-database \u00b7 GitHub\n\nRepository navigation\nFilesExpand file tree\nmain\n/\nPYSEC-2026-165.yaml\nCopy path\nBlame\nMore file actions\nBlame\nMore file actions\nLatest commit\nHistory\nHistory\nHistory\n132 lines (132 loc) \u00b7 1.92 KB\nmain\n/\nPYSEC-2026-165.yaml\nCopy path\nTop\nFile metadata and controls\nCode\nBlame\n132 lines (132 loc) \u00b7 1.92 KB\nRaw\nCopy raw file\nDownload raw file\nOpen symbols panel\nEdit and raw actions\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n120\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\nid: PYSEC-2026-165\npublished: \"2026-05-09T06:16:09.793Z\"\nmodified: \"2026-05-27T12:25:28.251773Z\"\naliases:\n- CVE-2026-42308\n- GHSA-wjx4-4jcj-g98j\ndetails: Pillow is a Python imaging library. Prior to version 12.2.0, if a font advances for each glyph by an exceeding large amount, when Pillow keeps track of the current position, it may lead to an integer overflow. This issue has been patched in version 12.2.0.\naffected:\n- package:\nname: pillow\necosystem: PyPI\npurl: pkg:pypi/pillow\nranges:\n- type: ECOSYSTEM\nevents:\n- introduced: \"0\"\n- fixed: 12.2.0\nversions:\n- \"1.0\"\n- \"1.1\"\n- \"1.2\"\n- \"1.3\"\n- \"1.4\"\n- \"1.5\"\n- \"1.6\"\n- 1.7.0\n- 1.7.1\n- 1.7.2\n- 1.7.3\n- 1.7.4\n- 1.7.5\n- 1.7.6\n- 1.7.7\n- 1.7.8\n- 10.0.0\n- 10.0.1\n- 10.1.0\n- 10.2.0\n- 10.3.0\n- 10.4.0\n- 11.0.0\n- 11.1.0\n- 11.2.1\n- 11.3.0\n- 12.0.0\n- 12.1.0\n- 12.1.1\n- 2.0.0\n- 2.1.0\n- 2.2.0\n- 2.2.1\n- 2.2.2\n- 2.3.0\n- 2.3.1\n- 2.3.2\n- 2.4.0\n- 2.5.0\n- 2.5.1\n- 2.5.2\n- 2.5.3\n- 2.6.0\n- 2.6.1\n- 2.6.2\n- 2.7.0\n- 2.8.0\n- 2.8.1\n- 2.8.2\n- 2.9.0\n- 3.0.0\n- 3.1.0\n- 3.1.0.rc1\n- 3.1.0rc1\n- 3.1.1\n- 3.1.2\n- 3.2.0\n- 3.3.0\n- 3.3.1\n- 3.3.2\n- 3.3.3\n- 3.4.0\n- 3.4.1\n- 3.4.2\n- 4.0.0\n- 4.1.0\n- 4.1.1\n- 4.2.0\n- 4.2.1\n- 4.3.0\n- 5.0.0\n- 5.1.0\n- 5.2.0\n- 5.3.0\n- 5.4.0\n- 5.4.0.dev0\n- 5.4.1\n- 6.0.0\n- 6.1.0\n- 6.2.0\n- 6.2.1\n- 6.2.2\n- 7.0.0\n- 7.1.0\n- 7.1.1\n- 7.1.2\n- 7.2.0\n- 8.0.0\n- 8.0.1\n- 8.1.0\n- 8.1.1\n- 8.1.2\n- 8.2.0\n- 8.3.0\n- 8.3.1\n- 8.3.2\n- 8.4.0\n- 9.0.0\n- 9.0.1\n- 9.1.0\n- 9.1.1\n- 9.2.0\n- 9.3.0\n- 9.4.0\n- 9.5.0\necosystem_specific: {}\nreferences:\n- type: ADVISORY\nurl: https://github.com/python-pillow/Pillow/releases/tag/12.2.0\n- type: ADVISORY\nurl: https://github.com/python-pillow/Pillow/security/advisories/GHSA-wjx4-4jcj-g98j\nseverity:\n- type: CVSS_V3\nscore: CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    },
+    "https://github.com/pypa/advisory-database/tree/main/vulns/pillow/PYSEC-2026-165.yaml": {
+      "redirect_to": "https://github.com/pypa/advisory-database/blob/main/vulns/pillow/PYSEC-2026-165.yaml"
+    },
+    "https://github.com/python-pillow/Pillow": {
+      "text": "GitHub - python-pillow/Pillow: Python Imaging Library (fork) \u00b7 GitHub\n\nRepository navigation\nPillow\nPublic\nSponsor\nNotificationsYou must be signed in to change notification settings\nFork2.7k (2.7k)\nStar14.1k (14.1k)You must be signed in to star a repository\nAbout\nPython Imaging Library (fork)\npython-pillow.org\nTopics\nccross-platformimageimage-processingpilpillowpythonpython-3\nResources\nReadme\nLicense\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n14.1k stars\nWatchers\n222 watching\nForks\n2.7k forks\nReport repository\nmain\nBranchesTags\nGo to file\nCode\nOpen more actions menu\nLatest commit\nHistory\n22,181 Commits\n22,181 Commits\nFolders and files\nNameName\nLast commit message\nLast commit date\n.ci\n.ci\n.github\n.github\nTests\nTests\n_custom_build\n_custom_build\nchecks\nchecks\ndepends\ndepends\ndocs\ndocs\npatches\npatches\nsrc\nsrc\nwheels\nwheels\nwinbuild\nwinbuild\n.clang-format\n.clang-format\n.editorconfig\n.editorconfig\n.git-blame-ignore-revs\n.git-blame-ignore-revs\n.gitattributes\n.gitattributes\n.gitignore\n.gitignore\n.gitmodules\n.gitmodules\n.pre-commit-config.yaml\n.pre-commit-config.yaml\n.readthedocs.yml\n.readthedocs.yml\nAGENTS.md\nAGENTS.md\nCHANGES.rst\nCHANGES.rst\nLICENSE\nLICENSE\nMANIFEST.in\nMANIFEST.in\nMakefile\nMakefile\nREADME.md\nREADME.md\nRELEASING.md\nRELEASING.md\ncodecov.yml\ncodecov.yml\nconftest.py\nconftest.py\npyproject.toml\npyproject.toml\nselftest.py\nselftest.py\nsetup.py\nsetup.py\ntox.ini\ntox.ini\nwheels_test.py\nwheels_test.py\nView all files\nRepository files navigation\nPillow\nPython Imaging Library (Fork)\nPillow is the friendly PIL fork by Jeffrey 'Alex' Clark and\ncontributors.\nPIL is the Python Imaging Library by Fredrik Lundh and contributors.\nDevelopment is supported by:\nThanks.dev (since 2023)\nGitHub Sponsors (since 2026)\ndocs\ntests\npackage\nsocial\nOverview\nThe Python Imaging Library adds image processing capabilities to your Python interpreter.\nThis library provides extensive file format support, an efficient internal representation, and fairly powerful image processing capabilities.\nThe core image library is designed for fast access to data stored in a few basic pixel formats. It should provide a solid foundation for a general image processing tool.\nMore information\nDocumentation\nInstallation\nHandbook\nContribute\nIssues\nPull requests\nRelease notes\nChangelog\nPre-fork\nReport a vulnerability\nTo report sensitive vulnerability information, report it privately on GitHub.\nDO NOT report sensitive vulnerability information in public.\nAbout\nPython Imaging Library (fork)\npython-pillow.org\nTopics\nccross-platformimageimage-processingpilpillowpythonpython-3\nResources\nReadme\nLicense\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n14.1k stars\nWatchers\n222 watching\nForks\n2.7k forks\nReport repository\nReleases\nSponsor this project\nUsed by\nContributors\nLanguages"
+    },
+    "https://github.com/python-pillow/Pillow/releases/tag/12.2.0": {
+      "text": "Release 12.2.0 \u00b7 python-pillow/Pillow \u00b7 GitHub\n\nRepository navigation\n12.2.0\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nNo results found\nView all tags\ngithub-actions\nreleased this\n01 Apr 14:52\n\u00b7\n1647 commits\nto refs/heads/main\nsince this release\n12.2.0\n3c41c09\nhttps://pillow.readthedocs.io/en/stable/releasenotes/12.2.0.html\nDocumentation\nUpdate 12.2.0 release notes #9522 [@hugovk]\nAdd loader plugins: AMOS abk, Atari Degas, 40+ more obscure formats via Netpbm #9482 [@bitplane]\nUpdate Python versions #9515 [@radarhere]\nJeffrey A. Clark -> Jeffrey 'Alex' Clark #9513 [@aclark4life]\nAdd release notes for #9394, #9419 and #9456 #9467 [@radarhere]\nAdd Amiga Workbench .info loader to 3rd party plugins list #9459 [@bitplane]\nMerge PFM documentation into PPM #9434 [@radarhere]\nUpdate macOS tested Pillow versions #9431 [@radarhere]\nFix CVE number #9430 [@hugovk]\nDependencies\nUpdate xz to 5.8.3 #9523 [@radarhere]\nUpdate libjpeg-turbo to 3.1.4.1 #9507 [@radarhere]\nUpdate libpng to 1.6.56 #9499 [@radarhere]\nUpdate freetype to 2.14.3 #9485 [@radarhere]\nUpdated libavif to 1.4.1 #9479 [@radarhere]\nUpdated harfbuzz to 13.2.1 #9461 [@radarhere]\nUpdate Ghostscript to 10.7.0 #9469 [@radarhere]\nUpdate harfbuzz to 13.0.1 #9453 [@radarhere]\nUpdate libavif to 1.4.0 #9460 [@radarhere]\nUpdate freetype to 2.14.2 #9449 [@radarhere]\nUpdate actions/download-artifact action to v8 #9451 [@renovate[bot]]\nUpdated libpng to 1.6.55 #9425 [@radarhere]\nTesting\nCleanup .spider extension in the same test where it is added #9517 [@radarhere]\nRun tests in parallel via tox for 3.5x speedup #9516 [@hugovk]\nEnable colour in CI logs #9486 [@hugovk]\nUpdate Ghostscript to 10.7.0 #9469 [@radarhere]\nSimplify TGA test code #9477 [@radarhere]\nUpdate tests to check for ValueError when encoding an empty image #9464 [@radarhere]\nUpgrade CI from macos-15-intel to macos-26-intel #9454 [@hugovk]\nAdd check-case-conflict hook #9446 [@radarhere]\nSpecify platform when pulling docker image #9440 [@radarhere]\nGHA: Cache libavif and webp builds for Ubuntu #9437 [@hugovk]\nUpdate macOS tested Pillow versions #9431 [@radarhere]\nOther changes\nCheck calloc return value #9527 [@radarhere]\nCheck all allocs in the Arrow tree #9488 [@wiredfool]\nReject non-numeric elements inside list coords #9526 [@hugovk]\nMove variable declaration inside define #9525 [@radarhere]\nResize tall images vertically first #9524 [@radarhere]\nAvoid overflow by not adding extents together #9520 [@hugovk]\nUse long for glyph position #9518 [@hugovk]\nRaise an error if the trailer chain loops back on itself #9519 [@hugovk]\nOnly read as much data from gzip-decompressed data as necessary #9521 [@hugovk]\nAllow None extents in C setimage() #9504 [@radarhere]\nUse critical sections to protect FontObject #9498 [@colesbury]\nAdd ImageText.Text.wrap() to wrap text #9286 [@radarhere]\nAlways call StubHandler open() when opening StubImageFile #9412 [@radarhere]\nImproved BCn overflow check #9043 [@radarhere]\nImage will never be None #9512 [@radarhere]\nRaise EOFError when seeking too far in PSD #9388 [@radarhere]\nRaise error if ImageGrab subprocess gives non-zero returncode #9321 [@radarhere]\nAllow for different palette entry sizes when correcting BMP pixel data offset #9472 [@radarhere]\nIgnore unspecified extra samples for TIFF separate planar configuration #9514 [@radarhere]\nAdd PERF to lint and fix findings #9510 [@hugovk]\nSwitch iOS back to macos-15-intel #9509 [@radarhere]\nCatch struct.error #9505 [@radarhere]\nCheck PyCapsule_GetPointer and PyBytes_FromStringAndSize return values #9508 [@radarhere]\nFix missing null dereference checks #9489 [@wiredfool]\nCI: Retry failed downloads #9506 [@hugovk]\nUse PyModule_AddObjectRef #9503 [@radarhere]\nRelease reference to encoder on error #9500 [@radarhere]\nFixed AVIF and WEBP dealloc #9501 [@radarhere]\nCheck PyType_Ready return values #9502 [@radarhere]\nCheck if PyObject_CallMethod result is NULL #9494 [@radarhere]\nDo not use palette from grayscale or bilevel colorspace when reading JPEG2000 images #9468 [@radarhere]\nIf TGA v2 extension area specifies no alpha, fill alpha channel #9478 [@radarhere]\nSet image pixels individually on 32-bit Windows #9492 [@radarhere]\nAdd error messages before returning NULL when encoding #9493 [@radarhere]\nFix _getxy refcount leaks #9487 [@hugovk]\nFix invalid test font #9483 [@radarhere]\nAdd Exif tag \"FrameRate\" #9470 [@zhiyuanouyang]\nSupport reading JPEG2000 images with CMYK palettes #9456 [@radarhere]\nSimplify setimage() by always passing extents #9395 [@radarhere]\nIf bitmap buffer is empty, do not render anything #8324 [@radarhere]\nChange to ValueError when encoding an empty image #9394 [@radarhere]\nAdd FontFile.to_imagefont() #9419 [@fjhenigman]\n[pre-commit.ci] pre-commit autoupdate #9450 [@pre-commit-ci[bot]]\nUse walrus operator #9448 [@radarhere]\nOnly close file handle in ImagePalette.save() if it was opened internally #9444 [@bysiber]\nFix self.decode typo #9445 [@bysiber]\nFix BMP RLE delta escape reading from wrong file position #9443 [@bysiber]\nCorrect error check when encoding AVIF images #9442 [@radarhere]\nFix unexpected error when saving zero dimension images #9391 [@radarhere]\nUse uppercase format ID for PALM #9435 [@radarhere]\nContributors\nwiredfool, aclark4life, and 7 other contributors\nAssets\n2\nLoading\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83d\udc4d\n1\nluigifab reacted with thumbs up emoji\n\ud83c\udf89\n1\nEDM115 reacted with hooray emoji\nAll reactions\n\ud83d\udc4d\n1 reaction\n\ud83c\udf89\n1 reaction\n2 people reacted"
+    },
+    "https://github.com/python-pillow/Pillow/security/advisories/GHSA-wjx4-4jcj-g98j": {
+      "text": "Integer overflow when processing fonts \u00b7 Advisory \u00b7 python-pillow/Pillow \u00b7 GitHubpip\n\nRepository navigation\nInteger overflow when processing fonts\nHigh\naclark4life\npublished\nGHSA-wjx4-4jcj-g98j\nApr 23, 2026\nPackage\nPillow\n(pip)\nAffected versions\n< 12.2.0\nPatched versions\n12.2.0\nDescription\nIf a font advances for each glyph by an exceeding large amount, when Pillow keeps track of the current position, it may lead to an integer overflow. This has been fixed.\nSeverity\nHigh\nCVE ID\nCVE-2026-42308\nWeaknesses\nNo CWEs"
+    },
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-42308": {
+      "redirect_to": "https://nvd.nist.gov/vuln/detail/cve-2026-42308"
+    },
+    "https://nvd.nist.gov/vuln/detail/cve-2026-42308": {
+      "text": "NVD - Home"
+    }
+  },
+  "recorded_at": "2026-12-12"
+}

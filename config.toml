@@ -56,3 +56,5 @@ vendor_domains = []
 max_reference_chars = 4000
 # Reference pages larger than this (in KB) are refused.
 max_reference_kb = 2048
+# vulnprio eval-agent fails when precision for "exploit found" falls below this.
+eval_min_precision = 0.8

@@ -1,0 +1,306 @@
+{
+  "advisory_id": "GHSA-gc5v-m9x4-r6x2",
+  "case_id": "requests-25645",
+  "epss": {
+    "cve_id": "CVE-2026-25645",
+    "percentile": 0.20228,
+    "probability": 0.0027,
+    "score_date": "2026-12-11"
+  },
+  "kev": null,
+  "nvd": {
+    "format": "NVD_CVE",
+    "resultsPerPage": 1,
+    "startIndex": 0,
+    "timestamp": "2026-12-12T06:38:22.554",
+    "totalResults": 1,
+    "version": "2.0",
+    "vulnerabilities": [
+      {
+        "cve": {
+          "id": "CVE-2026-25645",
+          "lastModified": "2026-06-17T10:25:00.443",
+          "published": "2026-03-25T17:16:52.970",
+          "references": [
+            {
+              "source": "security-advisories@github.com",
+              "tags": [
+                "Patch"
+              ],
+              "url": "https://github.com/psf/requests/commit/66d21cb07bd6255b1280291c4fafb71803cdb3b7"
+            },
+            {
+              "source": "security-advisories@github.com",
+              "tags": [
+                "Release Notes"
+              ],
+              "url": "https://github.com/psf/requests/releases/tag/v2.33.0"
+            },
+            {
+              "source": "security-advisories@github.com",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/psf/requests/security/advisories/GHSA-gc5v-m9x4-r6x2"
+            }
+          ],
+          "vulnStatus": "Analyzed"
+        }
+      }
+    ]
+  },
+  "osv_record": {
+    "affected": [
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/03/GHSA-gc5v-m9x4-r6x2/GHSA-gc5v-m9x4-r6x2.json"
+        },
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "2.33.0"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "0.0.1",
+          "0.10.0",
+          "0.10.1",
+          "0.10.2",
+          "0.10.3",
+          "0.10.4",
+          "0.10.6",
+          "0.10.7",
+          "0.10.8",
+          "0.11.1",
+          "0.11.2",
+          "0.12.0",
+          "0.12.01",
+          "0.12.1",
+          "0.13.0",
+          "0.13.1",
+          "0.13.2",
+          "0.13.3",
+          "0.13.4",
+          "0.13.5",
+          "0.13.6",
+          "0.13.7",
+          "0.13.8",
+          "0.13.9",
+          "0.14.0",
+          "0.14.1",
+          "0.14.2",
+          "0.2.0",
+          "0.2.1",
+          "0.2.2",
+          "0.2.3",
+          "0.2.4",
+          "0.3.0",
+          "0.3.1",
+          "0.3.2",
+          "0.3.3",
+          "0.3.4",
+          "0.4.0",
+          "0.4.1",
+          "0.5.0",
+          "0.5.1",
+          "0.6.0",
+          "0.6.1",
+          "0.6.2",
+          "0.6.3",
+          "0.6.4",
+          "0.6.5",
+          "0.6.6",
+          "0.7.0",
+          "0.7.1",
+          "0.7.2",
+          "0.7.3",
+          "0.7.4",
+          "0.7.5",
+          "0.7.6",
+          "0.8.0",
+          "0.8.1",
+          "0.8.2",
+          "0.8.3",
+          "0.8.4",
+          "0.8.5",
+          "0.8.6",
+          "0.8.7",
+          "0.8.8",
+          "0.8.9",
+          "0.9.0",
+          "0.9.1",
+          "0.9.2",
+          "0.9.3",
+          "1.0.0",
+          "1.0.1",
+          "1.0.2",
+          "1.0.3",
+          "1.0.4",
+          "1.1.0",
+          "1.2.0",
+          "1.2.1",
+          "1.2.2",
+          "1.2.3",
+          "2.0.0",
+          "2.0.1",
+          "2.1.0",
+          "2.10.0",
+          "2.11.0",
+          "2.11.1",
+          "2.12.0",
+          "2.12.1",
+          "2.12.2",
+          "2.12.3",
+          "2.12.4",
+          "2.12.5",
+          "2.13.0",
+          "2.14.0",
+          "2.14.1",
+          "2.14.2",
+          "2.15.0",
+          "2.15.1",
+          "2.16.0",
+          "2.16.1",
+          "2.16.2",
+          "2.16.3",
+          "2.16.4",
+          "2.16.5",
+          "2.17.0",
+          "2.17.1",
+          "2.17.2",
+          "2.17.3",
+          "2.18.0",
+          "2.18.1",
+          "2.18.2",
+          "2.18.3",
+          "2.18.4",
+          "2.19.0",
+          "2.19.1",
+          "2.2.0",
+          "2.2.1",
+          "2.20.0",
+          "2.20.1",
+          "2.21.0",
+          "2.22.0",
+          "2.23.0",
+          "2.24.0",
+          "2.25.0",
+          "2.25.1",
+          "2.26.0",
+          "2.27.0",
+          "2.27.1",
+          "2.28.0",
+          "2.28.1",
+          "2.28.2",
+          "2.29.0",
+          "2.3.0",
+          "2.30.0",
+          "2.31.0",
+          "2.32.0",
+          "2.32.1",
+          "2.32.2",
+          "2.32.3",
+          "2.32.4",
+          "2.32.5",
+          "2.4.0",
+          "2.4.1",
+          "2.4.2",
+          "2.4.3",
+          "2.5.0",
+          "2.5.1",
+          "2.5.2",
+          "2.5.3",
+          "2.6.0",
+          "2.6.1",
+          "2.6.2",
+          "2.7.0",
+          "2.8.0",
+          "2.8.1",
+          "2.9.0",
+          "2.9.1",
+          "2.9.2"
+        ]
+      }
+    ],
+    "aliases": [
+      "CVE-2026-25645",
+      "PYSEC-2026-2275"
+    ],
+    "database_specific": {
+      "cwe_ids": [
+        "CWE-377"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2026-03-25T16:56:28Z",
+      "nvd_published_at": "2026-03-25T17:16:52Z",
+      "severity": "MODERATE"
+    },
+    "details": "### Impact\nThe `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one.\n\n### Affected usages\n**Standard usage of the Requests library is not affected by this vulnerability.** Only applications that call `extract_zipped_paths()` directly are impacted.\n\n### Remediation\nUpgrade to at least Requests 2.33.0, where the library now extracts files to a non-deterministic location.\n\nIf developers are unable to upgrade, they can set `TMPDIR` in their environment to a directory with restricted write access.",
+    "id": "GHSA-gc5v-m9x4-r6x2",
+    "modified": "2026-09-10T03:50:39.207922076Z",
+    "published": "2026-03-25T16:56:28Z",
+    "references": [
+      {
+        "type": "WEB",
+        "url": "https://github.com/psf/requests/security/advisories/GHSA-gc5v-m9x4-r6x2"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25645"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/psf/requests/commit/66d21cb07bd6255b1280291c4fafb71803cdb3b7"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://github.com/psf/requests"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/psf/requests/releases/tag/v2.33.0"
+      }
+    ],
+    "schema_version": "1.9.0",
+    "severity": [
+      {
+        "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+        "type": "CVSS_V3"
+      }
+    ],
+    "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function"
+  },
+  "pages": {
+    "https://github.com/psf/requests": {
+      "text": "GitHub - psf/requests: A simple, yet elegant, HTTP library. \u00b7 GitHub\n\nRepository navigation\nrequests\nPublic\nSponsor\nNotificationsYou must be signed in to change notification settings\nFork10.8k (10.8k)\nStar54.8k (54.8k)You must be signed in to star a repository\nAbout\nA simple, yet elegant, HTTP library.\nrequests.readthedocs.io/en/latest/\nTopics\nclientcookiesforhumanshttphumanspythonpython-requestsrequests\nResources\nReadme\nApache-2.0 license\nCode of conduct\nCode of conduct\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n54.8k stars\nWatchers\n1.4k watching\nForks\n10.8k forks\nReport repository\nmain\nBranchesTags\nGo to file\nCode\nOpen more actions menu\nLatest commit\nHistory\n6,497 Commits\n6,497 Commits\nFolders and files\nNameName\nLast commit message\nLast commit date\n.github\n.github\ndocs\ndocs\next\next\nsrc/requests\nsrc/requests\ntests\ntests\n.coveragerc\n.coveragerc\n.git-blame-ignore-revs\n.git-blame-ignore-revs\n.gitignore\n.gitignore\n.pre-commit-config.yaml\n.pre-commit-config.yaml\n.readthedocs.yaml\n.readthedocs.yaml\nAUTHORS.rst\nAUTHORS.rst\nHISTORY.md\nHISTORY.md\nLICENSE\nLICENSE\nMANIFEST.in\nMANIFEST.in\nMakefile\nMakefile\nNOTICE\nNOTICE\nREADME.md\nREADME.md\npyproject.toml\npyproject.toml\nrequirements-dev.txt\nrequirements-dev.txt\nsetup.py\nsetup.py\ntox.ini\ntox.ini\nView all files\nRepository files navigation\nRequests\nRequests is a simple, yet elegant, HTTP library.\n>>> import requests\n>>> r = requests.get('https://httpbin.org/basic-auth/user/pass', auth=('user', 'pass'))\n>>> r.status_code\n200\n>>> r.headers['content-type']\n'application/json; charset=utf8'\n>>> r.encoding\n'utf-8'\n>>> r.text\n'{\"authenticated\": true, ...'\n>>> r.json()\n{'authenticated': True, ...}\nRequests allows you to send HTTP/1.1 requests extremely easily. There\u2019s no need to manually add query strings to your URLs, or to form-encode your PUT & POST data \u2014 but nowadays, just use the json method!\nRequests is one of the most downloaded Python packages today, pulling in around 300M downloads / week \u2014 according to GitHub, Requests is currently depended upon by 4,000,000+ repositories.\nInstalling Requests and Supported Versions\nRequests is available on PyPI:\n$ python -m pip install requests\nRequests officially supports Python 3.10+.\nSupported Features & Best\u2013Practices\nRequests is ready for the demands of building robust and reliable HTTP\u2013speaking applications, for the needs of today.\nKeep-Alive & Connection Pooling\nInternational Domains and URLs\nSessions with Cookie Persistence\nBrowser-style TLS/SSL Verification\nBasic & Digest Authentication\nFamiliar dict\u2013like Cookies\nAutomatic Content Decompression and Decoding\nMulti-part File Uploads\nSOCKS Proxy Support\nConnection Timeouts\nStreaming Downloads\nAutomatic honoring of .netrc\nChunked HTTP Requests\nCloning the repository\nWhen cloning the Requests repository, you may need to add the -c fetch.fsck.badTimezone=ignore flag to avoid an error about a bad commit timestamp (see\nthis issue for more background):\ngit clone -c fetch.fsck.badTimezone=ignore https://github.com/psf/requests.git\nYou can also apply this setting to your global Git config:\ngit config --global fetch.fsck.badTimezone ignore\nAbout\nA simple, yet elegant, HTTP library.\nrequests.readthedocs.io/en/latest/\nTopics\nclientcookiesforhumanshttphumanspythonpython-requestsrequests\nResources\nReadme\nApache-2.0 license\nCode of conduct\nCode of conduct\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n54.8k stars\nWatchers\n1.4k watching\nForks\n10.8k forks\nReport repository\nReleases\nSponsor this project\nUsed by\nContributors\nLanguages"
+    },
+    "https://github.com/psf/requests/commit/66d21cb07bd6255b1280291c4fafb71803cdb3b7": {
+      "text": "Merge commit from fork \u00b7 psf/requests@66d21cb \u00b7 GitHub\n\nRepository navigation\nCommit 66d21cb\nBrowse filesBrowse the repository at this point in the historyBrowse files\nnateprewitt\nauthored\nMerge commit from fork\n1 parent 8b9bc8f commit 66d21cb\nCopy full SHA for 66d21cb\n1 file changed\n+7-6Lines changed: 7 additions & 6 deletions\nFile tree\nExpand file treeCollapse file tree\nOpen diff view settings\nFilter options\nsrc/requests\nutils.py\nExpand file treeCollapse file tree\nOpen diff view settings\nCollapse file\n\u200esrc/requests/utils.py\u200e\nCopy file name to clipboardExpand all lines: src/requests/utils.py\n+7-6Lines changed: 7 additions & 6 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -282,12 +282,13 @@ def extract_zipped_paths(path):\n282282\nreturn path\n283283\n284284\n# we have a valid zip archive and a valid member of that archive\n285-\ntmp = tempfile.gettempdir()\n286-\nextracted_path = os.path.join(tmp, member.split(\"/\")[-1])\n287-\nif not os.path.exists(extracted_path):\n288-\n# use read + write to avoid the creating nested folders, we only want the file, avoids mkdir racing condition\n289-\nwith atomic_open(extracted_path) as file_handler:\n290-\nfile_handler.write(zip_file.read(member))\n285+\nsuffix = os.path.splitext(member.split(\"/\")[-1])[-1]\n286+\nfd, extracted_path = tempfile.mkstemp(suffix=suffix)\n287+\ntry:\n288+\nos.write(fd, zip_file.read(member))\n289+\nfinally:\n290+\nos.close(fd)\n291+\n291292\nreturn extracted_path\n292293\n293294\n0 commit comments\nComments\n0 (0)"
+    },
+    "https://github.com/psf/requests/releases/tag/v2.33.0": {
+      "text": "Release v2.33.0 \u00b7 psf/requests \u00b7 GitHub\n\nRepository navigation\nv2.33.0\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nNo results found\nView all tags\nnateprewitt\nreleased this\n25 Mar 16:38\n\u00b7\n78 commits\nto main\nsince this release\nv2.33.0\nbc04dfd\nThis commit was created on GitHub.com and signed with GitHub\u2019s verified signature.\nGPG key ID: B5690EEEBB952194\nVerified\nLearn about vigilant mode.\n2.33.0 (2026-03-25)\nAnnouncements\n\ud83d\udce3 Requests is adding inline types. If you have a typed code base that uses Requests, please take a look at #7271. Give it a try, and report any gaps or feedback you may have in the issue. \ud83d\udce3\nSecurity\nCVE-2026-25645 requests.utils.extract_zipped_paths now extracts contents to a non-deterministic location to prevent malicious file replacement. This does not affect default usage of Requests, only applications calling the utility function directly.\nImprovements\nMigrated to a PEP 517 build system using setuptools. (#7012)\nBugfixes\nFixed an issue where an empty netrc entry could cause malformed authentication to be applied to Requests on Python 3.11+. (#7205)\nDeprecations\nDropped support for Python 3.9 following its end of support. (#7196)\nDocumentation\nVarious typo fixes and doc improvements.\nNew Contributors\n@M0d3v1 made their first contribution in #6865\n@aminvakil made their first contribution in #7220\n@E8Price made their first contribution in #6960\n@mitre88 made their first contribution in #7244\n@magsen made their first contribution in #6553\n@Rohan5commit made their first contribution in #7227\nFull Changelog: https://github.com/psf/requests/blob/main/HISTORY.md#2330-2026-03-25\nContributors\naminvakil, magsen, and 4 other contributors\nAssets\n4\nLoading\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83d\udc4d\n3\nstevleibelt, Molkree, and hXR16F reacted with thumbs up emoji\n\ud83c\udf89\n7\nthinh9e, per1234, sizorlee, ElLorans, hbisneto, Molkree, and jgillard reacted with hooray emoji\nAll reactions\n\ud83d\udc4d\n3 reactions\n\ud83c\udf89\n7 reactions\n9 people reacted"
+    },
+    "https://github.com/psf/requests/security/advisories/GHSA-gc5v-m9x4-r6x2": {
+      "text": "Insecure Temp File Reuse in extract_zipped_paths() \u00b7 Advisory \u00b7 psf/requests \u00b7 GitHubpip\n\nRepository navigation\nInsecure Temp File Reuse in extract_zipped_paths()\nModerate\nnateprewitt\npublished\nGHSA-gc5v-m9x4-r6x2\nMar 25, 2026\nPackage\nrequests\n(pip)\nAffected versions\n<2.33.0\nPatched versions\n2.33.0\nDescription\nImpact\nThe requests.utils.extract_zipped_paths() utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one.\nAffected usages\nStandard usage of the Requests library is not affected by this vulnerability.\nOnly applications that call extract_zipped_paths() directly are impacted.\nRemediation\nUpgrade to at least Requests 2.33.0, where the library now extracts files to a non-deterministic location.\nIf you're unable to upgrade, you can set TMPDIR in your environment to a directory with restricted write access.\nSeverity\nModerate\n4.4\nCVSS overall score\nThis score calculates overall vulnerability severity from 0 to 10 and is based on the Common Vulnerability Scoring System (CVSS).\n/ 10\nCVSS v3 base metrics\nAttack vector\nLocal\nAttack complexity\nHigh\nPrivileges required\nLow\nUser interaction\nRequired\nScope\nUnchanged\nConfidentiality\nNone\nIntegrity\nHigh\nAvailability\nNone\nLearn more about base metrics\nCVSS v3 base metrics\nAttack vector:\nMore severe the more the remote (logically and physically) an attacker can be in order to exploit the vulnerability.\nAttack complexity:\nMore severe for the least complex attacks.\nPrivileges required:\nMore severe if no privileges are required.\nUser interaction:\nMore severe when no user interaction is required.\nScope:\nMore severe when a scope change occurs, e.g. one vulnerable component impacts resources in components beyond its security scope.\nConfidentiality:\nMore severe when loss of data confidentiality is highest, measuring the level of data access available to an unauthorized user.\nIntegrity:\nMore severe when loss of data integrity is the highest, measuring the consequence of data modification possible by an unauthorized user.\nAvailability:\nMore severe when the loss of impacted component availability is highest.\nCVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N\nCVE ID\nCVE-2026-25645\nWeaknesses\nWeakness\nCWE-377\nInsecure Temporary File\nCreating and using insecure temporary files can leave application and system data vulnerable to attack.\nLearn more on MITRE.\nCredits\nJaycelation\nReporter\nnateprewitt\nRemediation developer\nsigmavirus24\nRemediation reviewer"
+    },
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-25645": {
+      "redirect_to": "https://nvd.nist.gov/vuln/detail/cve-2026-25645"
+    },
+    "https://nvd.nist.gov/vuln/detail/cve-2026-25645": {
+      "text": "NVD - Home"
+    }
+  },
+  "recorded_at": "2026-12-12"
+}
