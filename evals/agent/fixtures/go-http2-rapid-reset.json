@@ -1,0 +1,4449 @@
+{
+  "advisory_id": "GHSA-qppj-fm5r-hxr3",
+  "case_id": "go-http2-rapid-reset",
+  "epss": {
+    "cve_id": "CVE-2023-44487",
+    "percentile": 0.99997,
+    "probability": 0.99999,
+    "score_date": "2026-12-11"
+  },
+  "kev": {
+    "cve_id": "CVE-2023-44487",
+    "date_added": "2023-10-10",
+    "due_date": "2023-10-31",
+    "name": "HTTP/2 Rapid Reset Attack Vulnerability",
+    "ransomware_use": false
+  },
+  "nvd": {
+    "format": "NVD_CVE",
+    "resultsPerPage": 1,
+    "startIndex": 0,
+    "timestamp": "2026-12-12T06:37:12.361",
+    "totalResults": 1,
+    "version": "2.0",
+    "vulnerabilities": [
+      {
+        "cve": {
+          "id": "CVE-2023-44487",
+          "lastModified": "2026-08-11T19:37:30.880",
+          "published": "2023-10-10T14:15:10.883",
+          "references": [
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/10/6"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/10/7"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/13/4"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/13/9"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/18/4"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/18/8"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/19/6"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/20/8"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://access.redhat.com/security/cve/cve-2023-44487"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Press/Media Coverage",
+                "Third Party Advisory"
+              ],
+              "url": "https://arstechnica.com/security/2023/10/how-ddosers-used-the-http-2-protocol-to-deliver-attacks-of-unprecedented-size/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://aws.amazon.com/security/security-bulletins/AWS-2023-011/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Technical Description",
+                "Vendor Advisory"
+              ],
+              "url": "https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory",
+                "Vendor Advisory"
+              ],
+              "url": "https://blog.cloudflare.com/zero-day-rapid-reset-http2-record-breaking-ddos-attack/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://blog.litespeedtech.com/2023/10/11/rapid-reset-http-2-vulnerablilty/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Press/Media Coverage",
+                "Third Party Advisory"
+              ],
+              "url": "https://blog.qualys.com/vulnerabilities-threat-research/2023/10/10/cve-2023-44487-http-2-rapid-reset-attack"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://blog.vespa.ai/cve-2023-44487/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Third Party Advisory"
+              ],
+              "url": "https://bugzilla.proxmox.com/show_bug.cgi?id=4988"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Vendor Advisory"
+              ],
+              "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2242803"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Vendor Advisory"
+              ],
+              "url": "https://bugzilla.suse.com/show_bug.cgi?id=1216123"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://cgit.freebsd.org/ports/commit/?id=c64c329c2c1752f46b73e3e6ce9f4329be6629f9"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Technical Description",
+                "Vendor Advisory"
+              ],
+              "url": "https://cloud.google.com/blog/products/identity-security/google-cloud-mitigated-largest-ddos-attack-peaking-above-398-million-rps/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Technical Description",
+                "Vendor Advisory"
+              ],
+              "url": "https://cloud.google.com/blog/products/identity-security/how-it-works-the-novel-http2-rapid-reset-ddos-attack"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://community.traefik.io/t/is-traefik-vulnerable-to-cve-2023-44487/20125"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://discuss.hashicorp.com/t/hcsec-2023-32-vault-consul-and-boundary-affected-by-http-2-rapid-reset-denial-of-service-vulnerability-cve-2023-44487/59715"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Broken Link"
+              ],
+              "url": "https://edg.io/lp/blog/resets-leaks-ddos-and-the-tale-of-a-hidden-cve"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://forums.swift.org/t/swift-nio-http2-security-update-cve-2023-44487-http-2-dos/67764"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://gist.github.com/adulau/7c2bfb8e9cdbe4b35a5e131c66a0c088"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/Azure/AKS/issues/3947"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/Kong/kong/discussions/11741"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/advisories/GHSA-qppj-fm5r-hxr3"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mitigation",
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/advisories/GHSA-vx74-f528-fxqg"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/advisories/GHSA-xpw8-rcwv-8f8p"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/akka/akka-http/issues/4323"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/alibaba/tengine/issues/1872"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/apache/apisix/issues/10320"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/apache/httpd-site/pull/10"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Product"
+              ],
+              "url": "https://github.com/apache/httpd/blob/afcdbeebbff4b0c50ea26cdd16e178c0d1f24152/modules/http2/h2_mplx.c#L1101-L1113"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Product",
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/apache/tomcat/tree/main/java/org/apache/coyote/http2"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/apache/trafficserver/pull/10564"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/arkrwn/PoC/tree/main/CVE-2023-44487"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/bcdannyboy/CVE-2023-44487"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/caddyserver/caddy/issues/5877"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Release Notes",
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/caddyserver/caddy/releases/tag/v2.7.5"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Mitigation",
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/dotnet/announcements/issues/277"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Product",
+                "Release Notes"
+              ],
+              "url": "https://github.com/dotnet/core/blob/e4613450ea0da7fd2fc6b61dfb2c1c1dec1ce9ec/release-notes/6.0/6.0.23/6.0.23.md?plain=1#L73"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/eclipse/jetty.project/issues/10679"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/envoyproxy/envoy/pull/30055"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/etcd-io/etcd/issues/16740"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/facebook/proxygen/pull/466"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/golang/go/issues/63417"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/grpc/grpc-go/pull/6703"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://github.com/grpc/grpc/releases/tag/v1.59.2"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/h2o/h2o/pull/3291"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/h2o/h2o/security/advisories/GHSA-2m7v-gc89-fjqf"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/haproxy/haproxy/issues/2312"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Product"
+              ],
+              "url": "https://github.com/icing/mod_h2/blob/0a864782af0a942aa2ad4ed960a6b32cd35bcf0a/mod_http2/README.md?plain=1#L239-L244"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/junkurihara/rust-rpxy/issues/97"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Patch"
+              ],
+              "url": "https://github.com/kazu-yamamoto/http2/commit/f61d41a502bd0f60eb24e1ce14edc7b6df6722a1"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/kazu-yamamoto/http2/issues/93"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/kubernetes/kubernetes/pull/121120"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/line/armeria/pull/5232"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Patch"
+              ],
+              "url": "https://github.com/linkerd/website/pull/1695/commits/4b9c6836471bc8270ab48aae6fd2181bc73fd632"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/micrictor/http2-rst-stream"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/microsoft/CBL-Mariner/pull/6381"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Patch"
+              ],
+              "url": "https://github.com/netty/netty/commit/58f75f665aa81a8cbcf6ffa74820042a285c5e61"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/nghttp2/nghttp2/pull/1961"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Release Notes"
+              ],
+              "url": "https://github.com/nghttp2/nghttp2/releases/tag/v1.57.0"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/ninenines/cowboy/issues/1615"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/nodejs/node/pull/50121"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/openresty/openresty/issues/930"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/opensearch-project/data-prepper/issues/3474"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/oqtane/oqtane.framework/discussions/3367"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/projectcontour/contour/pull/5826"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/tempesta-tech/tempesta/issues/1986"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/varnishcache/varnish-cache/issues/3996"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Release Notes",
+                "Vendor Advisory"
+              ],
+              "url": "https://groups.google.com/g/golang-announce/c/iNNxDTCjZvo"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://istio.io/latest/news/security/istio-security-2023-004/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://linkerd.io/2023/10/12/linkerd-cve-2023-44487/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.apache.org/thread/5py8h42mxfsn8l1wy6o41xwhsjlsd87q"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00020.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00023.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00024.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00045.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00047.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00001.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00012.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/2MBEPPC36UBVOZZNAXFHKLFGSLCMN5LI/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3N4NJ7FR4X4FPZUGNTQAPSTVB2HB2Y4A/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/BFQD3KUEMFBHPAPBGLWQC34L4OWL5HAZ/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/CLB4TW7KALB3EEQWNWCN7OUIWWVWWCG2/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/E72T67UPDRXHIDLO3OROR25YAMN4GGW5/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/FNA62Q767CFAFHBCDKYNPBMZWB7TWYVU/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/HT7T2R4MQKLIF4ODV4BDLPARWFPCJ5CZ/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/JIZSEFC3YKCGABA2BZW6ZJRMDZJMB7PJ/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/JMEXY22BFG5Q64HQCM5CK2Q7KDKVV4TY/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/KSEGD2IWKNUO3DWY4KQGUQM5BISRWHQE/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LKYHSZQFDNR7RSA7LHVLLIAQMVYCUGBG/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LNMZJCDHGLJJLXO4OXWJMTVQRNWOC7UL/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VHUHTSXLXGXS7JYKBXTA3VINUPHTNGVU/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VSRDIV77HNKUSM7SJC5BKE5JSHLHU2NK/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WE2I52RHNNU42PX6NZ2RBUHSFFJ2LVZX/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WLPRQ5TWUQQXYWBJM7ECYDAIL2YVKIUH/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/X6QXN4ORIVF6XBW4WWFE7VNPVC74S45Y/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/XFOIBB4YFICHDM7IBOP7PWXW3FX4HLL2/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/ZB43REMKRQR62NJEI7I5NQ4FSXNLBKRT/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/ZKQSIKIAT5TJ3WSLU3RDBQ35YX4GY4V3/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/ZLU6U2R2IC2K64NDPNMV55AUAO65MAF4/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://lists.w3.org/Archives/Public/ietf-http-wg/2023OctDec/0025.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Patch",
+                "Third Party Advisory"
+              ],
+              "url": "https://mailman.nginx.org/pipermail/nginx-devel/2023-October/S36Q5HBXR7CAIMPLLPRSSSYR4PCMWILK.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://martinthomson.github.io/h2-stream-limits/draft-thomson-httpbis-h2-stream-limits.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://msrc.microsoft.com/blog/2023/10/microsoft-response-to-distributed-denial-of-service-ddos-attacks-against-http/2/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mitigation",
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://my.f5.com/manage/s/article/K000137106"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Release Notes",
+                "Vendor Advisory"
+              ],
+              "url": "https://netty.io/news/2023/10/10/4-1-100-Final.html"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://news.ycombinator.com/item?id=37830987"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking",
+                "Press/Media Coverage"
+              ],
+              "url": "https://news.ycombinator.com/item?id=37830998"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://news.ycombinator.com/item?id=37831062"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://news.ycombinator.com/item?id=37837043"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://openssf.org/blog/2023/10/10/http-2-rapid-reset-vulnerability-highlights-need-for-rapid-response/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://seanmonstar.com/post/730794151136935936/hyper-http2-rapid-reset-unaffected"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-http2-reset-d8Kf32vZ"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.gentoo.org/glsa/202311-09"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20231016-0001/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20240426-0007/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20240621-0006/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20240621-0007/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://security.paloaltonetworks.com/CVE-2023-44487"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Release Notes"
+              ],
+              "url": "https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.14"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://ubuntu.com/security/CVE-2023-44487"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.bleepingcomputer.com/news/security/new-http-2-rapid-reset-zero-day-attack-breaks-ddos-records/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory",
+                "US Government Resource"
+              ],
+              "url": "https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Press/Media Coverage",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.darkreading.com/cloud/internet-wide-zero-day-bug-fuels-largest-ever-ddos-event"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Vendor Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5521"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Vendor Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5522"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5540"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5549"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5558"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5570"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Third Party Advisory",
+                "Vendor Advisory"
+              ],
+              "url": "https://www.haproxy.com/blog/haproxy-is-not-affected-by-the-http-2-rapid-reset-attack-cve-2023-44487"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://www.netlify.com/blog/netlify-successfully-mitigates-cve-2023-44487/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mitigation",
+                "Vendor Advisory"
+              ],
+              "url": "https://www.nginx.com/blog/http-2-rapid-reset-attack-impacting-f5-nginx-products/"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.openwall.com/lists/oss-security/2023/10/10/6"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Press/Media Coverage"
+              ],
+              "url": "https://www.phoronix.com/news/HTTP2-Rapid-Reset-Attack"
+            },
+            {
+              "source": "cve@mitre.org",
+              "tags": [
+                "Press/Media Coverage",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.theregister.com/2023/10/10/http2_rapid_reset_zeroday/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/13/4"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/13/9"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/18/4"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/18/8"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/19/6"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2023/10/20/8"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2025/08/13/6"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://access.redhat.com/security/cve/cve-2023-44487"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Press/Media Coverage",
+                "Third Party Advisory"
+              ],
+              "url": "https://arstechnica.com/security/2023/10/how-ddosers-used-the-http-2-protocol-to-deliver-attacks-of-unprecedented-size/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://aws.amazon.com/security/security-bulletins/AWS-2023-011/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Technical Description",
+                "Vendor Advisory"
+              ],
+              "url": "https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "Vendor Advisory"
+              ],
+              "url": "https://blog.cloudflare.com/zero-day-rapid-reset-http2-record-breaking-ddos-attack/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://blog.litespeedtech.com/2023/10/11/rapid-reset-http-2-vulnerablilty/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Press/Media Coverage",
+                "Third Party Advisory"
+              ],
+              "url": "https://blog.qualys.com/vulnerabilities-threat-research/2023/10/10/cve-2023-44487-http-2-rapid-reset-attack"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://blog.vespa.ai/cve-2023-44487/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Third Party Advisory"
+              ],
+              "url": "https://bugzilla.proxmox.com/show_bug.cgi?id=4988"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Vendor Advisory"
+              ],
+              "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2242803"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Vendor Advisory"
+              ],
+              "url": "https://bugzilla.suse.com/show_bug.cgi?id=1216123"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://cgit.freebsd.org/ports/commit/?id=c64c329c2c1752f46b73e3e6ce9f4329be6629f9"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Technical Description",
+                "Vendor Advisory"
+              ],
+              "url": "https://cloud.google.com/blog/products/identity-security/google-cloud-mitigated-largest-ddos-attack-peaking-above-398-million-rps/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Technical Description",
+                "Vendor Advisory"
+              ],
+              "url": "https://cloud.google.com/blog/products/identity-security/how-it-works-the-novel-http2-rapid-reset-ddos-attack"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://community.traefik.io/t/is-traefik-vulnerable-to-cve-2023-44487/20125"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://discuss.hashicorp.com/t/hcsec-2023-32-vault-consul-and-boundary-affected-by-http-2-rapid-reset-denial-of-service-vulnerability-cve-2023-44487/59715"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Broken Link"
+              ],
+              "url": "https://edg.io/lp/blog/resets-leaks-ddos-and-the-tale-of-a-hidden-cve"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://forums.swift.org/t/swift-nio-http2-security-update-cve-2023-44487-http-2-dos/67764"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://gist.github.com/adulau/7c2bfb8e9cdbe4b35a5e131c66a0c088"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/Azure/AKS/issues/3947"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/Kong/kong/discussions/11741"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/advisories/GHSA-qppj-fm5r-hxr3"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mitigation",
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/advisories/GHSA-vx74-f528-fxqg"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/advisories/GHSA-xpw8-rcwv-8f8p"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/akka/akka-http/issues/4323"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/alibaba/tengine/issues/1872"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/apache/apisix/issues/10320"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/apache/httpd-site/pull/10"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Product"
+              ],
+              "url": "https://github.com/apache/httpd/blob/afcdbeebbff4b0c50ea26cdd16e178c0d1f24152/modules/http2/h2_mplx.c#L1101-L1113"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Product",
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/apache/tomcat/tree/main/java/org/apache/coyote/http2"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/apache/trafficserver/pull/10564"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/arkrwn/PoC/tree/main/CVE-2023-44487"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/bcdannyboy/CVE-2023-44487"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/caddyserver/caddy/issues/5877"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Release Notes",
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/caddyserver/caddy/releases/tag/v2.7.5"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Mitigation",
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/dotnet/announcements/issues/277"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Product",
+                "Release Notes"
+              ],
+              "url": "https://github.com/dotnet/core/blob/e4613450ea0da7fd2fc6b61dfb2c1c1dec1ce9ec/release-notes/6.0/6.0.23/6.0.23.md?plain=1#L73"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/eclipse/jetty.project/issues/10679"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/envoyproxy/envoy/pull/30055"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/etcd-io/etcd/issues/16740"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/facebook/proxygen/pull/466"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/golang/go/issues/63417"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/grpc/grpc-go/pull/6703"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/h2o/h2o/pull/3291"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://github.com/h2o/h2o/security/advisories/GHSA-2m7v-gc89-fjqf"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/haproxy/haproxy/issues/2312"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Product"
+              ],
+              "url": "https://github.com/icing/mod_h2/blob/0a864782af0a942aa2ad4ed960a6b32cd35bcf0a/mod_http2/README.md?plain=1#L239-L244"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/junkurihara/rust-rpxy/issues/97"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Patch"
+              ],
+              "url": "https://github.com/kazu-yamamoto/http2/commit/f61d41a502bd0f60eb24e1ce14edc7b6df6722a1"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/kazu-yamamoto/http2/issues/93"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/kubernetes/kubernetes/pull/121120"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/line/armeria/pull/5232"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Patch"
+              ],
+              "url": "https://github.com/linkerd/website/pull/1695/commits/4b9c6836471bc8270ab48aae6fd2181bc73fd632"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/micrictor/http2-rst-stream"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/microsoft/CBL-Mariner/pull/6381"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Patch"
+              ],
+              "url": "https://github.com/netty/netty/commit/58f75f665aa81a8cbcf6ffa74820042a285c5e61"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/nghttp2/nghttp2/pull/1961"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Release Notes"
+              ],
+              "url": "https://github.com/nghttp2/nghttp2/releases/tag/v1.57.0"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/ninenines/cowboy/issues/1615"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/nodejs/node/pull/50121"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/openresty/openresty/issues/930"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/opensearch-project/data-prepper/issues/3474"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/oqtane/oqtane.framework/discussions/3367"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Patch"
+              ],
+              "url": "https://github.com/projectcontour/contour/pull/5826"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/tempesta-tech/tempesta/issues/1986"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://github.com/varnishcache/varnish-cache/issues/3996"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Release Notes",
+                "Vendor Advisory"
+              ],
+              "url": "https://groups.google.com/g/golang-announce/c/iNNxDTCjZvo"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://istio.io/latest/news/security/istio-security-2023-004/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://linkerd.io/2023/10/12/linkerd-cve-2023-44487/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.apache.org/thread/5py8h42mxfsn8l1wy6o41xwhsjlsd87q"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00020.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00023.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00024.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00045.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00047.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00001.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00012.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/2MBEPPC36UBVOZZNAXFHKLFGSLCMN5LI/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/3N4NJ7FR4X4FPZUGNTQAPSTVB2HB2Y4A/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/BFQD3KUEMFBHPAPBGLWQC34L4OWL5HAZ/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/CLB4TW7KALB3EEQWNWCN7OUIWWVWWCG2/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/E72T67UPDRXHIDLO3OROR25YAMN4GGW5/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/FNA62Q767CFAFHBCDKYNPBMZWB7TWYVU/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HT7T2R4MQKLIF4ODV4BDLPARWFPCJ5CZ/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/JIZSEFC3YKCGABA2BZW6ZJRMDZJMB7PJ/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/JMEXY22BFG5Q64HQCM5CK2Q7KDKVV4TY/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/KSEGD2IWKNUO3DWY4KQGUQM5BISRWHQE/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LKYHSZQFDNR7RSA7LHVLLIAQMVYCUGBG/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LNMZJCDHGLJJLXO4OXWJMTVQRNWOC7UL/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VHUHTSXLXGXS7JYKBXTA3VINUPHTNGVU/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VSRDIV77HNKUSM7SJC5BKE5JSHLHU2NK/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/WE2I52RHNNU42PX6NZ2RBUHSFFJ2LVZX/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/WLPRQ5TWUQQXYWBJM7ECYDAIL2YVKIUH/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/X6QXN4ORIVF6XBW4WWFE7VNPVC74S45Y/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/XFOIBB4YFICHDM7IBOP7PWXW3FX4HLL2/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZB43REMKRQR62NJEI7I5NQ4FSXNLBKRT/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZKQSIKIAT5TJ3WSLU3RDBQ35YX4GY4V3/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZLU6U2R2IC2K64NDPNMV55AUAO65MAF4/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://lists.w3.org/Archives/Public/ietf-http-wg/2023OctDec/0025.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Patch",
+                "Third Party Advisory"
+              ],
+              "url": "https://mailman.nginx.org/pipermail/nginx-devel/2023-October/S36Q5HBXR7CAIMPLLPRSSSYR4PCMWILK.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://martinthomson.github.io/h2-stream-limits/draft-thomson-httpbis-h2-stream-limits.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://msrc.microsoft.com/blog/2023/10/microsoft-response-to-distributed-denial-of-service-ddos-attacks-against-http/2/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mitigation",
+                "Patch",
+                "Vendor Advisory"
+              ],
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://my.f5.com/manage/s/article/K000137106"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Release Notes",
+                "Vendor Advisory"
+              ],
+              "url": "https://netty.io/news/2023/10/10/4-1-100-Final.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://news.ycombinator.com/item?id=37830987"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking",
+                "Press/Media Coverage"
+              ],
+              "url": "https://news.ycombinator.com/item?id=37830998"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://news.ycombinator.com/item?id=37831062"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Issue Tracking"
+              ],
+              "url": "https://news.ycombinator.com/item?id=37837043"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://openssf.org/blog/2023/10/10/http-2-rapid-reset-vulnerability-highlights-need-for-rapid-response/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://seanmonstar.com/post/730794151136935936/hyper-http2-rapid-reset-unaffected"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.gentoo.org/glsa/202311-09"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20231016-0001/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20240426-0007/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20240621-0006/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20240621-0007/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://security.paloaltonetworks.com/CVE-2023-44487"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Release Notes"
+              ],
+              "url": "https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.14"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://ubuntu.com/security/CVE-2023-44487"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.bleepingcomputer.com/news/security/new-http-2-rapid-reset-zero-day-attack-breaks-ddos-records/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "US Government Resource"
+              ],
+              "url": "https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Press/Media Coverage",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.darkreading.com/cloud/internet-wide-zero-day-bug-fuels-largest-ever-ddos-event"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Vendor Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5521"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Vendor Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5522"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5540"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5549"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5558"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.debian.org/security/2023/dsa-5570"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "Vendor Advisory"
+              ],
+              "url": "https://www.haproxy.com/blog/haproxy-is-not-affected-by-the-http-2-rapid-reset-attack-cve-2023-44487"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://www.netlify.com/blog/netlify-successfully-mitigates-cve-2023-44487/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mitigation",
+                "Vendor Advisory"
+              ],
+              "url": "https://www.nginx.com/blog/http-2-rapid-reset-attack-impacting-f5-nginx-products/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.openwall.com/lists/oss-security/2023/10/10/6"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Press/Media Coverage"
+              ],
+              "url": "https://www.phoronix.com/news/HTTP2-Rapid-Reset-Attack"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Press/Media Coverage",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.theregister.com/2023/10/10/http2_rapid_reset_zeroday/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.vicarius.io/vsociety/posts/rapid-reset-cve-2023-44487-dos-in-http2-understanding-the-root-cause"
+            },
+            {
+              "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/html/ssa-082556.html"
+            },
+            {
+              "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/html/ssa-341067.html"
+            },
+            {
+              "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/html/ssa-784301.html"
+            },
+            {
+              "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/html/ssa-832273.html"
+            },
+            {
+              "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/html/ssa-915275.html"
+            },
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "tags": [
+                "US Government Resource"
+              ],
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-44487"
+            }
+          ],
+          "vulnStatus": "Analyzed"
+        }
+      }
+    ]
+  },
+  "osv_record": {
+    "affected": [
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "SwiftURL",
+          "name": "github.com/apple/swift-nio-http2",
+          "purl": "pkg:swift/github.com/apple/swift-nio-http2"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.28.0"
+              }
+            ],
+            "type": "SEMVER"
+          }
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Go",
+          "name": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0.17.0"
+              }
+            ],
+            "type": "SEMVER"
+          }
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.tomcat:tomcat-coyote",
+          "purl": "pkg:maven/org.apache.tomcat/tomcat-coyote"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "11.0.0-M1"
+              },
+              {
+                "fixed": "11.0.0-M12"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "11.0.0-M1",
+          "11.0.0-M10",
+          "11.0.0-M11",
+          "11.0.0-M3",
+          "11.0.0-M4",
+          "11.0.0-M5",
+          "11.0.0-M6",
+          "11.0.0-M7",
+          "11.0.0-M9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.tomcat:tomcat-coyote",
+          "purl": "pkg:maven/org.apache.tomcat/tomcat-coyote"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "10.0.0"
+              },
+              {
+                "fixed": "10.1.14"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "10.0.0",
+          "10.0.10",
+          "10.0.11",
+          "10.0.12",
+          "10.0.13",
+          "10.0.14",
+          "10.0.16",
+          "10.0.17",
+          "10.0.18",
+          "10.0.2",
+          "10.0.20",
+          "10.0.21",
+          "10.0.22",
+          "10.0.23",
+          "10.0.26",
+          "10.0.27",
+          "10.0.4",
+          "10.0.5",
+          "10.0.6",
+          "10.0.7",
+          "10.0.8",
+          "10.1.0",
+          "10.1.0-M1",
+          "10.1.0-M10",
+          "10.1.0-M11",
+          "10.1.0-M12",
+          "10.1.0-M14",
+          "10.1.0-M15",
+          "10.1.0-M16",
+          "10.1.0-M17",
+          "10.1.0-M2",
+          "10.1.0-M4",
+          "10.1.0-M5",
+          "10.1.0-M6",
+          "10.1.0-M7",
+          "10.1.0-M8",
+          "10.1.1",
+          "10.1.10",
+          "10.1.11",
+          "10.1.12",
+          "10.1.13",
+          "10.1.2",
+          "10.1.4",
+          "10.1.5",
+          "10.1.6",
+          "10.1.7",
+          "10.1.8",
+          "10.1.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.tomcat:tomcat-coyote",
+          "purl": "pkg:maven/org.apache.tomcat/tomcat-coyote"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "9.0.0"
+              },
+              {
+                "fixed": "9.0.81"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "9.0.1",
+          "9.0.10",
+          "9.0.11",
+          "9.0.12",
+          "9.0.13",
+          "9.0.14",
+          "9.0.16",
+          "9.0.17",
+          "9.0.19",
+          "9.0.2",
+          "9.0.20",
+          "9.0.21",
+          "9.0.22",
+          "9.0.24",
+          "9.0.26",
+          "9.0.27",
+          "9.0.29",
+          "9.0.30",
+          "9.0.31",
+          "9.0.33",
+          "9.0.34",
+          "9.0.35",
+          "9.0.36",
+          "9.0.37",
+          "9.0.38",
+          "9.0.39",
+          "9.0.4",
+          "9.0.40",
+          "9.0.41",
+          "9.0.43",
+          "9.0.44",
+          "9.0.45",
+          "9.0.46",
+          "9.0.48",
+          "9.0.5",
+          "9.0.50",
+          "9.0.52",
+          "9.0.53",
+          "9.0.54",
+          "9.0.55",
+          "9.0.56",
+          "9.0.58",
+          "9.0.59",
+          "9.0.6",
+          "9.0.60",
+          "9.0.62",
+          "9.0.63",
+          "9.0.64",
+          "9.0.65",
+          "9.0.67",
+          "9.0.68",
+          "9.0.69",
+          "9.0.7",
+          "9.0.70",
+          "9.0.71",
+          "9.0.72",
+          "9.0.73",
+          "9.0.74",
+          "9.0.75",
+          "9.0.76",
+          "9.0.78",
+          "9.0.79",
+          "9.0.8",
+          "9.0.80"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.tomcat:tomcat-coyote",
+          "purl": "pkg:maven/org.apache.tomcat/tomcat-coyote"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "8.5.0"
+              },
+              {
+                "fixed": "8.5.94"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "8.5.0",
+          "8.5.11",
+          "8.5.12",
+          "8.5.13",
+          "8.5.14",
+          "8.5.15",
+          "8.5.16",
+          "8.5.19",
+          "8.5.2",
+          "8.5.20",
+          "8.5.21",
+          "8.5.23",
+          "8.5.24",
+          "8.5.27",
+          "8.5.28",
+          "8.5.29",
+          "8.5.3",
+          "8.5.30",
+          "8.5.31",
+          "8.5.32",
+          "8.5.33",
+          "8.5.34",
+          "8.5.35",
+          "8.5.37",
+          "8.5.38",
+          "8.5.39",
+          "8.5.4",
+          "8.5.40",
+          "8.5.41",
+          "8.5.42",
+          "8.5.43",
+          "8.5.45",
+          "8.5.46",
+          "8.5.47",
+          "8.5.49",
+          "8.5.5",
+          "8.5.50",
+          "8.5.51",
+          "8.5.53",
+          "8.5.54",
+          "8.5.55",
+          "8.5.56",
+          "8.5.57",
+          "8.5.58",
+          "8.5.59",
+          "8.5.6",
+          "8.5.60",
+          "8.5.61",
+          "8.5.63",
+          "8.5.64",
+          "8.5.65",
+          "8.5.66",
+          "8.5.68",
+          "8.5.69",
+          "8.5.70",
+          "8.5.71",
+          "8.5.72",
+          "8.5.73",
+          "8.5.75",
+          "8.5.76",
+          "8.5.77",
+          "8.5.78",
+          "8.5.79",
+          "8.5.8",
+          "8.5.81",
+          "8.5.82",
+          "8.5.83",
+          "8.5.84",
+          "8.5.85",
+          "8.5.86",
+          "8.5.87",
+          "8.5.88",
+          "8.5.89",
+          "8.5.9",
+          "8.5.90",
+          "8.5.91",
+          "8.5.92",
+          "8.5.93"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.tomcat.embed:tomcat-embed-core",
+          "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "11.0.0-M1"
+              },
+              {
+                "fixed": "11.0.0-M12"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "11.0.0-M1",
+          "11.0.0-M10",
+          "11.0.0-M11",
+          "11.0.0-M3",
+          "11.0.0-M4",
+          "11.0.0-M5",
+          "11.0.0-M6",
+          "11.0.0-M7",
+          "11.0.0-M9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.tomcat.embed:tomcat-embed-core",
+          "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "10.0.0"
+              },
+              {
+                "fixed": "10.1.14"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "10.0.0",
+          "10.0.10",
+          "10.0.11",
+          "10.0.12",
+          "10.0.13",
+          "10.0.14",
+          "10.0.16",
+          "10.0.17",
+          "10.0.18",
+          "10.0.2",
+          "10.0.20",
+          "10.0.21",
+          "10.0.22",
+          "10.0.23",
+          "10.0.26",
+          "10.0.27",
+          "10.0.4",
+          "10.0.5",
+          "10.0.6",
+          "10.0.7",
+          "10.0.8",
+          "10.1.0",
+          "10.1.0-M1",
+          "10.1.0-M10",
+          "10.1.0-M11",
+          "10.1.0-M12",
+          "10.1.0-M14",
+          "10.1.0-M15",
+          "10.1.0-M16",
+          "10.1.0-M17",
+          "10.1.0-M2",
+          "10.1.0-M4",
+          "10.1.0-M5",
+          "10.1.0-M6",
+          "10.1.0-M7",
+          "10.1.0-M8",
+          "10.1.1",
+          "10.1.10",
+          "10.1.11",
+          "10.1.12",
+          "10.1.13",
+          "10.1.2",
+          "10.1.4",
+          "10.1.5",
+          "10.1.6",
+          "10.1.7",
+          "10.1.8",
+          "10.1.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.tomcat.embed:tomcat-embed-core",
+          "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "9.0.0"
+              },
+              {
+                "fixed": "9.0.81"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "9.0.1",
+          "9.0.10",
+          "9.0.11",
+          "9.0.12",
+          "9.0.13",
+          "9.0.14",
+          "9.0.16",
+          "9.0.17",
+          "9.0.19",
+          "9.0.2",
+          "9.0.20",
+          "9.0.21",
+          "9.0.22",
+          "9.0.24",
+          "9.0.26",
+          "9.0.27",
+          "9.0.29",
+          "9.0.30",
+          "9.0.31",
+          "9.0.33",
+          "9.0.34",
+          "9.0.35",
+          "9.0.36",
+          "9.0.37",
+          "9.0.38",
+          "9.0.39",
+          "9.0.4",
+          "9.0.40",
+          "9.0.41",
+          "9.0.43",
+          "9.0.44",
+          "9.0.45",
+          "9.0.46",
+          "9.0.48",
+          "9.0.5",
+          "9.0.50",
+          "9.0.52",
+          "9.0.53",
+          "9.0.54",
+          "9.0.55",
+          "9.0.56",
+          "9.0.58",
+          "9.0.59",
+          "9.0.6",
+          "9.0.60",
+          "9.0.62",
+          "9.0.63",
+          "9.0.64",
+          "9.0.65",
+          "9.0.67",
+          "9.0.68",
+          "9.0.69",
+          "9.0.7",
+          "9.0.70",
+          "9.0.71",
+          "9.0.72",
+          "9.0.73",
+          "9.0.74",
+          "9.0.75",
+          "9.0.76",
+          "9.0.78",
+          "9.0.79",
+          "9.0.8",
+          "9.0.80"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.tomcat.embed:tomcat-embed-core",
+          "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "8.5.0"
+              },
+              {
+                "fixed": "8.5.94"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "8.5.0",
+          "8.5.11",
+          "8.5.12",
+          "8.5.13",
+          "8.5.14",
+          "8.5.15",
+          "8.5.16",
+          "8.5.19",
+          "8.5.2",
+          "8.5.20",
+          "8.5.21",
+          "8.5.23",
+          "8.5.24",
+          "8.5.27",
+          "8.5.28",
+          "8.5.29",
+          "8.5.3",
+          "8.5.30",
+          "8.5.31",
+          "8.5.32",
+          "8.5.33",
+          "8.5.34",
+          "8.5.35",
+          "8.5.37",
+          "8.5.38",
+          "8.5.39",
+          "8.5.4",
+          "8.5.40",
+          "8.5.41",
+          "8.5.42",
+          "8.5.43",
+          "8.5.45",
+          "8.5.46",
+          "8.5.47",
+          "8.5.49",
+          "8.5.5",
+          "8.5.50",
+          "8.5.51",
+          "8.5.53",
+          "8.5.54",
+          "8.5.55",
+          "8.5.56",
+          "8.5.57",
+          "8.5.58",
+          "8.5.59",
+          "8.5.6",
+          "8.5.60",
+          "8.5.61",
+          "8.5.63",
+          "8.5.64",
+          "8.5.65",
+          "8.5.66",
+          "8.5.68",
+          "8.5.69",
+          "8.5.70",
+          "8.5.71",
+          "8.5.72",
+          "8.5.73",
+          "8.5.75",
+          "8.5.76",
+          "8.5.77",
+          "8.5.78",
+          "8.5.79",
+          "8.5.8",
+          "8.5.81",
+          "8.5.82",
+          "8.5.83",
+          "8.5.84",
+          "8.5.85",
+          "8.5.86",
+          "8.5.87",
+          "8.5.88",
+          "8.5.89",
+          "8.5.9",
+          "8.5.90",
+          "8.5.91",
+          "8.5.92",
+          "8.5.93"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.eclipse.jetty.http2:http2-common",
+          "purl": "pkg:maven/org.eclipse.jetty.http2/http2-common"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "9.3.0"
+              },
+              {
+                "fixed": "9.4.53"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "9.3.0.v20150612",
+          "9.3.1.v20150714",
+          "9.3.10.M0",
+          "9.3.10.v20160621",
+          "9.3.11.M0",
+          "9.3.11.v20160721",
+          "9.3.12.v20160915",
+          "9.3.13.M0",
+          "9.3.13.v20161014",
+          "9.3.14.v20161028",
+          "9.3.15.v20161220",
+          "9.3.16.v20170120",
+          "9.3.17.RC0",
+          "9.3.17.v20170317",
+          "9.3.18.v20170406",
+          "9.3.19.v20170502",
+          "9.3.2.v20150730",
+          "9.3.20.v20170531",
+          "9.3.21.M0",
+          "9.3.21.RC0",
+          "9.3.21.v20170918",
+          "9.3.22.v20171030",
+          "9.3.23.v20180228",
+          "9.3.24.v20180605",
+          "9.3.25.v20180904",
+          "9.3.26.v20190403",
+          "9.3.27.v20190418",
+          "9.3.28.v20191105",
+          "9.3.29.v20201019",
+          "9.3.3.v20150827",
+          "9.3.30.v20211001",
+          "9.3.4.RC0",
+          "9.3.4.RC1",
+          "9.3.4.v20151007",
+          "9.3.5.v20151012",
+          "9.3.6.v20151106",
+          "9.3.7.RC0",
+          "9.3.7.RC1",
+          "9.3.7.v20160115",
+          "9.3.8.RC0",
+          "9.3.8.v20160314",
+          "9.3.9.M0",
+          "9.3.9.M1",
+          "9.3.9.v20160517",
+          "9.4.0.M0",
+          "9.4.0.M1",
+          "9.4.0.RC0",
+          "9.4.0.RC1",
+          "9.4.0.RC2",
+          "9.4.0.RC3",
+          "9.4.0.v20161208",
+          "9.4.0.v20180619",
+          "9.4.1.v20170120",
+          "9.4.1.v20180619",
+          "9.4.10.RC0",
+          "9.4.10.RC1",
+          "9.4.10.v20180503",
+          "9.4.11.v20180605",
+          "9.4.12.RC0",
+          "9.4.12.RC1",
+          "9.4.12.RC2",
+          "9.4.12.v20180830",
+          "9.4.13.v20181111",
+          "9.4.14.v20181114",
+          "9.4.15.v20190215",
+          "9.4.16.v20190411",
+          "9.4.17.v20190418",
+          "9.4.18.v20190429",
+          "9.4.19.v20190610",
+          "9.4.2.v20170220",
+          "9.4.2.v20180619",
+          "9.4.20.v20190813",
+          "9.4.21.v20190926",
+          "9.4.22.v20191022",
+          "9.4.23.v20191118",
+          "9.4.24.v20191120",
+          "9.4.25.v20191220",
+          "9.4.26.v20200117",
+          "9.4.27.v20200227",
+          "9.4.28.v20200408",
+          "9.4.29.v20200521",
+          "9.4.3.v20170317",
+          "9.4.3.v20180619",
+          "9.4.30.v20200611",
+          "9.4.31.v20200723",
+          "9.4.32.v20200930",
+          "9.4.33.v20201020",
+          "9.4.34.v20201102",
+          "9.4.35.v20201120",
+          "9.4.36.v20210114",
+          "9.4.37.v20210219",
+          "9.4.38.v20210224",
+          "9.4.39.v20210325",
+          "9.4.4.v20170414",
+          "9.4.4.v20180619",
+          "9.4.40.v20210413",
+          "9.4.41.v20210516",
+          "9.4.42.v20210604",
+          "9.4.43.v20210629",
+          "9.4.44.v20210927",
+          "9.4.45.v20220203",
+          "9.4.46.v20220331",
+          "9.4.47.v20220610",
+          "9.4.48.v20220622",
+          "9.4.49.v20220914",
+          "9.4.5.v20170502",
+          "9.4.5.v20180619",
+          "9.4.50.v20221201",
+          "9.4.51.v20230217",
+          "9.4.52.v20230823",
+          "9.4.6.v20170531",
+          "9.4.6.v20180619",
+          "9.4.7.RC0",
+          "9.4.7.v20170914",
+          "9.4.7.v20180619",
+          "9.4.8.v20171121",
+          "9.4.8.v20180619",
+          "9.4.9.v20180320"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.eclipse.jetty.http2:http2-common",
+          "purl": "pkg:maven/org.eclipse.jetty.http2/http2-common"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "10.0.0"
+              },
+              {
+                "fixed": "10.0.17"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "10.0.0",
+          "10.0.1",
+          "10.0.10",
+          "10.0.11",
+          "10.0.12",
+          "10.0.13",
+          "10.0.14",
+          "10.0.15",
+          "10.0.16",
+          "10.0.2",
+          "10.0.3",
+          "10.0.4",
+          "10.0.5",
+          "10.0.6",
+          "10.0.7",
+          "10.0.8",
+          "10.0.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.eclipse.jetty.http2:http2-common",
+          "purl": "pkg:maven/org.eclipse.jetty.http2/http2-common"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "11.0.0"
+              },
+              {
+                "fixed": "11.0.17"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "11.0.0",
+          "11.0.1",
+          "11.0.10",
+          "11.0.11",
+          "11.0.12",
+          "11.0.13",
+          "11.0.14",
+          "11.0.15",
+          "11.0.16",
+          "11.0.2",
+          "11.0.3",
+          "11.0.4",
+          "11.0.5",
+          "11.0.6",
+          "11.0.7",
+          "11.0.8",
+          "11.0.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.eclipse.jetty.http2:http2-server",
+          "purl": "pkg:maven/org.eclipse.jetty.http2/http2-server"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "9.3.0"
+              },
+              {
+                "fixed": "9.4.53"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "9.3.0.v20150612",
+          "9.3.1.v20150714",
+          "9.3.10.M0",
+          "9.3.10.v20160621",
+          "9.3.11.M0",
+          "9.3.11.v20160721",
+          "9.3.12.v20160915",
+          "9.3.13.M0",
+          "9.3.13.v20161014",
+          "9.3.14.v20161028",
+          "9.3.15.v20161220",
+          "9.3.16.v20170120",
+          "9.3.17.RC0",
+          "9.3.17.v20170317",
+          "9.3.18.v20170406",
+          "9.3.19.v20170502",
+          "9.3.2.v20150730",
+          "9.3.20.v20170531",
+          "9.3.21.M0",
+          "9.3.21.RC0",
+          "9.3.21.v20170918",
+          "9.3.22.v20171030",
+          "9.3.23.v20180228",
+          "9.3.24.v20180605",
+          "9.3.25.v20180904",
+          "9.3.26.v20190403",
+          "9.3.27.v20190418",
+          "9.3.28.v20191105",
+          "9.3.29.v20201019",
+          "9.3.3.v20150827",
+          "9.3.30.v20211001",
+          "9.3.4.RC0",
+          "9.3.4.RC1",
+          "9.3.4.v20151007",
+          "9.3.5.v20151012",
+          "9.3.6.v20151106",
+          "9.3.7.RC0",
+          "9.3.7.RC1",
+          "9.3.7.v20160115",
+          "9.3.8.RC0",
+          "9.3.8.v20160314",
+          "9.3.9.M0",
+          "9.3.9.M1",
+          "9.3.9.v20160517",
+          "9.4.0.M0",
+          "9.4.0.M1",
+          "9.4.0.RC0",
+          "9.4.0.RC1",
+          "9.4.0.RC2",
+          "9.4.0.RC3",
+          "9.4.0.v20161208",
+          "9.4.0.v20180619",
+          "9.4.1.v20170120",
+          "9.4.1.v20180619",
+          "9.4.10.RC0",
+          "9.4.10.RC1",
+          "9.4.10.v20180503",
+          "9.4.11.v20180605",
+          "9.4.12.RC0",
+          "9.4.12.RC1",
+          "9.4.12.RC2",
+          "9.4.12.v20180830",
+          "9.4.13.v20181111",
+          "9.4.14.v20181114",
+          "9.4.15.v20190215",
+          "9.4.16.v20190411",
+          "9.4.17.v20190418",
+          "9.4.18.v20190429",
+          "9.4.19.v20190610",
+          "9.4.2.v20170220",
+          "9.4.2.v20180619",
+          "9.4.20.v20190813",
+          "9.4.21.v20190926",
+          "9.4.22.v20191022",
+          "9.4.23.v20191118",
+          "9.4.24.v20191120",
+          "9.4.25.v20191220",
+          "9.4.26.v20200117",
+          "9.4.27.v20200227",
+          "9.4.28.v20200408",
+          "9.4.29.v20200521",
+          "9.4.3.v20170317",
+          "9.4.3.v20180619",
+          "9.4.30.v20200611",
+          "9.4.31.v20200723",
+          "9.4.32.v20200930",
+          "9.4.33.v20201020",
+          "9.4.34.v20201102",
+          "9.4.35.v20201120",
+          "9.4.36.v20210114",
+          "9.4.37.v20210219",
+          "9.4.38.v20210224",
+          "9.4.39.v20210325",
+          "9.4.4.v20170414",
+          "9.4.4.v20180619",
+          "9.4.40.v20210413",
+          "9.4.41.v20210516",
+          "9.4.42.v20210604",
+          "9.4.43.v20210629",
+          "9.4.44.v20210927",
+          "9.4.45.v20220203",
+          "9.4.46.v20220331",
+          "9.4.47.v20220610",
+          "9.4.48.v20220622",
+          "9.4.49.v20220914",
+          "9.4.5.v20170502",
+          "9.4.5.v20180619",
+          "9.4.50.v20221201",
+          "9.4.51.v20230217",
+          "9.4.52.v20230823",
+          "9.4.6.v20170531",
+          "9.4.6.v20180619",
+          "9.4.7.RC0",
+          "9.4.7.v20170914",
+          "9.4.7.v20180619",
+          "9.4.8.v20171121",
+          "9.4.8.v20180619",
+          "9.4.9.v20180320"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.eclipse.jetty.http2:http2-server",
+          "purl": "pkg:maven/org.eclipse.jetty.http2/http2-server"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "10.0.0"
+              },
+              {
+                "fixed": "10.0.17"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "10.0.0",
+          "10.0.1",
+          "10.0.10",
+          "10.0.11",
+          "10.0.12",
+          "10.0.13",
+          "10.0.14",
+          "10.0.15",
+          "10.0.16",
+          "10.0.2",
+          "10.0.3",
+          "10.0.4",
+          "10.0.5",
+          "10.0.6",
+          "10.0.7",
+          "10.0.8",
+          "10.0.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.eclipse.jetty.http2:http2-server",
+          "purl": "pkg:maven/org.eclipse.jetty.http2/http2-server"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "11.0.0"
+              },
+              {
+                "fixed": "11.0.17"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "11.0.0",
+          "11.0.1",
+          "11.0.10",
+          "11.0.11",
+          "11.0.12",
+          "11.0.13",
+          "11.0.14",
+          "11.0.15",
+          "11.0.16",
+          "11.0.2",
+          "11.0.3",
+          "11.0.4",
+          "11.0.5",
+          "11.0.6",
+          "11.0.7",
+          "11.0.8",
+          "11.0.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.eclipse.jetty.http2:jetty-http2-common",
+          "purl": "pkg:maven/org.eclipse.jetty.http2/jetty-http2-common"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "12.0.0"
+              },
+              {
+                "fixed": "12.0.2"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "12.0.0",
+          "12.0.1"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.eclipse.jetty.http2:jetty-http2-server",
+          "purl": "pkg:maven/org.eclipse.jetty.http2/jetty-http2-server"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "12.0.0"
+              },
+              {
+                "fixed": "12.0.2"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "12.0.0",
+          "12.0.1"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "com.typesafe.akka:akka-http-core",
+          "purl": "pkg:maven/com.typesafe.akka/akka-http-core"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "10.5.3"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "3.0.0-RC1"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "com.typesafe.akka:akka-http-core_2.13",
+          "purl": "pkg:maven/com.typesafe.akka/akka-http-core_2.13"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "10.5.3"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "10.1.10",
+          "10.1.11",
+          "10.1.12",
+          "10.1.13",
+          "10.1.14",
+          "10.1.15",
+          "10.1.8",
+          "10.1.9",
+          "10.2.0",
+          "10.2.0-M1",
+          "10.2.0-RC1",
+          "10.2.0-RC2",
+          "10.2.1",
+          "10.2.10",
+          "10.2.2",
+          "10.2.3",
+          "10.2.4",
+          "10.2.5",
+          "10.2.5-M1",
+          "10.2.5-M2",
+          "10.2.6",
+          "10.2.7",
+          "10.2.8",
+          "10.2.9",
+          "10.4.0",
+          "10.4.0-M1",
+          "10.4.0-M2",
+          "10.5.0",
+          "10.5.0-M1",
+          "10.5.1",
+          "10.5.2"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "com.typesafe.akka:akka-http-core_2.12",
+          "purl": "pkg:maven/com.typesafe.akka/akka-http-core_2.12"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "10.5.3"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "10.0.0",
+          "10.0.0-RC2",
+          "10.0.1",
+          "10.0.10",
+          "10.0.11",
+          "10.0.12",
+          "10.0.13",
+          "10.0.14",
+          "10.0.15",
+          "10.0.2",
+          "10.0.3",
+          "10.0.4",
+          "10.0.5",
+          "10.0.6",
+          "10.0.6+7-e2ba6752",
+          "10.0.7",
+          "10.0.8",
+          "10.0.9",
+          "10.1.0",
+          "10.1.0-RC1",
+          "10.1.0-RC2",
+          "10.1.1",
+          "10.1.10",
+          "10.1.11",
+          "10.1.12",
+          "10.1.13",
+          "10.1.14",
+          "10.1.15",
+          "10.1.2",
+          "10.1.3",
+          "10.1.4",
+          "10.1.5",
+          "10.1.6",
+          "10.1.7",
+          "10.1.8",
+          "10.1.9",
+          "10.2.0",
+          "10.2.0-M1",
+          "10.2.0-RC1",
+          "10.2.0-RC2",
+          "10.2.1",
+          "10.2.10",
+          "10.2.2",
+          "10.2.3",
+          "10.2.4",
+          "10.2.5",
+          "10.2.5-M1",
+          "10.2.5-M2",
+          "10.2.6",
+          "10.2.7",
+          "10.2.8",
+          "10.2.9",
+          "10.4.0",
+          "10.4.0-M1",
+          "10.4.0-M2",
+          "10.5.0",
+          "10.5.0-M1",
+          "10.5.1",
+          "10.5.2"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-qppj-fm5r-hxr3/GHSA-qppj-fm5r-hxr3.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "com.typesafe.akka:akka-http-core_2.11",
+          "purl": "pkg:maven/com.typesafe.akka/akka-http-core_2.11"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "last_affected": "10.1.15"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "10.0.0",
+          "10.0.0-RC2",
+          "10.0.1",
+          "10.0.10",
+          "10.0.11",
+          "10.0.12",
+          "10.0.13",
+          "10.0.14",
+          "10.0.15",
+          "10.0.2",
+          "10.0.3",
+          "10.0.4",
+          "10.0.5",
+          "10.0.6",
+          "10.0.6+7-e2ba6752",
+          "10.0.7",
+          "10.0.8",
+          "10.0.9",
+          "10.1.0",
+          "10.1.0-RC1",
+          "10.1.0-RC2",
+          "10.1.1",
+          "10.1.10",
+          "10.1.11",
+          "10.1.12",
+          "10.1.13",
+          "10.1.14",
+          "10.1.15",
+          "10.1.2",
+          "10.1.3",
+          "10.1.4",
+          "10.1.5",
+          "10.1.6",
+          "10.1.7",
+          "10.1.8",
+          "10.1.9",
+          "2.4-ARTERY-M1",
+          "2.4-ARTERY-M2",
+          "2.4-ARTERY-M3",
+          "2.4-ARTERY-M4",
+          "2.4.10",
+          "2.4.11",
+          "2.4.11.1",
+          "2.4.11.2",
+          "2.4.2",
+          "2.4.2-RC1",
+          "2.4.2-RC2",
+          "2.4.2-RC3",
+          "2.4.3",
+          "2.4.4",
+          "2.4.5",
+          "2.4.6",
+          "2.4.7",
+          "2.4.8",
+          "2.4.9",
+          "2.4.9-RC1",
+          "2.4.9-RC2",
+          "3.0.0-RC1"
+        ]
+      }
+    ],
+    "aliases": [
+      "BIT-apisix-2023-44487",
+      "BIT-aspnet-core-2023-44487",
+      "BIT-contour-2023-44487",
+      "BIT-dotnet-2023-44487",
+      "BIT-dotnet-sdk-2023-44487",
+      "BIT-envoy-2023-44487",
+      "BIT-golang-2023-44487",
+      "BIT-jenkins-2023-44487",
+      "BIT-kong-2023-44487",
+      "BIT-nginx-2023-44487",
+      "BIT-nginx-gateway-2023-44487",
+      "BIT-node-2023-44487",
+      "BIT-node-min-2023-44487",
+      "BIT-solr-2023-44487",
+      "BIT-tomcat-2023-44487",
+      "BIT-varnish-2023-44487",
+      "CVE-2023-44487"
+    ],
+    "database_specific": {
+      "cwe_ids": [
+        "CWE-400"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2023-10-10T21:28:24Z",
+      "nvd_published_at": "2023-10-10T14:15:10Z",
+      "severity": "MODERATE"
+    },
+    "details": "## HTTP/2 Rapid reset attack\nThe HTTP/2 protocol allows clients to indicate to the server that a previous stream should be canceled by sending a RST_STREAM frame. The protocol does not require the client and server to coordinate the cancellation in any way, the client may do it unilaterally. The client may also assume that the cancellation will take effect immediately when the server receives the RST_STREAM frame, before any other data from that TCP connection is processed.\n\nAbuse of this feature is called a Rapid Reset attack because it relies on the ability for an endpoint to send a RST_STREAM frame immediately after sending a request frame, which makes the other endpoint start working and then rapidly resets the request. The request is canceled, but leaves the HTTP/2 connection open. \n\nThe HTTP/2 Rapid Reset attack built on this capability is simple: The client opens a large number of streams at once as in the standard HTTP/2 attack, but rather than waiting for a response to each request stream from the server or proxy, the client cancels each request immediately.\n\nThe ability to reset streams immediately allows each connection to have an indefinite number of requests in flight. By explicitly canceling the requests, the attacker never exceeds the limit on the number of concurrent open streams. The number of in-flight requests is no longer dependent on the round-trip time (RTT), but only on the available network bandwidth.\n\nIn a typical HTTP/2 server implementation, the server will still have to do significant amounts of work for canceled requests, such as allocating new stream data structures, parsing the query and doing header decompression, and mapping the URL to a resource. For reverse proxy implementations, the request may be proxied to the backend server before the RST_STREAM frame is processed. The client on the other hand paid almost no costs for sending the requests. This creates an exploitable cost asymmetry between the server and the client.\n\nMultiple software artifacts implementing HTTP/2 are affected. This advisory was originally ingested from the `swift-nio-http2` repo advisory and their original conent follows.\n\n## swift-nio-http2 specific advisory\nswift-nio-http2 is vulnerable to a denial-of-service vulnerability in which a malicious client can create and then reset a large number of HTTP/2 streams in a short period of time. This causes swift-nio-http2 to commit to a large amount of expensive work which it then throws away, including creating entirely new `Channel`s to serve the traffic. This can easily overwhelm an `EventLoop` and prevent it from making forward progress.\n\nswift-nio-http2 1.28 contains a remediation for this issue that applies reset counter using a sliding window. This constrains the number of stream resets that may occur in a given window of time. Clients violating this limit will have their connections torn down. This allows clients to continue to cancel streams for legitimate reasons, while constraining malicious actors.",
+    "id": "GHSA-qppj-fm5r-hxr3",
+    "modified": "2026-09-10T03:50:04.757558216Z",
+    "published": "2023-10-10T21:28:24Z",
+    "references": [
+      {
+        "type": "WEB",
+        "url": "https://github.com/apple/swift-nio-http2/security/advisories/GHSA-qppj-fm5r-hxr3"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/h2o/h2o/security/advisories/GHSA-2m7v-gc89-fjqf"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/alibaba/tengine/issues/1872"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/apisix/issues/10320"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/akka/akka-http/issues/4323"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/varnishcache/varnish-cache/issues/3996"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/tempesta-tech/tempesta/issues/1986"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/Azure/AKS/issues/3947"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/opensearch-project/data-prepper/issues/3474"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/caddyserver/caddy/issues/5877"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/openresty/openresty/issues/930"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/dotnet/announcements/issues/277"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/eclipse/jetty.project/issues/10679"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/etcd-io/etcd/issues/16740"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/golang/go/issues/63417"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/ninenines/cowboy/issues/1615"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/haproxy/haproxy/issues/2312"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/hyperium/hyper/issues/3337"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/kazu-yamamoto/http2/issues/93"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/junkurihara/rust-rpxy/issues/97"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/microsoft/CBL-Mariner/pull/6381"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/linkerd/website/pull/1695/commits/4b9c6836471bc8270ab48aae6fd2181bc73fd632"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/line/armeria/pull/5232"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/kubernetes/kubernetes/pull/121120"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/httpd-site/pull/10"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/projectcontour/contour/pull/5826"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/trafficserver/pull/10564"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/nghttp2/nghttp2/pull/1961"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/h2o/h2o/pull/3291"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/grpc/grpc-go/pull/6703"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/nodejs/node/pull/50121"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/envoyproxy/envoy/pull/30055"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/facebook/proxygen/pull/466"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/akka/akka-http/pull/4325"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/akka/akka-http/pull/4324"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/netty/netty/commit/58f75f665aa81a8cbcf6ffa74820042a285c5e61"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/tomcat/commit/944332bb15bd2f3bf76ec2caeb1ff0a58a3bc628"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/kazu-yamamoto/http2/commit/f61d41a502bd0f60eb24e1ce14edc7b6df6722a1"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.w3.org/Archives/Public/ietf-http-wg/2023OctDec/0025.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/FNA62Q767CFAFHBCDKYNPBMZWB7TWYVU"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/E72T67UPDRXHIDLO3OROR25YAMN4GGW5"
+      },
+      {
+        "type": "WEB",
+        "url": "https://martinthomson.github.io/h2-stream-limits/draft-thomson-httpbis-h2-stream-limits.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/CLB4TW7KALB3EEQWNWCN7OUIWWVWWCG2"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/BFQD3KUEMFBHPAPBGLWQC34L4OWL5HAZ"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3N4NJ7FR4X4FPZUGNTQAPSTVB2HB2Y4A"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/2MBEPPC36UBVOZZNAXFHKLFGSLCMN5LI"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZLU6U2R2IC2K64NDPNMV55AUAO65MAF4"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZKQSIKIAT5TJ3WSLU3RDBQ35YX4GY4V3"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZB43REMKRQR62NJEI7I5NQ4FSXNLBKRT"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/XFOIBB4YFICHDM7IBOP7PWXW3FX4HLL2"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/X6QXN4ORIVF6XBW4WWFE7VNPVC74S45Y"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/WLPRQ5TWUQQXYWBJM7ECYDAIL2YVKIUH"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/WE2I52RHNNU42PX6NZ2RBUHSFFJ2LVZX"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/ZLU6U2R2IC2K64NDPNMV55AUAO65MAF4"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/ZKQSIKIAT5TJ3WSLU3RDBQ35YX4GY4V3"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/ZB43REMKRQR62NJEI7I5NQ4FSXNLBKRT"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/XFOIBB4YFICHDM7IBOP7PWXW3FX4HLL2"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/X6QXN4ORIVF6XBW4WWFE7VNPVC74S45Y"
+      },
+      {
+        "type": "WEB",
+        "url": "https://mailman.nginx.org/pipermail/nginx-devel/2023-October/S36Q5HBXR7CAIMPLLPRSSSYR4PCMWILK.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WLPRQ5TWUQQXYWBJM7ECYDAIL2YVKIUH"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WE2I52RHNNU42PX6NZ2RBUHSFFJ2LVZX"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VSRDIV77HNKUSM7SJC5BKE5JSHLHU2NK"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VHUHTSXLXGXS7JYKBXTA3VINUPHTNGVU"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LNMZJCDHGLJJLXO4OXWJMTVQRNWOC7UL"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/LKYHSZQFDNR7RSA7LHVLLIAQMVYCUGBG"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/KSEGD2IWKNUO3DWY4KQGUQM5BISRWHQE"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/JMEXY22BFG5Q64HQCM5CK2Q7KDKVV4TY"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/JIZSEFC3YKCGABA2BZW6ZJRMDZJMB7PJ"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/HT7T2R4MQKLIF4ODV4BDLPARWFPCJ5CZ"
+      },
+      {
+        "type": "WEB",
+        "url": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.81"
+      },
+      {
+        "type": "WEB",
+        "url": "https://ubuntu.com/security/CVE-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.bleepingcomputer.com/news/security/new-http-2-rapid-reset-zero-day-attack-breaks-ddos-records"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.darkreading.com/cloud/internet-wide-zero-day-bug-fuels-largest-ever-ddos-event"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.debian.org/security/2023/dsa-5521"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.debian.org/security/2023/dsa-5522"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.debian.org/security/2023/dsa-5540"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.debian.org/security/2023/dsa-5549"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.debian.org/security/2023/dsa-5558"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.debian.org/security/2023/dsa-5570"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.eclipse.org/lists/jetty-announce/msg00181.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.haproxy.com/blog/haproxy-is-not-affected-by-the-http-2-rapid-reset-attack-cve-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.netlify.com/blog/netlify-successfully-mitigates-cve-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.nginx.com/blog/http-2-rapid-reset-attack-impacting-f5-nginx-products"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.openwall.com/lists/oss-security/2023/10/10/6"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.phoronix.com/news/HTTP2-Rapid-Reset-Attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.theregister.com/2023/10/10/http2_rapid_reset_zeroday"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.vicarius.io/vsociety/posts/rapid-reset-cve-2023-44487-dos-in-http2-understanding-the-root-cause"
+      },
+      {
+        "type": "WEB",
+        "url": "https://msrc.microsoft.com/blog/2023/10/microsoft-response-to-distributed-denial-of-service-ddos-attacks-against-http/2"
+      },
+      {
+        "type": "WEB",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://my.f5.com/manage/s/article/K000137106"
+      },
+      {
+        "type": "WEB",
+        "url": "https://netty.io/news/2023/10/10/4-1-100-Final.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://news.ycombinator.com/item?id=37830987"
+      },
+      {
+        "type": "WEB",
+        "url": "https://news.ycombinator.com/item?id=37830998"
+      },
+      {
+        "type": "WEB",
+        "url": "https://news.ycombinator.com/item?id=37831062"
+      },
+      {
+        "type": "WEB",
+        "url": "https://news.ycombinator.com/item?id=37837043"
+      },
+      {
+        "type": "WEB",
+        "url": "https://openssf.org/blog/2023/10/10/http-2-rapid-reset-vulnerability-highlights-need-for-rapid-response"
+      },
+      {
+        "type": "WEB",
+        "url": "https://seanmonstar.com/post/730794151136935936/hyper-http2-rapid-reset-unaffected"
+      },
+      {
+        "type": "WEB",
+        "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-http2-reset-d8Kf32vZ"
+      },
+      {
+        "type": "WEB",
+        "url": "https://security.gentoo.org/glsa/202311-09"
+      },
+      {
+        "type": "WEB",
+        "url": "https://security.netapp.com/advisory/ntap-20231016-0001"
+      },
+      {
+        "type": "WEB",
+        "url": "https://security.netapp.com/advisory/ntap-20240426-0007"
+      },
+      {
+        "type": "WEB",
+        "url": "https://security.netapp.com/advisory/ntap-20240621-0006"
+      },
+      {
+        "type": "WEB",
+        "url": "https://security.netapp.com/advisory/ntap-20240621-0007"
+      },
+      {
+        "type": "WEB",
+        "url": "https://security.paloaltonetworks.com/CVE-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.14"
+      },
+      {
+        "type": "WEB",
+        "url": "https://tomcat.apache.org/security-11.html#Fixed_in_Apache_Tomcat_11.0.0-M12"
+      },
+      {
+        "type": "WEB",
+        "url": "https://tomcat.apache.org/security-8.html#Fixed_in_Apache_Tomcat_8.5.94"
+      },
+      {
+        "type": "WEB",
+        "url": "https://chaos.social/@icing/111210915918780532"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cloud.google.com/blog/products/identity-security/google-cloud-mitigated-largest-ddos-attack-peaking-above-398-million-rps"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cloud.google.com/blog/products/identity-security/how-it-works-the-novel-http2-rapid-reset-ddos-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://community.traefik.io/t/is-traefik-vulnerable-to-cve-2023-44487/20125"
+      },
+      {
+        "type": "WEB",
+        "url": "https://discuss.hashicorp.com/t/hcsec-2023-32-vault-consul-and-boundary-affected-by-http-2-rapid-reset-denial-of-service-vulnerability-cve-2023-44487/59715"
+      },
+      {
+        "type": "WEB",
+        "url": "https://edg.io/lp/blog/resets-leaks-ddos-and-the-tale-of-a-hidden-cve"
+      },
+      {
+        "type": "WEB",
+        "url": "https://forums.swift.org/t/swift-nio-http2-security-update-cve-2023-44487-http-2-dos/67764"
+      },
+      {
+        "type": "WEB",
+        "url": "https://gist.github.com/adulau/7c2bfb8e9cdbe4b35a5e131c66a0c088"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/Kong/kong/discussions/11741"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-qppj-fm5r-hxr3"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-vx74-f528-fxqg"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-xpw8-rcwv-8f8p"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/httpd/blob/afcdbeebbff4b0c50ea26cdd16e178c0d1f24152/modules/http2/h2_mplx.c#L1101-L1113"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/tomcat/tree/main/java/org/apache/coyote/http2"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://github.com/apple/swift-nio-http2"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/arkrwn/PoC/tree/main/CVE-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/bcdannyboy/CVE-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/caddyserver/caddy/releases/tag/v2.7.5"
+      },
+      {
+        "type": "WEB",
+        "url": "https://access.redhat.com/security/cve/cve-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://akka.io/security/akka-http-cve-2023-44487.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://arstechnica.com/security/2023/10/how-ddosers-used-the-http-2-protocol-to-deliver-attacks-of-unprecedented-size"
+      },
+      {
+        "type": "WEB",
+        "url": "https://aws.amazon.com/security/security-bulletins/AWS-2023-011"
+      },
+      {
+        "type": "WEB",
+        "url": "https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://blog.cloudflare.com/zero-day-rapid-reset-http2-record-breaking-ddos-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://blog.litespeedtech.com/2023/10/11/rapid-reset-http-2-vulnerablilty"
+      },
+      {
+        "type": "WEB",
+        "url": "https://blog.qualys.com/vulnerabilities-threat-research/2023/10/10/cve-2023-44487-http-2-rapid-reset-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://blog.vespa.ai/cve-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://bugzilla.proxmox.com/show_bug.cgi?id=4988"
+      },
+      {
+        "type": "WEB",
+        "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2242803"
+      },
+      {
+        "type": "WEB",
+        "url": "https://bugzilla.suse.com/show_bug.cgi?id=1216123"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-082556.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-341067.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-784301.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-832273.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-915275.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cgit.freebsd.org/ports/commit/?id=c64c329c2c1752f46b73e3e6ce9f4329be6629f9"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00045.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00047.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00001.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00012.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/2MBEPPC36UBVOZZNAXFHKLFGSLCMN5LI"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/3N4NJ7FR4X4FPZUGNTQAPSTVB2HB2Y4A"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/BFQD3KUEMFBHPAPBGLWQC34L4OWL5HAZ"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/CLB4TW7KALB3EEQWNWCN7OUIWWVWWCG2"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/E72T67UPDRXHIDLO3OROR25YAMN4GGW5"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/FNA62Q767CFAFHBCDKYNPBMZWB7TWYVU"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HT7T2R4MQKLIF4ODV4BDLPARWFPCJ5CZ"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/JIZSEFC3YKCGABA2BZW6ZJRMDZJMB7PJ"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/JMEXY22BFG5Q64HQCM5CK2Q7KDKVV4TY"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/KSEGD2IWKNUO3DWY4KQGUQM5BISRWHQE"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LKYHSZQFDNR7RSA7LHVLLIAQMVYCUGBG"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LNMZJCDHGLJJLXO4OXWJMTVQRNWOC7UL"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VHUHTSXLXGXS7JYKBXTA3VINUPHTNGVU"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VSRDIV77HNKUSM7SJC5BKE5JSHLHU2NK"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/dotnet/core/blob/e4613450ea0da7fd2fc6b61dfb2c1c1dec1ce9ec/release-notes/6.0/6.0.23/6.0.23.md?plain=1#L73"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/grpc/grpc-go/releases"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/grpc/grpc/releases/tag/v1.59.2"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/icing/mod_h2/blob/0a864782af0a942aa2ad4ed960a6b32cd35bcf0a/mod_http2/README.md?plain=1#L239-L244"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/micrictor/http2-rst-stream"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/nghttp2/nghttp2/releases/tag/v1.57.0"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/oqtane/oqtane.framework/discussions/3367"
+      },
+      {
+        "type": "WEB",
+        "url": "https://go.dev/cl/534215"
+      },
+      {
+        "type": "WEB",
+        "url": "https://go.dev/cl/534235"
+      },
+      {
+        "type": "WEB",
+        "url": "https://go.dev/issue/63417"
+      },
+      {
+        "type": "WEB",
+        "url": "https://groups.google.com/g/golang-announce/c/iNNxDTCjZvo"
+      },
+      {
+        "type": "WEB",
+        "url": "https://groups.google.com/g/golang-announce/c/iNNxDTCjZvo/m/UDd7VKQuAAAJ"
+      },
+      {
+        "type": "WEB",
+        "url": "https://istio.io/latest/news/security/istio-security-2023-004"
+      },
+      {
+        "type": "WEB",
+        "url": "https://linkerd.io/2023/10/12/linkerd-cve-2023-44487"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.apache.org/thread/5py8h42mxfsn8l1wy6o41xwhsjlsd87q"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00020.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00023.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00024.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2023/10/10/6"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2023/10/10/7"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2023/10/13/4"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2023/10/13/9"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2023/10/18/4"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2023/10/18/8"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2023/10/19/6"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2023/10/20/8"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2025/08/13/6"
+      }
+    ],
+    "related": [
+      "CVE-2023-44487"
+    ],
+    "schema_version": "1.9.0",
+    "severity": [
+      {
+        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L/E:H",
+        "type": "CVSS_V3"
+      },
+      {
+        "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:A",
+        "type": "CVSS_V4"
+      }
+    ],
+    "summary": "HTTP/2 Stream Cancellation Attack"
+  },
+  "pages": {
+    "https://gist.github.com/adulau/7c2bfb8e9cdbe4b35a5e131c66a0c088": {
+      "text": "HTTP/2 Rapid Reset DDoS Attack \u00b7 GitHub\n\nInstantly share code, notes, and snippets.\nadulau/http2-rapid-reset-ddos-attack.md\nLast active\nJune 9, 2026 03:35\nShow Gist options\nDownload ZIP\nStar\n44\n(44)\nYou must be signed in to star a gist\nFork\n3\n(3)\nYou must be signed in to fork a gist\nEmbed\nSelect an option\nEmbed\nEmbed this gist in your website.\nShare\nCopy sharable link for this gist.\nClone via HTTPS\nClone using the web URL.\nNo results found\nLearn more about clone URLs\nClone this repository at &lt;script src=&quot;https://gist.github.com/adulau/7c2bfb8e9cdbe4b35a5e131c66a0c088.js&quot;&gt;&lt;/script&gt;\nSave adulau/7c2bfb8e9cdbe4b35a5e131c66a0c088 to your computer and use it in GitHub Desktop.\nEmbed\nSelect an option\nEmbed\nEmbed this gist in your website.\nShare\nCopy sharable link for this gist.\nClone via HTTPS\nClone using the web URL.\nNo results found\nLearn more about clone URLs\nClone this repository at &lt;script src=&quot;https://gist.github.com/adulau/7c2bfb8e9cdbe4b35a5e131c66a0c088.js&quot;&gt;&lt;/script&gt;\nSave adulau/7c2bfb8e9cdbe4b35a5e131c66a0c088 to your computer and use it in GitHub Desktop.\nDownload ZIP\nHTTP/2 Rapid Reset DDoS Attack\nRaw\nhttp2-rapid-reset-ddos-attack.md\nIntroduction\nThis Gist aims to centralise the most relevant public sources of information related to the HTTP/2 Rapid Reset vulnerability. This vulnerability has been disclosed jointly by Google, Amazon AWS, and Cloudflare on 10 October 2023 at 12:00 UTC.\nPlease help us make this page as comprehensive as possible by contributing relevant references, vendor advisories and statements, mitigations, etc.\nReferences\nCVE-2023-44487, CIRCL CVE Search\nHow AWS protects customers from DDoS events, AWS\nHow it works: The novel HTTP/2 \u2018Rapid Reset\u2019 DDoS attack, Google\nHTTP/2 Rapid Reset: deconstructing the record-breaking attack, Cloudflare\nMicrosoft Response to Distributed Denial of Service (DDoS) Attacks against HTTP/2, Microsoft\nPotential mention of a similar issue in 2018 concerning HAproxy\nRFC7540 - Hypertext Transfer Protocol Version 2 (HTTP/2)\nSecurity Advisory 2023-074 HTTP/2 Rapid Reset DDoS Vulnerability, CERT-EU\nHTTP/2 Rapid Reset Vulnerability, CVE-2023-44487, CISA\nUsing HTTP/3 Stream Limits in HTTP/2 - IETF draft to backport the HTTP/3 steam limits in HTTP/2\nVendor advisories and statements\nApache Tomcat - Fixed in 8.5.94\nAWS\nF5\nGolang\nHAPROXY - HAProxy is not affected by the HTTP/2 Rapid Reset Attack\nKong\nMicrosoft IIS\nMicrosoft MsQuic - Fixed in 2.2.3\nNetscaler\nNginx\nnghttp2 library - Fixed in 1.57.0\nTesting if HTTP/2 is enabled\nOpenSSL\necho 1 | openssl s_client -alpn h2 -connect google.com:443 -status 2>&1 | grep \"ALPN\"\nNmap\nnmap -p 443 --script=tls-nextprotoneg www.google.com\ncurl\ncurl -Is --http2-prior-knowledge https://example.com/| head -1\nTesting if it's vulnerable (use at your own risk)\nBasic vulnerability scanning tool to see if web servers may be vulnerable to CVE-2023-44487\nRapid Reset Client is a tool for testing mitigations and exposure to CVE-2023-44487 (Rapid Reset DDoS attack vector)\nPotential remediation\nNGINX\ncan be configured to mitigate the vulnerability\nDisabling HTTP/2 in NGINX is not necessary. Simply ensure you have configured:\nkeepalive_requests should be kept at the default setting of 1000 requests\nhttp2_max_concurrent_streams should be kept at the default setting of 128 streams\nlimit_conn and limit_req should be set \"with a reasonable setting balancing application performance and security\"\nIf you want to remove http2 support\nRemove reference to http2 in the listening part\nDDoS protection / CDNs\nWeb apps that are behind the following DDoS protection providers / CDNs should not be impacted:\nAWS\nCloudflare\nGoogle Cloud\nMicrosoft Azure\nlcrilly\ncommented\nOct 10, 2023\nCopy link\nCopy Markdown\nDisabling HTTP/2 in NGINX is not necessary. Simply ensure you have configured:\nkeepalive_requests should be kept at the default setting of 1000 requests\nhttp2_max_concurrent_streams should be kept at the default setting of 128 streams\nFull details in the blog:\nhttps://www.nginx.com/blog/http-2-rapid-reset-attack-impacting-f5-nginx-products/\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nadulau\ncommented\nOct 10, 2023\nCopy link\nCopy Markdown\nAuthor\n@lcrilly Thank you for the updates!\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nrwhitworth\ncommented\nOct 10, 2023\nCopy link\nCopy Markdown\nYou can prevent the openssl command from hanging by echoing input. Can also remove stderr output by redirecting stderr to stdout.\necho 1 | openssl s_client -alpn h2 -connect google.com:443 -status 2>&1 | grep \"ALPN\"\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nadulau\ncommented\nOct 10, 2023\nCopy link\nCopy Markdown\nAuthor\n@rwhitworth Thanks a lot. It\u2019s updated.\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\ncert-olivier\ncommented\nOct 10, 2023\nCopy link\nCopy Markdown\nhttps://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487 - For IIS\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nsaadkadhi\ncommented\nOct 10, 2023\nCopy link\nCopy Markdown\n@adulau for your consideration. I reworked the MD, adding a source, some mitigations, and additional text for clarity etc.\nIntroduction\nThis Gist aims to centralise the most relevant public sources of information related to the HTTP/2 Rapid Reset vulnerability. This vulnerability has been disclosed jointly by Google, Amazon AWS, and Cloudflare on 10 October 2023 at 12:00 UTC.\nPlease help us make this page as comprehensive as possible by contributing relevant references, vendor advisories and statements, mitigations, etc.\nReferences\nCVE-2023-44487, CIRCL CVE Search\nHow AWS protects customers from DDoS events, AWS\nHow it works: The novel HTTP/2 \u2018Rapid Reset\u2019 DDoS attack, Google\nHTTP/2 Rapid Reset: deconstructing the record-breaking attack, Cloudflare\nMicrosoft Response to Distributed Denial of Service (DDoS) Attacks against HTTP/2, Microsoft\nPotential mention of a similar issue in 2018 concerning HAproxy\nRFC7540 - Hypertext Transfer Protocol Version 2 (HTTP/2)\nSecurity Advisory 2023-074 HTTP/2 Rapid Reset DDoS Vulnerability, CERT-EU\nVendor advisories and statements\nApache Tomcat - Fixed in 8.5.94\nAWS\nF5\nNginx\nTesting if HTTP/2 is enabled\nOpenSSL\necho 1 | openssl s_client -alpn h2 -connect google.com:443 -status 2>&1 | grep \"ALPN\"\nNmap\nnmap -p 443 --script=tls-nextprotoneg www.google.com\nTesting if it's vulnerable (use at your own risk)\nBasic vulnerability scanning tool to see if web servers may be vulnerable to CVE-2023-44487\nPotential remediation\nNGINX\ncan be configured to mitigate the vulnerability\nDisabling HTTP/2 in NGINX is not necessary. Simply ensure you have configured:\nkeepalive_requests should be kept at the default setting of 1000 requests\nhttp2_max_concurrent_streams should be kept at the default setting of 128 streams\nIf you want to remove http2 support\nRemove reference to http2 in the listening part\nDDoS protection / CDNs\nWeb apps that are behind the following DDoS protection providers / CDNs should not be impacted:\nAWS\nCloudflare\nGoogle Cloud\nMicrosoft Azure\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nadulau\ncommented\nOct 10, 2023\nCopy link\nCopy Markdown\nAuthor\n@cert-olivier Thank you it's updated.\n@saadkadhi Thank a zillion for the clean-up and the improvement. It's now included.\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nINCIBE-CERT\ncommented\nOct 10, 2023\nCopy link\nCopy Markdown\nCISA advisory: https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nINCIBE-CERT\ncommented\nOct 10, 2023\nCopy link\nCopy Markdown\nDisabling HTTP/2 in NGINX is not necessary. Simpl"
+    },
+    "https://github.com/Azure/AKS/issues/3947": {
+      "text": "CVE-2023-44487: Distributed Denial of Service (DDoS) Attacks against HTTP/2 \u00b7 Issue #3947 \u00b7 Azure/AKS \u00b7 GitHub\n\nRepository navigation\nCVE-2023-44487: Distributed Denial of Service (DDoS) Attacks against HTTP/2 #3947\nNew issue\nCopy link\nNew issue\nCopy link\nClosed\nClosed\nCVE-2023-44487: Distributed Denial of Service (DDoS) Attacks against HTTP/2#3947\nCopy link\nLabels\nannouncementresolution/fix-releasedsecurity\nDescription\nmiwithro\nopened on Oct 12, 2023\nIssue body actions\nhttps://msrc.microsoft.com/blog/2023/10/microsoft-response-to-distributed-denial-of-service-ddos-attacks-against-http/2/\n###Summary\nBeginning in September 2023, Microsoft was notified by industry partners about a newly identified Distributed Denial-of-Service (DDoS) attack technique being used in the wild targeting HTTP/2 protocol. This vulnerability (CVE-2023-44487) impacts any internet exposed HTTP/2 endpoints. As an industry leader, Microsoft promptly opened an investigation and subsequently began working with industry partners for a coordinated disclosure and mitigation plan. Microsoft recommends customers follow the guidance provided in this blog to ensure your services are hardened and protected against this DDoS attack technique.\nThis DDoS attack, known as \u2018HTTP/2 Rapid Reset\u2019, leverages a flaw in the implementation of HTTP/2. Microsoft promptly created mitigations for IIS (HTTP.sys), .NET (Kestrel), and Windows, which were part of Microsoft Security Updates released on Oct 10th, 2023.\nWhile this DDoS has the potential to impact service availability, it alone does not lead to the compromise of customer data, and at this time we have seen no evidence of customer data being compromised.\nAttack Details\nThis HTTP/2 vulnerability allows malicious actors to launch a DDoS attack targeting HTTP/2 servers. The attack sends a set number of HTTP requests using HEADERS followed by RST_STREAM and repeating this pattern to generate a high volume of traffic on the targeted HTTP/2 servers. By packing multiple HEADERS and RST_STREAM frames in a single connection, attackers can cause a significant increase in the request per second and high CPU utilization on the servers that eventually can cause resource exhaustion.\nAm I vulnerable?\nAll AKS supported versions will be hotfixed. Please upgrade your cluster to a supported version to receive the patch.\nIf you are running a Public AKS cluster or have public endpoints for the cluster or your applications, you could be vulnerable.\nIf your AKS node is running a Windows VHD older than 231007 your node will be vulnerable.\nAzure Linux and Ubuntu 22.04 are not vulnerable.\nAKS Information:\nTo enhance the security of your public AKS cluster and reduce the risk of exploitation, you are advised to restrict the allowed IP address ranges that can connect to the API server. This can be accomplished by utilizing the API server authorized IP range feature. Furthermore, you are advised to create private clusters to ensure that network traffic exclusively traverses the private network between your API server and node pools, enhancing overall security.\nUpdate your Windows 2019 node image to at least 17763.4974.231007 to remediate this vulnerability.\nUpdate your Windows 2022 node image to at least 20348.2031.231007 to remediate this vulnerability.\nUpdate your Windows 2022-gen2 node image to at least 20348.2031.231007 to remediate this vulnerability.\nActivity\nmiwithro\nadded\nsecurity\nannouncement\non Oct 12, 2023\nmiwithro\npinned this issue on Oct 12, 2023\nChristian Haudum (chaudum)\nadded a commit that references this issue on Oct 17, 2023\nchore(deps): update module golang.org/x/net to v0.17.0 [security] (re\u2026\n...\n8879a2d\nPixelRobots commented on Oct 23, 2023\nRichard Hooper (PixelRobots)\non Oct 23, 2023\nCollaborator\nMore actions\nHey miwithro any update on:\nUbuntu is still being \"Triaged\"\nvaibhav-storebrand commented on Nov 14, 2023\nVaibhav Walke (vaibhav-storebrand)\non Nov 14, 2023\nMore actions\nHello, We have DDoS Network Protection enabled on all our Azure subscriptions, which covers all public IPs in those subscriptions. Currently, we have public IPs associated with AKS public endpoints. Considering our DDoS Network Protection configuration, could someone please clarify if we are already protected against this reported vulnerability, or do we still need to take additional measures to address the issue?\nPixelRobots commented on Nov 14, 2023\nRichard Hooper (PixelRobots)\non Nov 14, 2023\nCollaborator\nMore actions\nVaibhav Walke (@vaibhav-storebrand) are you running windows node pools? If not then you are ok.\nBut either way you should be updating the node image regularly like you would a normal server.\nWith windows a new node image is released about once a month. With Linux about once a week.\nvaibhav-storebrand commented on Nov 14, 2023\nVaibhav Walke (vaibhav-storebrand)\non Nov 14, 2023\nMore actions\nRichard Hooper (@PixelRobots) We have Linux nodes and we update node images regularly. That means we are protected.\nThank you very much for the quick response.\nPixelRobots commented on Nov 14, 2023\nRichard Hooper (PixelRobots)\non Nov 14, 2023\nCollaborator\nMore actions\nVaibhav Walke (@vaibhav-storebrand) that's good news.\nIf you have not already keep an eye on the release notes in this repo for the latest updates.\n\ud83d\udc4dReact with \ud83d\udc4d1Reacted by Vaibhav Walke\nmend-for-github-com\nadded 2 commits that reference this issue on Jan 10, 2024\nchore(deps): update \u2b06\ufe0f gomod to v0.17.0 (#112)\n...\n32db48f\nchore(deps): update \u2b06\ufe0f gomod to v0.17.0 (#51)\n...\nc0226fe\nmiwithro\nunpinned this issue on Jan 31, 2024\nmicrosoft-github-policy-service\nadded\nstaleStale issue\non Feb 2, 2024\nmiwithro\nadded\nresolution/fix-released\non Feb 7, 2024\nmicrosoft-github-policy-service\nremoved\nstaleStale issue\non Feb 7, 2024\nAkechiShiro commented on Feb 10, 2024\nSamy Lahfa (AkechiShiro)\non Feb 10, 2024\nMore actions\nHi miwithro can you precise what fixes have been released? Fixes have been released for awhile no ?\nmicrosoft-github-policy-service\nclosed this as completedon Feb 18, 2024\nSign up for free to join this conversation on GitHub. Already have an account? Sign in to comment\nMetadata\nMetadata\nAssignees\nNo one assigned\nLabels\nannouncementresolution/fix-releasedsecurity\nType\nNo type\nProjects\nNo projects\nMilestone\nNo milestone\nRelationships\nNone yet\nDevelopment\nNo branches or pull requests\nIssue actions\nOpen in GitHub Copilot app"
+    },
+    "https://github.com/Kong/kong/discussions/11741": {
+      "text": "HTTP2 Rapid Reset - CVE-2023-44487 \u00b7 Kong/kong \u00b7 Discussion #11741 \u00b7 GitHub\n\nRepository navigation\nHTTP2 Rapid Reset - CVE-2023-44487\n#11741\nClosed\nteb510\nannounced in\nAnnouncements\nHTTP2 Rapid Reset - CVE-2023-44487\n#11741\nteb510\nOct 12, 2023\n\u00b7\n1 comment\nReturn to top\nDiscussion options\nUh oh!\nThere was an error while loading. Please reload this page.\nQuote reply\nteb510\nOct 12, 2023\nOn Oct 10, 2023, a vulnerability (CVE-2023-44487) in the HTTP/2 protocol was announced, impacting a large number of HTTP/2 server implementations. As Kong Gateway supports HTTP2 by default, Kong Gateway is also impacted by this exploit. All versions of Kong Gateway >= 1.4.0 are affected.\nWe are working on incorporating patches from the upstream Nginx Open Source project and releasing our own patches for affected versions.\nYou May Not Be Affected If\nIf you have a load balancer in front of Kong nodes and the traffic between the load balancer and the Kong nodes is unencrypted, then you are not affected. It is not possible to use HTTP/2 over plaintext in Kong.\nAdditionally, requests arriving through a CDN (Akamai, CloudFlare,CloudFront, etc) are typically protected against this attack through their own mitigation steps.\nSuggested Mitigations\nWhile patch versions are being built, Kong suggests the following mitigations that you can apply to your Kong installation to provide protection prior to the patches being available.\nDisable HTTP/2 support in Kong\nHTTP/2 is enabled by default on the TLS proxy and admin ports of the Gateway, as defined by the configuration options proxy_listen and admin_listen. To disable this support, remove the http2 suffix from the specified port in your Kong configuration (kong.conf/environment variables/values/etc).\nFor example\nBefore:\nproxy_listen = 0.0.0.0:8000 , 0.0.0.0:8443 http2 ssl reuseport backlog=16384\nadmin_listen = 127.0.0.1:8001, 127.0.0.1:8444 http2 ssl reuseport backlog=16384\nAfter:\nproxy_listen = 0.0.0.0:8000, 0.0.0.0:8443 ssl reuseport backlog=16384\nadmin_listen = 127.0.0.1:8001, 127.0.0.1:8444 ssl reuseport backlog=16384\nNote: While the default behavior is to only allow requests over the Kong Admin API over the loopback interface, it is added here for completeness and instances where the listening address was changed.\nIf you have any other listeners (for example, status_listen) in kong.conf that are using HTTP/2, disable HTTP/2 by removing the \u2018http2\u2019 suffix from those listeners.\nReduce the HTTP/2 keepalive limit\nReduce the value for nginx_http_keepalive_requests in your Kong configuration (kong.conf/environment variables/values/etc) to 100:\nnginx_http_keepalive_requests = 100\nThe default nginx_http_keepalive_requests limit in Kong is 1000. This provides some protection from a possible attack, but lowering this value to 100 can provide further mitigation, by limiting the total number of streams a given client is allowed to to open.\nPlease note that if you are lowering this value, you may observe some performance degradation in terms of higher latency and lower throughput. You also may observe additional TCP connections, as the number of requests served per connection is lowered.\nFor most installations serving in the order of thousands of requests per second, the performance impact will not be meaningful.\nWhat\u2019s Next?\nAs soon as we have updates to share re: patches on CE version of Kong which address this vulnerability we will keep the community updated.\n13\nYou must be logged in to vote\n\ud83d\udc4d\n8\nAll reactions\n\ud83d\udc4d\n8\nReplies:\n1 comment\nComment options\nUh oh!\nThere was an error while loading. Please reload this page.\nQuote reply\nteb510\nOct 12, 2023\nAuthor\nHello everyone - Kong CE 3.4 has been patched, and we encourage everyone to get to latest. For those of you on 2.8, a mitigation is in place by default as the nginx_http_keepalive_requests still defaults to 100. This is in contrast to the 3.x series, where that limit was increased to 1000. Thank you.\n2\nYou must be logged in to vote\n\ud83d\ude80\n4\nAll reactions\n\ud83d\ude80\n4\n0 replies\nSign up for free\nto join this conversation on GitHub.\nAlready have an account?\nSign in to comment\nCategory\n\ud83d\udd09\nAnnouncements\nLabels\nNone yet\n1 participant"
+    },
+    "https://github.com/advisories/GHSA-qppj-fm5r-hxr3": {
+      "text": "HTTP/2 Stream Cancellation Attack \u00b7 CVE-2023-44487 \u00b7 GitHub Advisory Database \u00b7 GitHubmavenmavenmavenmavenswiftgomodmavenmavenmavenmavenmavenmaven\n\nHTTP/2 Stream Cancellation Attack\nModerate severity\nGitHub Reviewed\nPublished\nOct 10, 2023\nin\napple/swift-nio-http2\n\u2022\nUpdated May 13, 2026\nPackage\ncom.typesafe.akka:akka-http-core\n(Maven)\nAffected versions\n< 10.5.3\nPatched versions\n10.5.3\ncom.typesafe.akka:akka-http-core_2.11\n(Maven)\n<= 10.1.15\nNone\ncom.typesafe.akka:akka-http-core_2.12\n(Maven)\n< 10.5.3\n10.5.3\ncom.typesafe.akka:akka-http-core_2.13\n(Maven)\n< 10.5.3\n10.5.3\ngithub.com/apple/swift-nio-http2\n(Swift)\n< 1.28.0\n1.28.0\ngolang.org/x/net\n(Go)\n< 0.17.0\n0.17.0\norg.apache.tomcat.embed:tomcat-embed-core\n(Maven)\n>= 11.0.0-M1, < 11.0.0-M12\n>= 10.0.0, < 10.1.14\n>= 9.0.0, < 9.0.81\n>= 8.5.0, < 8.5.94\n11.0.0-M12\n10.1.14\n9.0.81\n8.5.94\norg.apache.tomcat:tomcat-coyote\n(Maven)\n>= 11.0.0-M1, < 11.0.0-M12\n>= 10.0.0, < 10.1.14\n>= 9.0.0, < 9.0.81\n>= 8.5.0, < 8.5.94\n11.0.0-M12\n10.1.14\n9.0.81\n8.5.94\norg.eclipse.jetty.http2:http2-common\n(Maven)\n>= 9.3.0, < 9.4.53\n>= 10.0.0, < 10.0.17\n>= 11.0.0, < 11.0.17\n9.4.53\n10.0.17\n11.0.17\norg.eclipse.jetty.http2:http2-server\n(Maven)\n>= 9.3.0, < 9.4.53\n>= 10.0.0, < 10.0.17\n>= 11.0.0, < 11.0.17\n9.4.53\n10.0.17\n11.0.17\norg.eclipse.jetty.http2:jetty-http2-common\n(Maven)\n>= 12.0.0, < 12.0.2\n12.0.2\norg.eclipse.jetty.http2:jetty-http2-server\n(Maven)\n>= 12.0.0, < 12.0.2\n12.0.2\nDescription\nHTTP/2 Rapid reset attack\nThe HTTP/2 protocol allows clients to indicate to the server that a previous stream should be canceled by sending a RST_STREAM frame. The protocol does not require the client and server to coordinate the cancellation in any way, the client may do it unilaterally. The client may also assume that the cancellation will take effect immediately when the server receives the RST_STREAM frame, before any other data from that TCP connection is processed.\nAbuse of this feature is called a Rapid Reset attack because it relies on the ability for an endpoint to send a RST_STREAM frame immediately after sending a request frame, which makes the other endpoint start working and then rapidly resets the request. The request is canceled, but leaves the HTTP/2 connection open.\nThe HTTP/2 Rapid Reset attack built on this capability is simple: The client opens a large number of streams at once as in the standard HTTP/2 attack, but rather than waiting for a response to each request stream from the server or proxy, the client cancels each request immediately.\nThe ability to reset streams immediately allows each connection to have an indefinite number of requests in flight. By explicitly canceling the requests, the attacker never exceeds the limit on the number of concurrent open streams. The number of in-flight requests is no longer dependent on the round-trip time (RTT), but only on the available network bandwidth.\nIn a typical HTTP/2 server implementation, the server will still have to do significant amounts of work for canceled requests, such as allocating new stream data structures, parsing the query and doing header decompression, and mapping the URL to a resource. For reverse proxy implementations, the request may be proxied to the backend server before the RST_STREAM frame is processed. The client on the other hand paid almost no costs for sending the requests. This creates an exploitable cost asymmetry between the server and the client.\nMultiple software artifacts implementing HTTP/2 are affected. This advisory was originally ingested from the swift-nio-http2 repo advisory and their original conent follows.\nswift-nio-http2 specific advisory\nswift-nio-http2 is vulnerable to a denial-of-service vulnerability in which a malicious client can create and then reset a large number of HTTP/2 streams in a short period of time. This causes swift-nio-http2 to commit to a large amount of expensive work which it then throws away, including creating entirely new Channels to serve the traffic. This can easily overwhelm an EventLoop and prevent it from making forward progress.\nswift-nio-http2 1.28 contains a remediation for this issue that applies reset counter using a sliding window. This constrains the number of stream resets that may occur in a given window of time. Clients violating this limit will have their connections torn down. This allows clients to continue to cancel streams for legitimate reasons, while constraining malicious actors.\nReferences\nGHSA-qppj-fm5r-hxr3\nhttps://nvd.nist.gov/vuln/detail/CVE-2023-44487\nalibaba/tengine#1872\ncaddyserver/caddy#5877\njetty/jetty.project#10679\nhaproxy/haproxy#2312\nhyperium/hyper#3337\nenvoyproxy/envoy#30055\ngrpc/grpc-go#6703\nnghttp2/nghttp2#1961\nnetty/netty@58f75f6\nhttps://bugzilla.proxmox.com/show_bug.cgi?id=4988\nhttps://cgit.freebsd.org/ports/commit/?id=c64c329c2c1752f46b73e3e6ce9f4329be6629f9\nhttps://chaos.social/@icing/111210915918780532\nhttps://cloud.google.com/blog/products/identity-security/how-it-works-the-novel-http2-rapid-reset-ddos-attack\nhttps://forums.swift.org/t/swift-nio-http2-security-update-cve-2023-44487-http-2-dos/67764\nhttps://github.com/apache/tomcat/tree/main/java/org/apache/coyote/http2\nhttps://github.com/bcdannyboy/CVE-2023-44487\nhttps://github.com/icing/mod_h2/blob/0a864782af0a942aa2ad4ed960a6b32cd35bcf0a/mod_http2/README.md?plain=1#L239-L244\nhttps://github.com/nghttp2/nghttp2/releases/tag/v1.57.0\nhttps://mailman.nginx.org/pipermail/nginx-devel/2023-October/S36Q5HBXR7CAIMPLLPRSSSYR4PCMWILK.html\nhttps://my.f5.com/manage/s/article/K000137106\nhttps://news.ycombinator.com/item?id=37830987\nhttps://news.ycombinator.com/item?id=37830998\nhttps://news.ycombinator.com/item?id=37831062\nhttps://www.phoronix.com/news/HTTP2-Rapid-Reset-Attack\nGHSA-2m7v-gc89-fjqf\ndotnet/announcements#277\ngolang/go#63417\napache/trafficserver#10564\nmeta/proxygen#466\nh2o/h2o#3291\nmicrosoft/azurelinux#6381\nnodejs/node#50121\nhttps://edg.io/lp/blog/resets-leaks-ddos-and-the-tale-of-a-hidden-cve\nhttps://gist.github.com/adulau/7c2bfb8e9cdbe4b35a5e131c66a0c088\nGHSA-vx74-f528-fxqg\nhttps://github.com/micrictor/http2-rst-stream\nhttps://groups.google.com/g/golang-announce/c/iNNxDTCjZvo\nhttps://lists.apache.org/thread/5py8h42mxfsn8l1wy6o41xwhsjlsd87q\nhttps://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487\nhttps://seanmonstar.com/post/730794151136935936/hyper-http2-rapid-reset-unaffected\nhttps://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.14\nhttps://www.openwall.com/lists/oss-security/2023/10/10/6\nopensearch-project/data-prepper#3474\nkubernetes/kubernetes#121120\nGHSA-xpw8-rcwv-8f8p\nhttps://github.com/dotnet/core/blob/e4613450ea0da7fd2fc6b61dfb2c1c1dec1ce9ec/release-notes/6.0/6.0.23/6.0.23.md?plain=1#L73\noqtane/oqtane.framework#3367\nhttps://netty.io/news/2023/10/10/4-1-100-Final.html\nhttps://www.haproxy.com/blog/haproxy-is-not-affected-by-the-http-2-rapid-reset-attack-cve-2023-44487\nAzure/AKS#3947\nakka/akka-http#4323\napache/apisix#10320\netcd-io/etcd#16740\njunkurihara/rust-rpxy#97\nkazu-yamamoto/http2#93\nninenines/cowboy#1615\nopenresty/openresty#930\ntempesta-tech/tempesta#1986\nvarnishcache/varnish-cache#3996\napache/httpd-site#10\nline/armeria#5232\nlinkerd/website@4b9c683\nprojectcontour/contour#5826\nkazu-yamamoto/http2@f61d41a\nhttps://access.redhat.com/security/cve/cve-2023-44487\nhttps://blog.qualys.com/vulnerabilities-threat-research/2023/10/10/cve-2023-44487-http-2-rapid-reset-attack\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2242803\nhttps://bugzilla.suse.com/show_bug.cgi?id=1216123\nhttps://community.traefik.io/t/is-traefik-vulnerable-to-cve-2023-44487/20125\nKong/kong#11741\nGHSA-qppj-fm5r-hxr3\nhttps://github.com/apache/httpd/blob/afcdbeebbff4b0c50ea26cdd16e178c0d1f24152/modules/http2/h2_mplx.c#L1101-L1113\nhttps://github.com/arkrwn/PoC/tree/main/CVE-2023-44487\nhttps://github.com/caddyserver/caddy/releases/tag/v2.7.5\nhttps://go.dev/cl/534215\nhttps://go.dev/cl/534235\nhttps://go.dev/issue/63417\nhttps://groups.google.com/g/golang-announce/c/iNNxDTCjZvo/m/UDd7VKQuAAAJ\nhttps://lists.debian.org/debian-lts-announce"
+    },
+    "https://github.com/advisories/GHSA-vx74-f528-fxqg": {
+      "text": "github.com/nghttp2/nghttp2 has HTTP/2 Rapid Reset \u00b7 GHSA-vx74-f528-fxqg \u00b7 GitHub Advisory Database \u00b7 GitHubgomod\n\ngithub.com/nghttp2/nghttp2 has HTTP/2 Rapid Reset\nHigh severity\nGitHub Reviewed\nPublished\nOct 10, 2023\nin\nnghttp2/nghttp2\n\u2022\nUpdated Oct 10, 2023\nPackage\ngithub.com/nghttp2/nghttp2\n(Go)\nAffected versions\n< 1.57.0\nPatched versions\n1.57.0\nDescription\nImpact\nRapidly creating and cancelling streams (HEADERS frame immediately followed by RST_STREAM) without bound cause denial of service.\nSee https://www.cve.org/CVERecord?id=CVE-2023-44487 for details.\nPatches\nnghttp2 v1.57.0 mitigates this vulnerability by default.\nWorkarounds\nIf upgrading to nghttp2 v1.57.0 is not possible, implement nghttp2_on_frame_recv_callback, and check and count RST_STREAM frames. If excessive number of RST_STREAM are received, then take action, such as dropping connection silently, or call nghttp2_submit_goaway and gracefully terminate the connection.\nReferences\nThe following commit mitigates this vulnerability:\nnghttp2/nghttp2@72b4af6\nReferences\nGHSA-vx74-f528-fxqg\nnghttp2/nghttp2@72b4af6\nhttps://github.com/nghttp2/nghttp2/releases/tag/v1.57.0\ntatsuhiro-t\npublished to\nnghttp2/nghttp2\nOct 10, 2023\nPublished to the GitHub Advisory Database\nOct 10, 2023\nReviewed\nOct 10, 2023\nLast updated\nOct 10, 2023\nSeverity\nHigh\n7.5\nCVSS overall score\nThis score calculates overall vulnerability severity from 0 to 10 and is based on the Common Vulnerability Scoring System (CVSS).\n/ 10\nCVSS v3 base metrics\nAttack vector\nNetwork\nAttack complexity\nLow\nPrivileges required\nNone\nUser interaction\nNone\nScope\nUnchanged\nConfidentiality\nNone\nIntegrity\nNone\nAvailability\nHigh\nLearn more about base metrics\nCVSS v3 base metrics\nAttack vector:\nMore severe the more the remote (logically and physically) an attacker can be in order to exploit the vulnerability.\nAttack complexity:\nMore severe for the least complex attacks.\nPrivileges required:\nMore severe if no privileges are required.\nUser interaction:\nMore severe when no user interaction is required.\nScope:\nMore severe when a scope change occurs, e.g. one vulnerable component impacts resources in components beyond its security scope.\nConfidentiality:\nMore severe when loss of data confidentiality is highest, measuring the level of data access available to an unauthorized user.\nIntegrity:\nMore severe when loss of data integrity is the highest, measuring the consequence of data modification possible by an unauthorized user.\nAvailability:\nMore severe when the loss of impacted component availability is highest.\nCVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\nEPSS score\nWeaknesses\nWeakness\nCWE-400\nUncontrolled Resource Consumption\nThe product does not properly control the allocation and maintenance of a limited resource.\nLearn more on MITRE.\nCVE ID\nNo known CVE\nGHSA ID\nGHSA-vx74-f528-fxqg\nSource code\nnghttp2/nghttp2\nLoading\nChecking history\nUh oh!\nThere was an error while loading. Please reload this page.\nSee something to contribute?\nSuggest improvements for this vulnerability."
+    },
+    "https://github.com/micrictor/http2-rst-stream": {
+      "text": "GitHub - micrictor/http2-rst-stream \u00b7 GitHub\n\nRepository navigation\nhttp2-rst-stream\nPublic\nNotificationsYou must be signed in to change notification settings\nFork3 (3)\nStar6 (6)You must be signed in to star a repository\nAbout\nNo description, website, or topics provided.\nResources\nReadme\nApache-2.0 license\nActivity\nStars\n6 stars\nWatchers\n1 watching\nForks\n3 forks\nReport repository\nmain\nBranchesTags\nGo to file\nCode\nOpen more actions menu\nLatest commit\nHistory\n4 Commits\n4 Commits\nFolders and files\nNameName\nLast commit message\nLast commit date\n.gitignore\n.gitignore\nLICENSE\nLICENSE\nREADME.md\nREADME.md\nclient.go\nclient.go\ngo.mod\ngo.mod\ngo.sum\ngo.sum\nmain.go\nmain.go\nserver.crt\nserver.crt\nserver.go\nserver.go\nserver.key\nserver.key\nView all files\nRepository files navigation\nhttp2-rst-stream\nSort of like Slowloris, but for HTTP2. A proof of concept for CVE-2023-44487\nThis package contains a client that sends HTTP2 stream resets (RST_STREAM) to a local server. It does this by misusing a Go HTTP client error handler that sends a reset if the request Body is longer than the request Content-Length.\nTo run:\ngo build && ./http2-rst-stream\nIt intentionally does not allow targeting of remote web servers out of the box. I'm not trying to help people break stuff.\nOriginal inspiration: https://edg.io/lp/blog/resets-leaks-ddos-and-the-tale-of-a-hidden-cve\nAbout\nNo description, website, or topics provided.\nResources\nReadme\nApache-2.0 license\nActivity\nStars\n6 stars\nWatchers\n1 watching\nForks\n3 forks\nReport repository\nReleases\nPackages\nUsed by\nContributors\nLanguages"
+    }
+  },
+  "recorded_at": "2026-12-12"
+}

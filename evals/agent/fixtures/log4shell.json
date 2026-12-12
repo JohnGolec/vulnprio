@@ -1,0 +1,1875 @@
+{
+  "advisory_id": "GHSA-jfh8-c2jp-5v3q",
+  "case_id": "log4shell",
+  "epss": {
+    "cve_id": "CVE-2021-44228",
+    "percentile": 1.0,
+    "probability": 0.99999,
+    "score_date": "2026-12-11"
+  },
+  "kev": {
+    "cve_id": "CVE-2021-44228",
+    "date_added": "2021-12-10",
+    "due_date": "2021-12-24",
+    "name": "Apache Log4j2 Remote Code Execution Vulnerability",
+    "ransomware_use": true
+  },
+  "nvd": {
+    "format": "NVD_CVE",
+    "resultsPerPage": 1,
+    "startIndex": 0,
+    "timestamp": "2026-12-12T06:36:16.744",
+    "totalResults": 1,
+    "version": "2.0",
+    "vulnerabilities": [
+      {
+        "cve": {
+          "id": "CVE-2021-44228",
+          "lastModified": "2026-08-11T19:33:44.513",
+          "published": "2021-12-10T10:15:09.143",
+          "references": [
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165225/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165260/VMware-Security-Advisory-2021-0028.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165261/Apache-Log4j2-2.14.1-Information-Disclosure.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165270/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165281/Log4j2-Log4Shell-Regexes.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165282/Log4j-Payload-Generator.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165306/L4sh-Log4j-Remote-Code-Execution.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165307/Log4j-Remote-Code-Execution-Word-Bypassing.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Broken Link",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165311/log4j-scan-Extensive-Scanner.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165371/VMware-Security-Advisory-2021-0028.4.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165532/Log4Shell-HTTP-Header-Injection.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165642/VMware-vCenter-Server-Unauthenticated-Log4Shell-JNDI-Injection-Remote-Code-Execution.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://seclists.org/fulldisclosure/2022/Dec/2"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://seclists.org/fulldisclosure/2022/Jul/11"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://seclists.org/fulldisclosure/2022/Mar/23"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Mitigation",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/10/1"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Mitigation",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/10/2"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/10/3"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/13/1"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/13/2"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/14/4"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/15/3"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/cisagov/log4j-affected-db"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Broken Link",
+                "Product",
+                "US Government Resource"
+              ],
+              "url": "https://github.com/cisagov/log4j-affected-db/blob/develop/SOFTWARE-LIST.md"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/nu11secur1ty/CVE-mitre/tree/main/CVE-2021-44228"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00007.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Release Notes"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB/"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Release Notes"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM/"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Release Notes",
+                "Vendor Advisory"
+              ],
+              "url": "https://logging.apache.org/log4j/2.x/security.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Patch",
+                "Third Party Advisory",
+                "Vendor Advisory"
+              ],
+              "url": "https://msrc-blog.microsoft.com/2021/12/11/microsofts-response-to-cve-2021-44228-apache-log4j2/"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20211210-0007/"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://support.apple.com/kb/HT213189"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Broken Link",
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://twitter.com/kurtseifried/status/1469345530182455296"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.bentley.com/en/common-vulnerability-exposure/be-2022-0001"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.debian.org/security/2021/dsa-5020"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory",
+                "US Government Resource"
+              ],
+              "url": "https://www.kb.cert.org/vuls/id/930724"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.nu11secur1ty.com/2021/12/cve-2021-44228.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Patch",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Patch",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165225/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165260/VMware-Security-Advisory-2021-0028.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165261/Apache-Log4j2-2.14.1-Information-Disclosure.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165270/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165281/Log4j2-Log4Shell-Regexes.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165282/Log4j-Payload-Generator.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165306/L4sh-Log4j-Remote-Code-Execution.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165307/Log4j-Remote-Code-Execution-Word-Bypassing.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Broken Link",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165311/log4j-scan-Extensive-Scanner.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165371/VMware-Security-Advisory-2021-0028.4.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165532/Log4Shell-HTTP-Header-Injection.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165642/VMware-vCenter-Server-Unauthenticated-Log4Shell-JNDI-Injection-Remote-Code-Execution.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://seclists.org/fulldisclosure/2022/Dec/2"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://seclists.org/fulldisclosure/2022/Jul/11"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://seclists.org/fulldisclosure/2022/Mar/23"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Mitigation",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/10/1"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Mitigation",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/10/2"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/10/3"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/13/1"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/13/2"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/14/4"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://www.openwall.com/lists/oss-security/2021/12/15/3"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/cisagov/log4j-affected-db"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Broken Link",
+                "Product",
+                "US Government Resource"
+              ],
+              "url": "https://github.com/cisagov/log4j-affected-db/blob/develop/SOFTWARE-LIST.md"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://github.com/nu11secur1ty/CVE-mitre/tree/main/CVE-2021-44228"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00007.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Release Notes"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Release Notes"
+              ],
+              "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Release Notes",
+                "Vendor Advisory"
+              ],
+              "url": "https://logging.apache.org/log4j/2.x/security.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Patch",
+                "Third Party Advisory",
+                "Vendor Advisory"
+              ],
+              "url": "https://msrc-blog.microsoft.com/2021/12/11/microsofts-response-to-cve-2021-44228-apache-log4j2/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20211210-0007/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://support.apple.com/kb/HT213189"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Broken Link",
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://twitter.com/kurtseifried/status/1469345530182455296"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.bentley.com/en/common-vulnerability-exposure/be-2022-0001"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.debian.org/security/2021/dsa-5020"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "US Government Resource"
+              ],
+              "url": "https://www.kb.cert.org/vuls/id/930724"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.nu11secur1ty.com/2021/12/cve-2021-44228.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Patch",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Patch",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+            },
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "tags": [
+                "Third Party Advisory",
+                "US Government Resource"
+              ],
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-44228"
+            }
+          ],
+          "vulnStatus": "Analyzed"
+        }
+      }
+    ]
+  },
+  "osv_record": {
+    "affected": [
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.logging.log4j:log4j-core",
+          "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "2.13.0"
+              },
+              {
+                "fixed": "2.15.0"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "2.13.0",
+          "2.13.1",
+          "2.13.2",
+          "2.13.3",
+          "2.14.0",
+          "2.14.1"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.logging.log4j:log4j-core",
+          "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "2.0-beta9"
+              },
+              {
+                "fixed": "2.3.1"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "2.0",
+          "2.0-beta9",
+          "2.0-rc1",
+          "2.0-rc2",
+          "2.0.1",
+          "2.0.2",
+          "2.1",
+          "2.2",
+          "2.3"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.logging.log4j:log4j-core",
+          "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "2.4"
+              },
+              {
+                "fixed": "2.12.2"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "2.10.0",
+          "2.11.0",
+          "2.11.1",
+          "2.11.2",
+          "2.12.0",
+          "2.12.1",
+          "2.4",
+          "2.4.1",
+          "2.5",
+          "2.6",
+          "2.6.1",
+          "2.6.2",
+          "2.7",
+          "2.8",
+          "2.8.1",
+          "2.8.2",
+          "2.9.0",
+          "2.9.1"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "com.guicedee.services:log4j-core",
+          "purl": "pkg:maven/com.guicedee.services/log4j-core"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "last_affected": "1.2.1.2-jre17"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "1.0.10.0",
+          "1.0.10.0-jre13",
+          "1.0.10.0-jre14",
+          "1.0.10.1",
+          "1.0.10.1-jre14",
+          "1.0.10.3",
+          "1.0.10.3-jre14",
+          "1.0.10.4",
+          "1.0.10.4-jre12",
+          "1.0.10.4-jre13",
+          "1.0.10.4-jre14",
+          "1.0.11.0-jre14",
+          "1.0.11.2-jre14",
+          "1.0.11.5",
+          "1.0.11.5-jre12",
+          "1.0.11.5-jre14",
+          "1.0.11.6-jre14",
+          "1.0.11.7",
+          "1.0.11.7-jre12",
+          "1.0.11.7-jre14",
+          "1.0.12.0",
+          "1.0.12.0-jre12",
+          "1.0.12.0-jre13",
+          "1.0.12.0-jre14",
+          "1.0.12.0-jre8",
+          "1.0.12.1",
+          "1.0.12.1-jre12",
+          "1.0.12.1-jre14",
+          "1.0.12.2",
+          "1.0.12.2-jre12",
+          "1.0.12.2-jre14",
+          "1.0.12.3",
+          "1.0.12.3-jre12",
+          "1.0.12.3-jre13",
+          "1.0.12.3-jre14",
+          "1.0.12.4",
+          "1.0.12.4-jre12",
+          "1.0.12.4-jre13",
+          "1.0.12.4-jre14",
+          "1.0.12.4-jre8",
+          "1.0.12.5",
+          "1.0.12.5-jre14",
+          "1.0.13.0",
+          "1.0.13.0-jre12",
+          "1.0.13.0-jre13",
+          "1.0.13.0-jre14",
+          "1.0.13.0-jre8",
+          "1.0.13.1",
+          "1.0.13.1-jre13",
+          "1.0.13.1-jre14",
+          "1.0.13.1-jre8",
+          "1.0.13.2",
+          "1.0.13.2-jre12",
+          "1.0.13.2-jre13",
+          "1.0.13.2-jre14",
+          "1.0.13.2-jre8",
+          "1.0.13.3",
+          "1.0.13.3-jre14",
+          "1.0.13.4",
+          "1.0.13.4-jre12",
+          "1.0.13.4-jre13",
+          "1.0.13.4-jre14",
+          "1.0.13.5",
+          "1.0.13.5-jre12",
+          "1.0.13.5-jre14",
+          "1.0.13.5-jre8",
+          "1.0.14.0-RC1-jre14",
+          "1.0.14.0-RC1-jre8",
+          "1.0.14.1",
+          "1.0.14.1-jre12",
+          "1.0.14.1-jre13",
+          "1.0.14.1-jre14",
+          "1.0.14.1-jre8",
+          "1.0.14.3-jre8",
+          "1.0.14.4-jre14",
+          "1.0.14.4-jre8",
+          "1.0.15.1",
+          "1.0.15.1-jre12",
+          "1.0.15.1-jre13",
+          "1.0.15.1-jre14",
+          "1.0.15.1-jre8",
+          "1.0.15.2",
+          "1.0.15.2-jre12",
+          "1.0.15.2-jre14",
+          "1.0.15.2-jre8",
+          "1.0.15.3-jre14",
+          "1.0.15.3-jre8",
+          "1.0.15.4",
+          "1.0.15.4-jre14",
+          "1.0.15.4-jre8",
+          "1.0.15.5",
+          "1.0.15.5-jre14",
+          "1.0.15.5-jre8",
+          "1.0.16.0",
+          "1.0.16.0-jre14",
+          "1.0.16.0-jre8",
+          "1.0.17.0",
+          "1.0.17.0-jre14",
+          "1.0.17.1",
+          "1.0.17.1-jre14",
+          "1.0.17.1-jre8",
+          "1.0.18.0",
+          "1.0.18.0-jre14",
+          "1.0.18.0-jre15",
+          "1.0.18.0-jre8",
+          "1.0.18.1",
+          "1.0.18.1-jre14",
+          "1.0.18.1-jre15",
+          "1.0.18.1-jre8",
+          "1.0.19.0",
+          "1.0.19.0-jre14",
+          "1.0.19.0-jre15",
+          "1.0.19.1",
+          "1.0.19.1-jre12",
+          "1.0.19.1-jre13",
+          "1.0.19.1-jre14",
+          "1.0.19.1-jre15",
+          "1.0.19.1-jre8",
+          "1.0.19.10",
+          "1.0.19.10-jre12",
+          "1.0.19.10-jre14",
+          "1.0.19.10-jre15",
+          "1.0.19.10-jre8",
+          "1.0.19.11",
+          "1.0.19.11-jre14",
+          "1.0.19.11-jre8",
+          "1.0.19.12-jre14",
+          "1.0.19.12-jre8",
+          "1.0.19.13",
+          "1.0.19.13-jre14",
+          "1.0.19.13-jre15",
+          "1.0.19.13-jre8",
+          "1.0.19.2",
+          "1.0.19.2-jre13",
+          "1.0.19.2-jre14",
+          "1.0.19.2-jre15",
+          "1.0.19.2-jre8",
+          "1.0.19.3",
+          "1.0.19.3-jre13",
+          "1.0.19.3-jre14",
+          "1.0.19.3-jre15",
+          "1.0.19.3-jre8",
+          "1.0.19.4",
+          "1.0.19.4-jre14",
+          "1.0.19.4-jre15",
+          "1.0.19.4-jre8",
+          "1.0.19.5",
+          "1.0.19.5-jre14",
+          "1.0.19.5-jre15",
+          "1.0.19.5-jre8",
+          "1.0.19.6",
+          "1.0.19.6-jre14",
+          "1.0.19.6-jre8",
+          "1.0.19.7-jre14",
+          "1.0.19.7-jre8",
+          "1.0.19.8-jre8",
+          "1.0.19.9",
+          "1.0.19.9-jre13",
+          "1.0.19.9-jre14",
+          "1.0.19.9-jre15",
+          "1.0.19.9-jre8",
+          "1.0.2.15",
+          "1.0.2.15-jre13",
+          "1.0.2.16-jre13",
+          "1.0.2.17-jre13",
+          "1.0.2.18",
+          "1.0.2.18-jre12",
+          "1.0.2.18-jre13",
+          "1.0.20.0",
+          "1.0.20.0-jre14",
+          "1.0.20.0-jre15",
+          "1.0.20.0-jre8",
+          "1.0.20.1",
+          "1.0.20.1-jre14",
+          "1.0.20.1-jre15",
+          "1.0.20.1-jre8",
+          "1.0.20.2",
+          "1.0.20.2-jre14",
+          "1.0.20.2-jre15",
+          "1.0.20.2-jre8",
+          "1.0.3.1-jre13",
+          "1.0.3.2",
+          "1.0.3.2-jre13",
+          "1.0.3.3",
+          "1.0.3.3-jre12",
+          "1.0.3.3-jre13",
+          "1.0.4.1-jre13",
+          "1.0.4.2",
+          "1.0.4.2-jre13",
+          "1.0.4.3-jre13",
+          "1.0.4.4",
+          "1.0.4.4-jre13",
+          "1.0.5.0",
+          "1.0.5.0-jre13",
+          "1.0.5.1",
+          "1.0.5.1-jre12",
+          "1.0.5.1-jre13",
+          "1.0.5.2",
+          "1.0.5.2-jre12",
+          "1.0.5.2-jre13",
+          "1.0.5.3",
+          "1.0.5.3-jre12",
+          "1.0.5.3-jre13",
+          "1.0.5.4-jre13",
+          "1.0.5.4-jre14",
+          "1.0.5.5",
+          "1.0.5.5-jre12",
+          "1.0.5.5-jre13",
+          "1.0.5.5-jre14",
+          "1.0.6.1",
+          "1.0.6.1-jre12",
+          "1.0.6.1-jre13",
+          "1.0.6.1-jre14",
+          "1.0.6.2",
+          "1.0.6.2-jre12",
+          "1.0.6.2-jre13",
+          "1.0.6.2-jre14",
+          "1.0.6.3",
+          "1.0.6.3-jre12",
+          "1.0.6.3-jre13",
+          "1.0.6.3-jre14",
+          "1.0.6.4-jre14",
+          "1.0.6.5",
+          "1.0.6.5-jre12",
+          "1.0.6.5-jre13",
+          "1.0.6.5-jre14",
+          "1.0.6.7",
+          "1.0.6.7-jre14",
+          "1.0.7.0",
+          "1.0.7.0-jre12",
+          "1.0.7.0-jre13",
+          "1.0.7.0-jre14",
+          "1.0.7.1",
+          "1.0.7.1-jre13",
+          "1.0.7.1-jre14",
+          "1.0.7.10",
+          "1.0.7.10-jre13",
+          "1.0.7.10-jre14",
+          "1.0.7.11",
+          "1.0.7.11-jre14",
+          "1.0.7.12",
+          "1.0.7.12-jre12",
+          "1.0.7.12-jre13",
+          "1.0.7.12-jre14",
+          "1.0.7.2-jre14",
+          "1.0.7.3",
+          "1.0.7.3-jre13",
+          "1.0.7.3-jre14",
+          "1.0.7.4",
+          "1.0.7.4-jre14",
+          "1.0.7.5",
+          "1.0.7.5-jre14",
+          "1.0.7.6",
+          "1.0.7.6-jre14",
+          "1.0.7.9",
+          "1.0.7.9-jre14",
+          "1.0.8.1",
+          "1.0.8.1-jre14",
+          "1.0.8.12",
+          "1.0.8.12-jre12",
+          "1.0.8.12-jre14",
+          "1.0.8.16",
+          "1.0.8.16-jre14",
+          "1.0.8.18",
+          "1.0.8.18-jre14",
+          "1.0.8.2",
+          "1.0.8.2-jre13",
+          "1.0.8.2-jre14",
+          "1.0.8.3",
+          "1.0.8.3-jre13",
+          "1.0.8.3-jre14",
+          "1.0.8.4",
+          "1.0.8.4-jre12",
+          "1.0.8.4-jre13",
+          "1.0.8.4-jre14",
+          "1.0.8.5",
+          "1.0.8.5-jre12",
+          "1.0.8.5-jre13",
+          "1.0.8.5-jre14",
+          "1.0.8.6-jre14",
+          "1.0.9.0",
+          "1.0.9.0-jre14",
+          "1.0.9.1",
+          "1.0.9.1-jre14",
+          "1.0.9.10",
+          "1.0.9.10-jre14",
+          "1.0.9.11",
+          "1.0.9.11-jre14",
+          "1.0.9.13",
+          "1.0.9.13-jre14",
+          "1.0.9.14",
+          "1.0.9.14-jre14",
+          "1.0.9.2",
+          "1.0.9.2-jre14",
+          "1.0.9.3-jre14",
+          "1.0.9.4-jre14",
+          "1.0.9.5-jre14",
+          "1.0.9.7-jre14",
+          "1.1.0.0-jre15",
+          "1.1.0.1",
+          "1.1.0.1-jre14",
+          "1.1.0.1-jre15",
+          "1.1.0.2",
+          "1.1.0.2-jre14",
+          "1.1.0.2-jre15",
+          "1.1.0.3",
+          "1.1.0.3-jre14",
+          "1.1.0.3-jre15",
+          "1.1.0.3-jre8",
+          "1.1.0.4-jre14",
+          "1.1.0.4-jre15",
+          "1.1.0.4-jre8",
+          "1.1.0.5-jre14",
+          "1.1.0.5-jre15",
+          "1.1.0.6",
+          "1.1.0.6-jre14",
+          "1.1.0.6-jre15",
+          "1.1.0.7",
+          "1.1.0.7-jre14",
+          "1.1.0.7-jre15",
+          "1.1.0.7-jre8",
+          "1.1.0.8-SNAPSHOT-jre14",
+          "1.1.1.0",
+          "1.1.1.0-SNAPSHOT-jre14",
+          "1.1.1.0-SNAPSHOT-jre15",
+          "1.1.1.0-SNAPSHOT-jre8",
+          "1.1.1.0-jre14",
+          "1.1.1.0-jre15",
+          "1.1.1.0-jre8",
+          "1.1.1.1-SP1",
+          "1.1.1.1-jre14-SP1",
+          "1.1.1.1-jre15-SP1",
+          "1.1.1.2",
+          "1.1.1.2-jre14",
+          "1.1.1.2-jre15",
+          "1.1.1.3",
+          "1.1.1.3-jre14",
+          "1.1.1.3-jre15",
+          "1.1.1.3-jre16",
+          "1.1.1.3-jre8",
+          "1.1.1.4",
+          "1.1.1.4-jre14",
+          "1.1.1.4-jre15",
+          "1.1.1.4-jre16",
+          "1.1.1.4-jre8",
+          "1.1.1.5-jre15",
+          "1.1.1.7",
+          "1.1.1.7-jre15",
+          "1.1.1.7-jre16",
+          "1.1.1.7-jre8",
+          "1.1.1.8-jre15",
+          "1.1.1.8-jre16",
+          "1.1.1.9-jre15",
+          "1.1.1.9-jre16",
+          "1.2.0.0-jre16",
+          "1.2.0.1-jre11",
+          "1.2.0.1-jre15",
+          "1.2.0.1-jre16",
+          "1.2.0.2-jre16",
+          "1.2.0.3-jre17-rc1",
+          "1.2.1.1-jre17",
+          "1.2.1.2-jre17"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.xbib.elasticsearch:log4j",
+          "purl": "pkg:maven/org.xbib.elasticsearch/log4j"
+        },
+        "versions": [
+          "6.3.2.1"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "uk.co.nichesolutions.logging.log4j:log4j-core",
+          "purl": "pkg:maven/uk.co.nichesolutions.logging.log4j/log4j-core"
+        },
+        "versions": [
+          "2.6.3-CUSTOM"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+          "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "1.8.0"
+              },
+              {
+                "fixed": "1.9.2"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "1.8.0",
+          "1.8.1",
+          "1.8.2",
+          "1.8.3",
+          "1.8.4",
+          "1.8.5",
+          "1.8.6",
+          "1.8.7",
+          "1.9.0",
+          "1.9.1"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+          "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "1.10.0"
+              },
+              {
+                "fixed": "1.10.8"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "1.10.0",
+          "1.10.1",
+          "1.10.2",
+          "1.10.3",
+          "1.10.4",
+          "1.10.5",
+          "1.10.6",
+          "1.10.7"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+          "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "1.11.0"
+              },
+              {
+                "fixed": "1.11.10"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "1.11.0",
+          "1.11.1",
+          "1.11.2",
+          "1.11.3",
+          "1.11.4",
+          "1.11.5",
+          "1.11.6",
+          "1.11.7",
+          "1.11.8",
+          "1.11.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+          "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "2.0.0"
+              },
+              {
+                "fixed": "2.0.11"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "2.0.0",
+          "2.0.1",
+          "2.0.10",
+          "2.0.2",
+          "2.0.3",
+          "2.0.4",
+          "2.0.5",
+          "2.0.6",
+          "2.0.7",
+          "2.0.8",
+          "2.0.9"
+        ]
+      }
+    ],
+    "aliases": [
+      "CVE-2021-44228"
+    ],
+    "database_specific": {
+      "cwe_ids": [
+        "CWE-20",
+        "CWE-400",
+        "CWE-502",
+        "CWE-917"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2021-12-10T00:40:41Z",
+      "nvd_published_at": "2021-12-10T10:15:00Z",
+      "severity": "CRITICAL"
+    },
+    "details": "# Summary\n\nLog4j versions prior to 2.16.0 are subject to a remote code execution vulnerability via the ldap JNDI parser.\nAs per [Apache's Log4j security guide](https://logging.apache.org/log4j/2.x/security.html): Apache Log4j2 <=2.14.1 JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled. From log4j 2.16.0, this behavior has been disabled by default.\n\nLog4j version 2.15.0 contained an earlier fix for the vulnerability, but that patch did not disable attacker-controlled JNDI lookups in all situations. For more information, see the `Updated advice for version 2.16.0` section of this advisory.\n\n# Impact\n\nLogging untrusted or user controlled data with a vulnerable version of Log4J may result in Remote Code Execution (RCE) against your application. This includes untrusted data included in logged errors such as exception traces, authentication failures, and other unexpected vectors of user controlled input. \n\n# Affected versions\n\nAny Log4J version prior to v2.15.0 is affected to this specific issue.\n\nThe v1 branch of Log4J which is considered End Of Life (EOL) is vulnerable to other RCE vectors so the recommendation is to still update to 2.16.0 where possible.\n\n## Security releases\nAdditional backports of this fix have been made available in versions 2.3.1, 2.12.2, and 2.12.3\n\n## Affected packages\nOnly the `org.apache.logging.log4j:log4j-core` package is directly affected by this vulnerability. The `org.apache.logging.log4j:log4j-api` should be kept at the same version as the `org.apache.logging.log4j:log4j-core` package to ensure compatability if in use.\n\n# Remediation Advice\n\n## Updated advice for version 2.16.0\n\nThe Apache Logging Services team provided updated mitigation advice upon the release of version 2.16.0, which [disables JNDI by default and completely removes support for message lookups](https://logging.apache.org/log4j/2.x/changes-report.html#a2.16.0).\nEven in version 2.15.0, lookups used in layouts to provide specific pieces of context information will still recursively resolve, possibly triggering JNDI lookups. This problem is being tracked as [CVE-2021-45046](https://nvd.nist.gov/vuln/detail/CVE-2021-45046). More information is available on the [GitHub Security Advisory for CVE-2021-45046](https://github.com/advisories/GHSA-7rjr-3q55-vv33).\n\nUsers who want to avoid attacker-controlled JNDI lookups but cannot upgrade to 2.16.0 must [ensure that no such lookups resolve to attacker-provided data and ensure that the the JndiLookup class is not loaded](https://issues.apache.org/jira/browse/LOG4J2-3221).\n\nPlease note that Log4J v1 is End Of Life (EOL) and will not receive patches for this issue. Log4J v1 is also vulnerable to other RCE vectors and we recommend you migrate to Log4J 2.16.0 where possible.",
+    "id": "GHSA-jfh8-c2jp-5v3q",
+    "modified": "2025-10-22T19:37:02.616807Z",
+    "published": "2021-12-10T00:40:56Z",
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/logging-log4j2/pull/608"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/github/advisory-database/pull/5501"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+      },
+      {
+        "type": "WEB",
+        "url": "https://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+      },
+      {
+        "type": "WEB",
+        "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+      },
+      {
+        "type": "WEB",
+        "url": "https://seclists.org/fulldisclosure/2022/Dec/2"
+      },
+      {
+        "type": "WEB",
+        "url": "https://seclists.org/fulldisclosure/2022/Jul/11"
+      },
+      {
+        "type": "WEB",
+        "url": "https://seclists.org/fulldisclosure/2022/Mar/23"
+      },
+      {
+        "type": "WEB",
+        "url": "https://security.netapp.com/advisory/ntap-20211210-0007"
+      },
+      {
+        "type": "WEB",
+        "url": "https://support.apple.com/kb/HT213189"
+      },
+      {
+        "type": "WEB",
+        "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+      },
+      {
+        "type": "WEB",
+        "url": "https://twitter.com/kurtseifried/status/1469345530182455296"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.bentley.com/en/common-vulnerability-exposure/be-2022-0001"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-44228"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.debian.org/security/2021/dsa-5020"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.kb.cert.org/vuls/id/930724"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.nu11secur1ty.com/2021/12/cve-2021-44228.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-7rjr-3q55-vv33"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://github.com/apache/logging-log4j2"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/cisagov/log4j-affected-db"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/cisagov/log4j-affected-db/blob/develop/SOFTWARE-LIST.md"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/nu11secur1ty/CVE-mitre/tree/main/CVE-2021-44228"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/tangxiaofeng7/apache-log4j-poc"
+      },
+      {
+        "type": "WEB",
+        "url": "https://issues.apache.org/jira/browse/LOG4J2-3198"
+      },
+      {
+        "type": "WEB",
+        "url": "https://issues.apache.org/jira/browse/LOG4J2-3201"
+      },
+      {
+        "type": "WEB",
+        "url": "https://issues.apache.org/jira/browse/LOG4J2-3214"
+      },
+      {
+        "type": "WEB",
+        "url": "https://issues.apache.org/jira/browse/LOG4J2-3221"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00007.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM"
+      },
+      {
+        "type": "WEB",
+        "url": "https://logging.apache.org/log4j/2.x/changes-report.html#a2.15.0"
+      },
+      {
+        "type": "WEB",
+        "url": "https://logging.apache.org/log4j/2.x/manual/lookups.html#JndiLookup"
+      },
+      {
+        "type": "WEB",
+        "url": "https://logging.apache.org/log4j/2.x/manual/migration.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://logging.apache.org/log4j/2.x/security.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://msrc-blog.microsoft.com/2021/12/11/microsofts-response-to-cve-2021-44228-apache-log4j2"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165225/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165260/VMware-Security-Advisory-2021-0028.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165261/Apache-Log4j2-2.14.1-Information-Disclosure.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165270/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165281/Log4j2-Log4Shell-Regexes.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165282/Log4j-Payload-Generator.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165306/L4sh-Log4j-Remote-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165307/Log4j-Remote-Code-Execution-Word-Bypassing.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165311/log4j-scan-Extensive-Scanner.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165371/VMware-Security-Advisory-2021-0028.4.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165532/Log4Shell-HTTP-Header-Injection.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165642/VMware-vCenter-Server-Unauthenticated-Log4Shell-JNDI-Injection-Remote-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://seclists.org/fulldisclosure/2022/Dec/2"
+      },
+      {
+        "type": "WEB",
+        "url": "http://seclists.org/fulldisclosure/2022/Jul/11"
+      },
+      {
+        "type": "WEB",
+        "url": "http://seclists.org/fulldisclosure/2022/Mar/23"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2021/12/10/1"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2021/12/10/2"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2021/12/10/3"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2021/12/13/1"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2021/12/13/2"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2021/12/14/4"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2021/12/15/3"
+      }
+    ],
+    "schema_version": "1.9.0",
+    "severity": [
+      {
+        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H",
+        "type": "CVSS_V3"
+      }
+    ],
+    "summary": "Remote code injection in Log4j"
+  },
+  "pages": {
+    "https://github.com/advisories/GHSA-7rjr-3q55-vv33": {
+      "text": "Incomplete fix for Apache Log4j vulnerability \u00b7 CVE-2021-45046 \u00b7 GitHub Advisory Database \u00b7 GitHubmavenmaven\n\nIncomplete fix for Apache Log4j vulnerability\nCritical severity\nGitHub Reviewed\nPublished\nDec 14, 2021\nto the GitHub Advisory Database\n\u2022\nUpdated Oct 2, 2026\nPackage\norg.apache.logging.log4j:log4j-core\n(Maven)\nAffected versions\n>= 2.13.0, < 2.16.0\n>= 2.4.0, < 2.12.2\n< 2.3.1\nPatched versions\n2.16.0\n2.12.2\n2.3.1\norg.ops4j.pax.logging:pax-logging-log4j2\n(Maven)\n>= 1.8.0, < 1.9.2\n>= 1.10.0, < 1.10.8\n>= 1.11.0, < 1.11.11\n>= 2.0.0, < 2.0.12\n1.9.2\n1.10.8\n1.11.11\n2.0.12\nDescription\nImpact\nThe fix to address CVE-2021-44228 in Apache Log4j 2.15.0 was incomplete in certain non-default configurations. This could allow attackers with control over Thread Context Map (MDC) input data when the logging configuration uses a non-default Pattern Layout with either a Context Lookup (for example, $${ctx:loginId}) or a Thread Context Map pattern (%X, %mdc, or %MDC) to craft malicious input data using a JNDI Lookup pattern resulting in a remote code execution (RCE) attack.\nAffected packages\nOnly the org.apache.logging.log4j:log4j-core package is directly affected by this vulnerability. The org.apache.logging.log4j:log4j-api should be kept at the same version as the org.apache.logging.log4j:log4j-core package to ensure compatability if in use.\nMitigation\nLog4j 2.16.0 fixes this issue by removing support for message lookup patterns and disabling JNDI functionality by default. This issue can be mitigated in prior releases (< 2.16.0) by removing the JndiLookup class from the classpath (example: zip -q -d log4j-core-*.jar org/apache/logging/log4j/core/lookup/JndiLookup.class).\nLog4j 2.15.0 restricts JNDI LDAP lookups to localhost by default. Note that previous mitigations involving configuration such as to set the system property log4j2.formatMsgNoLookups to true do NOT mitigate this specific vulnerability.\nReferences\nhttps://nvd.nist.gov/vuln/detail/CVE-2021-45046\nhttps://logging.apache.org/log4j/2.x/security.html\nhttps://www.openwall.com/lists/oss-security/2021/12/14/4\nhttps://www.cve.org/CVERecord?id=CVE-2021-44228\nhttps://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html\nhttps://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf\nhttps://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf\nhttps://www.kb.cert.org/vuls/id/930724\nhttps://www.debian.org/security/2021/dsa-5022\nhttps://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032\nhttps://www.oracle.com/security-alerts/alert-cve-2021-44228.html\nhttps://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf\nhttps://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf\nhttps://www.oracle.com/security-alerts/cpujan2022.html\nhttps://www.oracle.com/security-alerts/cpuapr2022.html\nhttps://www.oracle.com/security-alerts/cpujul2022.html\nhttps://security.gentoo.org/glsa/202310-16\nhttps://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SIG7FZULMNK2XF6FZRU4VWYDQXNMUGAJ\nhttps://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EOKPQGV24RRBBI4TBZUDQMM4MEH7MXCY\nhttps://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-45046\nhttps://www.openwall.com/lists/oss-security/2021/12/18/1\nhttps://www.openwall.com/lists/oss-security/2021/12/15/3\nhttps://logging.apache.org/security.html#CVE-2021-45046\napache/logging-log4j2@rel/2.3...rel/2.3.1\nReviewed\nDec 14, 2021\nPublished to the GitHub Advisory Database\nDec 14, 2021\nPublished by the National Vulnerability Database\nDec 14, 2021\nLast updated\nOct 2, 2026\nSeverity\nCritical\n9.0\nCVSS overall score\nThis score calculates overall vulnerability severity from 0 to 10 and is based on the Common Vulnerability Scoring System (CVSS).\n/ 10\nCVSS v3 base metrics\nAttack vector\nNetwork\nAttack complexity\nHigh\nPrivileges required\nNone\nUser interaction\nNone\nScope\nChanged\nConfidentiality\nHigh\nIntegrity\nHigh\nAvailability\nHigh\nLearn more about base metrics\nCVSS v3 base metrics\nAttack vector:\nMore severe the more the remote (logically and physically) an attacker can be in order to exploit the vulnerability.\nAttack complexity:\nMore severe for the least complex attacks.\nPrivileges required:\nMore severe if no privileges are required.\nUser interaction:\nMore severe when no user interaction is required.\nScope:\nMore severe when a scope change occurs, e.g. one vulnerable component impacts resources in components beyond its security scope.\nConfidentiality:\nMore severe when loss of data confidentiality is highest, measuring the level of data access available to an unauthorized user.\nIntegrity:\nMore severe when loss of data integrity is the highest, measuring the consequence of data modification possible by an unauthorized user.\nAvailability:\nMore severe when the loss of impacted component availability is highest.\nCVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H\nEPSS score\n95.108%\nExploit Prediction Scoring System (EPSS)\nThis score estimates the probability of this vulnerability being exploited within the next 30 days.\nData provided by FIRST.\n(100th percentile)\nWeaknesses\nWeakness\nCWE-502\nDeserialization of Untrusted Data\nThe product deserializes untrusted data without sufficiently ensuring that the resulting data will be valid.\nLearn more on MITRE.\nWeakness\nCWE-917\nImproper Neutralization of Special Elements used in an Expression Language Statement\nThe product constructs all or part of an expression language (EL) statement in a framework such as a Java Server Page (JSP) using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the intended EL statement before it is executed.\nLearn more on MITRE.\nCVE ID\nCVE-2021-45046\nGHSA ID\nGHSA-7rjr-3q55-vv33\nSource code\nNo known source code\nCredits\nmrjonstrong\nAnalyst\nafdesk\nAnalyst\nppkarwasz\nAnalyst\nnoren95\nAnalyst\nLoading\nChecking history\nUh oh!\nThere was an error while loading. Please reload this page.\nSee something to contribute?\nSuggest improvements for this vulnerability."
+    },
+    "https://github.com/apache/logging-log4j2": {
+      "text": "GitHub - apache/logging-log4j2: Apache Log4j is a versatile, feature-rich, efficient logging API and backend for Java. \u00b7 GitHub\n\nRepository navigation\nlogging-log4j2\nPublic\nSponsor\nNotificationsYou must be signed in to change notification settings\nFork1.8k (1.8k)\nStar3.6k (3.6k)You must be signed in to star a repository\nAbout\nApache Log4j is a versatile, feature-rich, efficient logging API and backend for Java.\nlogging.apache.org/log4j/2.x\nTopics\napacheapijavajvmlibrarylog4jlog4j2loggerloggingsyslog\nResources\nReadme\nApache-2.0 license\nCode of conduct\nCode of conduct\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n3.6k stars\nWatchers\n112 watching\nForks\n1.8k forks\nReport repository\n2.x\nBranchesTags\nGo to file\nCode\nOpen more actions menu\nLatest commit\nHistory\n14,819 Commits\n14,819 Commits\nFolders and files\nNameName\nLast commit message\nLast commit date\n.github\n.github\n.mvn\n.mvn\nlog4j-1.2-api\nlog4j-1.2-api\nlog4j-api-test\nlog4j-api-test\nlog4j-api\nlog4j-api\nlog4j-appserver\nlog4j-appserver\nlog4j-cassandra\nlog4j-cassandra\nlog4j-core-fuzz-test\nlog4j-core-fuzz-test\nlog4j-core-its\nlog4j-core-its\nlog4j-core-test\nlog4j-core-test\nlog4j-core\nlog4j-core\nlog4j-couchdb\nlog4j-couchdb\nlog4j-docker\nlog4j-docker\nlog4j-fuzz-test\nlog4j-fuzz-test\nlog4j-iostreams\nlog4j-iostreams\nlog4j-jakarta-jms\nlog4j-jakarta-jms\nlog4j-jakarta-smtp\nlog4j-jakarta-smtp\nlog4j-jakarta-web\nlog4j-jakarta-web\nlog4j-jcl\nlog4j-jcl\nlog4j-jdbc-dbcp2\nlog4j-jdbc-dbcp2\nlog4j-jpa\nlog4j-jpa\nlog4j-jpl\nlog4j-jpl\nlog4j-jul\nlog4j-jul\nlog4j-layout-template-json-fuzz-test\nlog4j-layout-template-json-fuzz-test\nlog4j-layout-template-json-test\nlog4j-layout-template-json-test\nlog4j-layout-template-json\nlog4j-layout-template-json\nlog4j-mongodb\nlog4j-mongodb\nlog4j-mongodb4\nlog4j-mongodb4\nlog4j-osgi-test\nlog4j-osgi-test\nlog4j-parent\nlog4j-parent\nlog4j-perf-test\nlog4j-perf-test\nlog4j-slf4j-impl\nlog4j-slf4j-impl\nlog4j-slf4j2-impl-fuzz-test\nlog4j-slf4j2-impl-fuzz-test\nlog4j-slf4j2-impl\nlog4j-slf4j2-impl\nlog4j-spring-boot\nlog4j-spring-boot\nlog4j-spring-cloud-config-client\nlog4j-spring-cloud-config-client\nlog4j-taglib\nlog4j-taglib\nlog4j-to-jul\nlog4j-to-jul\nlog4j-to-slf4j\nlog4j-to-slf4j\nlog4j-web\nlog4j-web\nsrc\nsrc\n.asf.yaml\n.asf.yaml\n.cherry_picker.toml\n.cherry_picker.toml\n.gitattributes\n.gitattributes\n.gitignore\n.gitignore\n.java-version\n.java-version\n.logging-parent-bom-activator\n.logging-parent-bom-activator\nAGENTS.md\nAGENTS.md\nBUILDING.adoc\nBUILDING.adoc\nCODE_OF_CONDUCT.adoc\nCODE_OF_CONDUCT.adoc\nFUZZING.adoc\nFUZZING.adoc\nLICENSE.txt\nLICENSE.txt\nNOTICE.txt\nNOTICE.txt\nREADME.adoc\nREADME.adoc\nRELEASE-NOTES.adoc\nRELEASE-NOTES.adoc\nSECURITY.adoc\nSECURITY.adoc\nantora-playbook.yaml\nantora-playbook.yaml\nmvnw\nmvnw\nmvnw.cmd\nmvnw.cmd\noss-fuzz-build.sh\noss-fuzz-build.sh\npackage.json\npackage.json\npom.xml\npom.xml\nspotbugs-exclude.xml\nspotbugs-exclude.xml\nView all files\nRepository files navigation\nApache Log4j is a versatile, industrial-grade Java logging framework composed of an API, its implementation, and components to assist the deployment for various use cases.\nFor further information (support, download, etc.) see the project website.\nDevelopment\nLooking for build instructions, branching scheme, and other developer resources?\nSee the Development page at the website.\nAbout\nApache Log4j is a versatile, feature-rich, efficient logging API and backend for Java.\nlogging.apache.org/log4j/2.x\nTopics\napacheapijavajvmlibrarylog4jlog4j2loggerloggingsyslog\nResources\nReadme\nApache-2.0 license\nCode of conduct\nCode of conduct\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n3.6k stars\nWatchers\n112 watching\nForks\n1.8k forks\nReport repository\nReleases\nSponsor this project\nPackages\nUsed by\nContributors\nLanguages"
+    },
+    "https://github.com/apache/logging-log4j2/pull/608": {
+      "text": "Restrict LDAP access via JNDI by rgoers \u00b7 Pull Request #608 \u00b7 apache/logging-log4j2 \u00b7 GitHub\n\nRepository navigation\nRestrict LDAP access via JNDI - #608\n#608\nMerged\nrgoers merged 4 commits into\nrelease-2.xapache/logging-log4j2:release-2.xfrom\nldap-controlsapache/logging-log4j2:ldap-controlsCopy head branch name\nDec 5, 2021\nMerged\nRestrict LDAP access via JNDI#608\nrgoers merged 4 commits into\nrelease-2.xapache/logging-log4j2:release-2.xfrom\nldap-controlsapache/logging-log4j2:ldap-controlsCopy head branch name\nConversation\nrgoers\ncommented\nNov 30, 2021\nCopy link\nCopy Markdown\nMember\nRestricts access to LDAP via JNDI.\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83d\udc4d\n190\nshinytang6, MaoMao0350, StyleTang, jack-yu-matrix, bertondeng, chrishna1, alejandro-du, dzikoysk, tt4g, davidxia, and 180 more reacted with thumbs up emoji\n\ud83c\udf89\n29\n26, sanjaykrishnanem, janaekj, heypoom, the-zucc, gregsadetsky, BeyondMagic, TomA-R, abiriadev, JellyBrick, and 19 more reacted with hooray emoji\n\u2764\ufe0f\n71\ndzikoysk, myuwono, dannyhpy, lysenika, Drullkus, stbischof, sureshg, botic, aemxn, Freeze777, and 61 more reacted with heart emoji\n\ud83d\ude80\n19\nmsdevanms, j9t, kmiklas, SchlegelS0208, abiriadev, ashishxpatel, taiki-okano, fkztw, Big-al, avish0694, and 9 more reacted with rocket emoji\n\ud83d\udc40\n330\ntropicaaal, ice1000, debu99, voznesenskym, DoubleF3lix, spotlightishere, SanderDemeester, Kara-4search, imkunet, joshwenke, and 320 more reacted with eyes emoji\nAll reactions\n\ud83d\udc4d\n190 reactions\n\ud83c\udf89\n29 reactions\n\u2764\ufe0f\n71 reactions\n\ud83d\ude80\n19 reactions\n\ud83d\udc40\n330 reactions\nRestrict LDAP access via JNDI\n755e2c9\ncarterkozak\nreviewed\nNov 30, 2021\nView reviewed changes\nComment thread\nlog4j-core/src/main/java/org/apache/logging/log4j/core/util/NetUtils.java\npublic static List<String> getLocalIps() {\nList<String> localIps = new ArrayList<>();\nlocalIps.add(\"localhost\");\nlocalIps.add(\"127.0.0.1\");\ncarterkozak\nNov 30, 2021\nCopy link\nCopy Markdown\nContributor\nThere was a problem hiding this comment.\nChoose a reason for hiding this comment\nThe reason will be displayed to describe this comment to others. Learn more.\nChoose a reason\nSpam\nAbuse\nOff Topic\nOutdated\nDuplicate\nResolved\nLow Quality\nHide comment\nPerhaps IPv6 as well [::1]? (brackets may or may not be necessary depending how we extract the host)\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\n\u2764\ufe0f\n13\nbeorn247, svenhaag, rdev66, iam-py-test, dannyhpy, mojiezhong, henry701, nayeemd, kevin-valerio, auliarshad, and 3 more reacted with heart emoji\n\ud83d\udc40\n6\nkevin-valerio, sbimochan, dingjianghangs, ruonanxiao9527, GoJoeyGo, and Nato4ka3003 reacted with eyes emoji\nAll reactions\n\u2764\ufe0f\n13 reactions\n\ud83d\udc40\n6 reactions\nrgoers\nDec 1, 2021\nCopy link\nCopy Markdown\nMember\nAuthor\nThere was a problem hiding this comment.\nChoose a reason for hiding this comment\nThe reason will be displayed to describe this comment to others. Learn more.\nChoose a reason\nSpam\nAbuse\nOff Topic\nOutdated\nDuplicate\nResolved\nLow Quality\nHide comment\nI could have but this pre-seeding really isn't necessary as they show up in the while loop anyway.\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83d\ude04\n1\nMichelleJacksonConsulting reacted with laugh emoji\nAll reactions\n\ud83d\ude04\n1 reaction\nvy\nrequested changes\nNov 30, 2021\nView reviewed changes\nvy\nleft a comment\nCopy link\nCopy Markdown\nMember\nThere was a problem hiding this comment.\nChoose a reason for hiding this comment\nThe reason will be displayed to describe this comment to others. Learn more.\nChoose a reason\nSpam\nAbuse\nOff Topic\nOutdated\nDuplicate\nResolved\nLow Quality\nHide comment\nGreat job @rgoers! Thanks so much for such a prompt action!\nI guess you're gonna incorporate the suggested allowed schemes configuration knob too.\nI am also inclined to add a property (log4j2.jndiLookupEnabled?) for toggling JNDI lookups and disable it by default. What do you think?\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83d\udc4d\n19\ngarydgregory, amerine, extremeheat, PersonBelowRocks, calvernaz, iam-py-test, andreaswimmer, nihonmatsu, mdirkse, dwhitz, and 9 more reacted with thumbs up emoji\nAll reactions\n\ud83d\udc4d\n19 reactions\nComment thread\nlog4j-core/src/main/java/org/apache/logging/log4j/core/net/JndiManager.java\nOutdated\npermanentAllowedClasses.add(Float.class.getName());\npermanentAllowedClasses.add(Integer.class.getName());\npermanentAllowedClasses.add(Long.class.getName());\npermanentAllowedClasses.add(Number.class.getName());\nvy\nNov 30, 2021\nCopy link\nCopy Markdown\nMember\nThere was a problem hiding this comment.\nChoose a reason for hiding this comment\nThe reason will be displayed to describe this comment to others. Learn more.\nChoose a reason\nSpam\nAbuse\nOff Topic\nOutdated\nDuplicate\nResolved\nLow Quality\nHide comment\nThe rest of the classes are final, though Number isn't. I would keep Number out of this list.\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\n\u2764\ufe0f\n1\nHc747 reacted with heart emoji\nAll reactions\n\u2764\ufe0f\n1 reaction\nrgoers\nDec 1, 2021\nCopy link\nCopy Markdown\nMember\nAuthor\nThere was a problem hiding this comment.\nChoose a reason for hiding this comment\nThe reason will be displayed to describe this comment to others. Learn more.\nChoose a reason\nSpam\nAbuse\nOff Topic\nOutdated\nDuplicate\nResolved\nLow Quality\nHide comment\nThis comment is on the first commit. The second commit added filtering by protocol.\nI haven't added a complete kill switch and wasn't planning to. Rather than doing that I think it would be better to figure out a generic way to \"hide\" plugins.\nMore importantly, the class is abstract so can never appear here. I am not inspecting sub-classes, only the actual class being instantiated. I will remove Number.\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nAll reactions\nComment thread\nlog4j-core/src/main/java/org/apache/logging/log4j/core/net/JndiManager.java\nOutdated\nComment on lines\n+57\nto\n+58\nprivate static final List<String> permanentAllowedHosts = new ArrayList<>();\nprivate static final List<String> permanentAllowedClasses = new ArrayList<>();\nvy\nNov 30, 2021\nCopy link\nCopy Markdown\nMember\nThere was a problem hiding this comment.\nChoose a reason for hiding this comment\nThe reason will be displayed to describe this comment to others. Learn more.\nChoose a reason\nSpam\nAbuse\nOff Topic\nOutdated\nDuplicate\nResolved\nLow Quality\nHide comment\nMind upper-casing these two statics, please?\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nAll reactions\ncarterkozak\nNov 30, 2021\nCopy link\nCopy Markdown\nContributor\nThere was a problem hiding this comment.\nChoose a reason for hiding this comment\nThe reason will be displayed to describe this comment to others. Learn more.\nChoose a reason\nSpam\nAbuse\nOff Topic\nOutdated\nDuplicate\nResolved\nLow Quality\nHide comment\nI could go either way on casing here since the included values aren't constant (e.g. NetUtils.getLocalIps() is dynamic).\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nAll reactions\nremkop\nDec 1, 2021\nCopy link\nCopy Markdown\nContributor\nThere was a problem hiding this comment.\nChoose a reason for hiding this comment\nThe reason will be displayed to describe this comment to others. Learn more.\nChoose a reason\nSpam\nAbuse\nOff Topic\nOutdated\nDuplicate\nResolved\nLow Quality\nHide comment\nI agree with @carterkozak that lower-case feels more appropriate since these are not immutable lists.\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83d\udc4d\n4\nsudeepparameswaran, manseok-kim, lukasz-chorazy-mox, and linco95 reacted with thumbs up emoji\nAll reactions\n\ud83d\udc4d\n4 reactions\nComment thread\nlog4j-core/src/test/java/org/apache/logging/log4j/core/lookup/JndiExploit.java\nimport static org.junit.jupiter.api.Assertions.fail;\n/**\n* Test LDAP object\nvy\nNov 30, 2021\nCopy link\nCopy Markd"
+    },
+    "https://github.com/cisagov/log4j-affected-db": {
+      "text": "GitHub - cisagov/log4j-affected-db: A community sourced list of log4j-affected software \u00b7 GitHub\n\nThis repository was archived by the owner on Feb 2, 2023. It is now read-only.\nRepository navigation\nlog4j-affected-db\nPublic archive\nNotificationsYou must be signed in to change notification settings\nFork270 (270)\nStar1.1k (1.1k)You must be signed in to star a repository\nAbout\nA community sourced list of log4j-affected software\nResources\nReadme\nCC0-1.0 license\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n1.1k stars\nWatchers\n4 watching\nForks\n270 forks\nReport repository\ndevelop\nBranchesTags\nGo to file\nCode\nOpen more actions menu\nLatest commit\nHistory\n1,838 Commits\n1,838 Commits\nFolders and files\nNameName\nLast commit message\nLast commit date\n.github\n.github\nconfig\nconfig\ndata\ndata\nsoftware_lists\nsoftware_lists\n.gitignore\n.gitignore\n.mdl_config.yaml\n.mdl_config.yaml\n.pre-commit-config.yaml\n.pre-commit-config.yaml\n.prettierignore\n.prettierignore\n.yamllint\n.yamllint\nCONTRIBUTING.md\nCONTRIBUTING.md\nLICENSE\nLICENSE\nPULL-EXAMPLE.md\nPULL-EXAMPLE.md\nREADME.md\nREADME.md\nView all files\nRepository files navigation\nCISA Log4j (CVE-2021-44228) Vulnerability Guidance\nThis repository provides\nCISA's guidance\nand an overview of related software regarding the Log4j vulnerability\n(CVE-2021-44228). CISA urges users and administrators to upgrade to Log4j 2.17.1\n(Java 8), 2.12.4 (Java 7) and 2.3.2 (Java 6), and review and monitor the\nApache Log4j Security Vulnerabilities webpage\nfor updates and mitigation guidance.\nThe information in this repository is provided \"as is\" for informational\npurposes only and is being assembled and updated by CISA through\ncollaboration with the broader cybersecurity community. Inquire with the\nmanufacturer or their respective online resources for the most up-to-date\ninformation regarding any specific product listed. CISA does not endorse\nany commercial product or service, including any subjects of analysis.\nAny reference to specific commercial products, processes, or services by\nservice mark, trademark, manufacturer, or otherwise, does not constitute\nor imply their endorsement, recommendation, or favoring by CISA.\nOfficial CISA Guidance & Resources\nCISA Apache Log4j Vulnerability Guidance\nCISA ED 22-02: Apache Log4j Recommended Mitigation Measures\nCISA ALERT (AA21-356A): Mitigating Log4Shell and Other Log4j-Related Vulnerabilities\nEmergency Directive 22-02 Mitigate Apache Log4j Vulnerability\nStatement from CISA Director Easterly on \u201cLog4j\u201d Vulnerability.\nCISA Current Activity Alerts\nMitigating Log4Shell and Other Log4j-Related Vulnerabilities\nCISA Issues ED 22-02 Directing Federal Agencies to Mitigate Apache Log4j Vulnerabilities\nApache Releases Log4j Version 2.15.0 to Address Critical RCE Vulnerability Under Exploitation\nCISA Creates Webpage for Apache Log4j Vulnerability CVE-2021-44228\nNational Vulnerability Database (NVD) Information: CVE-2021-44228\nCISA Mitigation Guidance\nWhen updates are available, agencies must update software\nusing Log4j to the newest version, which is the most\neffective and manageable long-term option. Where\nupdating is not possible, the following mitigating\nmeasures can be considered as a temporary solution\nand apply to the entire solution stack.\nDisable Log4j library. Disabling software using the\nLog4j library is an effective measure, favoring\ncontrolled downtime over adversary-caused issues.\nThis option could cause operational impacts and limit\nvisibility into other issues.\nDisable JNDI lookups or disable remote codebases.\nThis option, while effective, may involve\ndeveloper work and could impact functionality.\nDisconnect affected stacks. Solution stacks not\nconnected to agency networks pose a dramatically\nlower risk from attack. Consider temporarily\ndisconnecting the stack from agency networks.\nIsolate the system. Create a \u201cvulnerable network\u201d\nVLAN and segment the solution stack from the\nrest of the enterprise network.\nDeploy a properly configured Web Application\nFirewall (WAF) in front of the solution stack.\nDeploying a WAF is an important, but incomplete,\nsolution. While threat actors will be able to\nbypass this mitigation, the reduction in alerting\nwill allow an agency SOC to focus on a smaller\nset of alerts.\nApply micropatch. There are several micropatches\navailable. They are not a part of the official\nupdate but may limit agency risk.\nReport incidents promptly to CISA and/or the FBI\nhere.\nFor more information regarding CISA recommended mitigation measures please visit\nhere.\nContributing\nWe welcome contributions! Please see CONTRIBUTING.md for\ndetails.\nCreating a pull request\nInstructions for creating a pull request using the GitHub Web UI can be found\nin PULL-EXAMPLE.md.\nSoftware List\nTo view the full list of vendors & software click here.\nAbout\nA community sourced list of log4j-affected software\nResources\nReadme\nCC0-1.0 license\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n1.1k stars\nWatchers\n4 watching\nForks\n270 forks\nReport repository\nContributors\nLanguages"
+    },
+    "https://github.com/cisagov/log4j-affected-db/blob/develop/SOFTWARE-LIST.md": {
+      "status": 404
+    },
+    "https://github.com/nu11secur1ty/CVE-mitre/tree/main/CVE-2021-44228": {
+      "text": "CVE-mitre/CVE-2021-44228 at main \u00b7 nu11secur1ty/CVE-mitre \u00b7 GitHub\n\nRepository navigation\nFilesExpand file tree\nmain\n/\nCVE-2021-44228\n/\nCopy path\nDirectory actions\nMore options\nMore options\nDirectory actions\nMore options\nMore options\nLatest commit\nHistory\nHistory\nHistory\nmain\n/\nCVE-2021-44228\n/\nCopy path\nTop\nFolders and files\nNameName\nLast commit message\nLast commit date\nparent directory\n..\nBurpSuitePlugin\nBurpSuitePlugin\nLog4jAttackSurface\nLog4jAttackSurface\ndocs\ndocs\nvuln_app\nvuln_app\nREADME.MD\nREADME.MD\nlog4shell_regexes-26.py\nlog4shell_regexes-26.py\nlog4shell_regexes.py\nlog4shell_regexes.py\nView all files\nREADME.MD\nOutline\nSoftware\nExplanation: log4j\nCollaboration: burp-log4shell\nThanks\nMore\nCVE\nProtect yourself, before you break yourself... ;)\nDescription:\nApache Log4j2 2.0-beta9 through 2.12.1 and 2.13.0 through 2.15.0 JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled. From log4j 2.15.0, this behavior has been disabled by default. From version 2.16.0, this functionality has been completely removed. Note that this vulnerability is specific to log4j-core and does not affect log4net, log4cxx, or other Apache Logging Services projects.\nUsage and explanation:\nDemonstration of scanning for Log4j vulnerability\nNOTE: For advanced users!\nManual installing the extension for BurpSuite\nIMPORTANT:\nCheck in to BApp Store if all components are deployed!\n>>> from log4shell_regexes import *\n>>> t = lambda s: [k for k in test(s)]\n>>> tt = lambda s: [(k, list(v.keys())) for k, v in test_thorough(s).items()]\n>>> t('${ jndi\\t: addr\\n}')\n['SIMPLE_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'SIMPLE_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('${ jndi\\t: addr\\n')\n['SIMPLE_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('\\044%7B\\\\44{env:NOTHING:-j}\\u0024{lower:N}\\\\u0024{lower:${upper:d}}}i:addr}')\n['SIMPLE_ESC_VALUE_RE', 'NESTED_RE', 'NESTED_INCL_ESCS_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'SIMPLE_ESC_VALUE_OPT_RCURLY_RE', 'NESTED_OPT_RCURLY_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('${base64:d2hvIHRob3VnaHQgYW55IG9mIHRoaXMgd2FzIGEgZ29vZCBpZGVhPwo=}')\n['ANY_RE', 'ANY_INCL_ESCS_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('%24%7Bjnd%24%7Bupper%3A%C4%B1%7D%3Aaddr%7D')\n['NESTED_INCL_ESCS_RE', 'ANY_INCL_ESCS_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('$%7B\\u006a\\\\156di:addr\\\\x7d')\n['ANY_INCL_ESCS_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('${jndi:${lower:l}${lower:d}a${lower:p}://$a{upper:d}dr}')\n['SIMPLE_RE', 'NESTED_RE', 'NESTED_INCL_ESCS_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'SIMPLE_OPT_RCURLY_RE', 'NESTED_OPT_RCURLY_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('${jndi:dns://addr}')\n['SIMPLE_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'SIMPLE_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('${${base64:am5kaTpsZGFwOi8vYWRkcgo=}}') # LOG4J2-2446\n['NESTED_RE', 'NESTED_INCL_ESCS_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'NESTED_OPT_RCURLY_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('${jndi:${lower:l}${lower:d}a${lower:p}://addr')\n['SIMPLE_RE', 'NESTED_RE', 'NESTED_INCL_ESCS_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'SIMPLE_OPT_RCURLY_RE', 'NESTED_OPT_RCURLY_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('${${::-j}nd${upper:\u0131}:rm${upper:\u0131}://addr}')\n['NESTED_RE', 'NESTED_INCL_ESCS_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'NESTED_OPT_RCURLY_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('${${env:NaN:-j}ndi${env:NaN:-:}${env:NaN:-l}dap${env:NaN:-:}//addr}')\n['NESTED_RE', 'NESTED_INCL_ESCS_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'NESTED_OPT_RCURLY_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n>>> t('%5Cu002524%257Bjnd%2524%257Bupper%255Cu003a%255C%255C461%257D%253Aldap%253A%5C0452F%252Faddr%257D')\n[]\n>>> tt('%5Cu002524%257Bjnd%2524%257Bupper%255Cu003a%255C%255C461%257D%253Aldap%253A%5C0452F%252Faddr%257D')\n[\n(\n'\\\\u002524%7Bjnd%24%7Bupper%5Cu003a%5C%5C461%7D%3Aldap%3A\\\\0452F%2Faddr%7D',\n['NESTED_INCL_ESCS_RE', 'ANY_INCL_ESCS_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n), (\n'${jnd${upper\\\\u003a\\\\\\\\461}:ldap://addr}',\n['SIMPLE_ESC_VALUE_RE', 'NESTED_RE', 'NESTED_INCL_ESCS_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'SIMPLE_ESC_VALUE_OPT_RCURLY_RE', 'NESTED_OPT_RCURLY_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n), (\n'${jnd${upper:\\\\461}:ldap://addr}',\n['SIMPLE_ESC_VALUE_RE', 'NESTED_RE', 'NESTED_INCL_ESCS_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'SIMPLE_ESC_VALUE_OPT_RCURLY_RE', 'NESTED_OPT_RCURLY_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n), (\n'${jnd${upper:\u0131}:ldap://addr}',\n['NESTED_RE', 'NESTED_INCL_ESCS_RE', 'ANY_RE', 'ANY_INCL_ESCS_RE', 'NESTED_OPT_RCURLY_RE', 'NESTED_INCL_ESCS_OPT_RCURLY_RE', 'ANY_OPT_RCURLY_RE', 'ANY_INCL_ESCS_OPT_RCURLY_RE']\n)\n]\nDocker vulnerable app:\ncd vuln_app/CVE-2021-44228-VULN-APP/\ndocker build -t log4j-shell-poc .\ndocker run --network host log4j-shell-poc\nListening on port 8080\nSupport for vulnerable machine APP by\nkozmer\nSupport for Burp module by\nsilentsignal\nDemo, testing, and debugging by\nnu11secur1ty\nLog4j impact on manufacturers and components summary from the Internet community. If Manufacturer or Component is not verified, it does not have screenshots or references to prove that it is affected.\nThe List\nManufacturer/Component\nNotes\nVerified\nApple\nTRUE\nTencent\nTRUE\nSteam\nTRUE\nTwitter\nTRUE\nBaidu\nTRUE\nDIDI\nTRUE\nJD\nTRUE\nNetEase\nTRUE\nCloudFlare\nTRUE\nAmazon\nTRUE\nTesla\nTRUE\nApache Solr\nTRUE\nApache Druid\nTRUE\nApache Flink\nFALSE\nApache Struts2\nTRUE\nflume\nFALSE\ndubbo\nFALSE\nIBM Qradar SIEM\nTRUE\nPaloAlto Panorama\nTRUE\nRedis\nFALSE\nlogstash\nFALSE\nElasticSearch\nTRUE\nkafka\nFALSE\nghidra\nTRUE\nghidra server\nTRUE\nMinecraft\nTRUE\nPulseSecure\nTRUE\nUniFi\nTRUE\nVMWare\nTRUE\nBlender\nTRUE\nGoogle\nTRUE\nWebex\nTRUE\nLinkedIn\nTRUE\nVMWarevCenter\nTRUE\nSpeed camera LOL\nTRUE\nMore\nInformation\nScanner"
+    }
+  },
+  "recorded_at": "2026-12-12"
+}

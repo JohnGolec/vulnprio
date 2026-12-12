@@ -1,0 +1,592 @@
+{
+  "advisory_id": "GHSA-crg9-44h2-xw35",
+  "case_id": "activemq-openwire",
+  "epss": {
+    "cve_id": "CVE-2023-46604",
+    "percentile": 0.99986,
+    "probability": 0.99988,
+    "score_date": "2026-12-11"
+  },
+  "kev": {
+    "cve_id": "CVE-2023-46604",
+    "date_added": "2023-11-02",
+    "due_date": "2023-11-23",
+    "name": "Apache ActiveMQ Deserialization of Untrusted Data Vulnerability",
+    "ransomware_use": true
+  },
+  "nvd": {
+    "format": "NVD_CVE",
+    "resultsPerPage": 1,
+    "startIndex": 0,
+    "timestamp": "2026-12-12T06:36:53.955",
+    "totalResults": 1,
+    "version": "2.0",
+    "vulnerabilities": [
+      {
+        "cve": {
+          "id": "CVE-2023-46604",
+          "lastModified": "2026-06-17T06:31:11.370",
+          "published": "2023-10-27T15:15:14.017",
+          "references": [
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://seclists.org/fulldisclosure/2024/Apr/18"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://activemq.apache.org/security-advisories.data/CVE-2023-46604-announcement.txt"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00013.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "https://packetstormsecurity.com/files/175676/Apache-ActiveMQ-Unauthenticated-Remote-Code-Execution.html"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20231110-0010/"
+            },
+            {
+              "source": "security@apache.org",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://www.openwall.com/lists/oss-security/2023/10/27/5"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List",
+                "Third Party Advisory"
+              ],
+              "url": "http://seclists.org/fulldisclosure/2024/Apr/18"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Vendor Advisory"
+              ],
+              "url": "https://activemq.apache.org/security-advisories.data/CVE-2023-46604-announcement.txt"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00013.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://lists.debian.org/debian-lts-announce/2024/10/msg00027.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "https://packetstormsecurity.com/files/175676/Apache-ActiveMQ-Unauthenticated-Remote-Code-Execution.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://security.netapp.com/advisory/ntap-20231110-0010/"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mailing List"
+              ],
+              "url": "https://www.openwall.com/lists/oss-security/2023/10/27/5"
+            },
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "tags": [
+                "Third Party Advisory",
+                "US Government Resource"
+              ],
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-46604"
+            }
+          ],
+          "vulnStatus": "Analyzed"
+        }
+      }
+    ]
+  },
+  "osv_record": {
+    "affected": [
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-crg9-44h2-xw35/GHSA-crg9-44h2-xw35.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.activemq:activemq-client",
+          "purl": "pkg:maven/org.apache.activemq/activemq-client"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "5.15.16"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.10.0",
+          "5.10.1",
+          "5.10.2",
+          "5.11.0",
+          "5.11.1",
+          "5.11.2",
+          "5.11.3",
+          "5.11.4",
+          "5.12.0",
+          "5.12.1",
+          "5.12.2",
+          "5.12.3",
+          "5.13.0",
+          "5.13.1",
+          "5.13.2",
+          "5.13.3",
+          "5.13.4",
+          "5.13.5",
+          "5.14.0",
+          "5.14.1",
+          "5.14.2",
+          "5.14.3",
+          "5.14.4",
+          "5.14.5",
+          "5.15.0",
+          "5.15.1",
+          "5.15.10",
+          "5.15.11",
+          "5.15.12",
+          "5.15.13",
+          "5.15.14",
+          "5.15.15",
+          "5.15.2",
+          "5.15.3",
+          "5.15.4",
+          "5.15.5",
+          "5.15.6",
+          "5.15.7",
+          "5.15.8",
+          "5.15.9",
+          "5.8.0",
+          "5.9.0",
+          "5.9.1"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-crg9-44h2-xw35/GHSA-crg9-44h2-xw35.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.activemq:activemq-client",
+          "purl": "pkg:maven/org.apache.activemq/activemq-client"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "5.16.0"
+              },
+              {
+                "fixed": "5.16.7"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.16.0",
+          "5.16.1",
+          "5.16.2",
+          "5.16.3",
+          "5.16.4",
+          "5.16.5",
+          "5.16.6"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-crg9-44h2-xw35/GHSA-crg9-44h2-xw35.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.activemq:activemq-client",
+          "purl": "pkg:maven/org.apache.activemq/activemq-client"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "5.17.0"
+              },
+              {
+                "fixed": "5.17.6"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.17.0",
+          "5.17.1",
+          "5.17.2",
+          "5.17.3",
+          "5.17.4",
+          "5.17.5"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-crg9-44h2-xw35/GHSA-crg9-44h2-xw35.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.activemq:activemq-client",
+          "purl": "pkg:maven/org.apache.activemq/activemq-client"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "5.18.0"
+              },
+              {
+                "fixed": "5.18.3"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.18.0",
+          "5.18.1",
+          "5.18.2"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-crg9-44h2-xw35/GHSA-crg9-44h2-xw35.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.activemq:activemq-openwire-legacy",
+          "purl": "pkg:maven/org.apache.activemq/activemq-openwire-legacy"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "5.8.0"
+              },
+              {
+                "fixed": "5.15.16"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.10.0",
+          "5.10.1",
+          "5.10.2",
+          "5.11.0",
+          "5.11.1",
+          "5.11.2",
+          "5.11.3",
+          "5.11.4",
+          "5.12.0",
+          "5.12.1",
+          "5.12.2",
+          "5.12.3",
+          "5.13.0",
+          "5.13.1",
+          "5.13.2",
+          "5.13.3",
+          "5.13.4",
+          "5.13.5",
+          "5.14.0",
+          "5.14.1",
+          "5.14.2",
+          "5.14.3",
+          "5.14.4",
+          "5.14.5",
+          "5.15.0",
+          "5.15.1",
+          "5.15.10",
+          "5.15.11",
+          "5.15.12",
+          "5.15.13",
+          "5.15.14",
+          "5.15.15",
+          "5.15.2",
+          "5.15.3",
+          "5.15.4",
+          "5.15.5",
+          "5.15.6",
+          "5.15.7",
+          "5.15.8",
+          "5.15.9",
+          "5.8.0",
+          "5.9.0",
+          "5.9.1"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-crg9-44h2-xw35/GHSA-crg9-44h2-xw35.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.activemq:activemq-openwire-legacy",
+          "purl": "pkg:maven/org.apache.activemq/activemq-openwire-legacy"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "5.16.0"
+              },
+              {
+                "fixed": "5.16.7"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.16.0",
+          "5.16.1",
+          "5.16.2",
+          "5.16.3",
+          "5.16.4",
+          "5.16.5",
+          "5.16.6"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-crg9-44h2-xw35/GHSA-crg9-44h2-xw35.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.activemq:activemq-openwire-legacy",
+          "purl": "pkg:maven/org.apache.activemq/activemq-openwire-legacy"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "5.17.0"
+              },
+              {
+                "fixed": "5.17.6"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.17.0",
+          "5.17.1",
+          "5.17.2",
+          "5.17.3",
+          "5.17.4",
+          "5.17.5"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-crg9-44h2-xw35/GHSA-crg9-44h2-xw35.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.apache.activemq:activemq-openwire-legacy",
+          "purl": "pkg:maven/org.apache.activemq/activemq-openwire-legacy"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "5.18.0"
+              },
+              {
+                "fixed": "5.18.3"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.18.0",
+          "5.18.1",
+          "5.18.2"
+        ]
+      }
+    ],
+    "aliases": [
+      "BIT-activemq-2023-46604",
+      "CVE-2023-46604"
+    ],
+    "database_specific": {
+      "cwe_ids": [
+        "CWE-502"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2023-10-30T20:08:40Z",
+      "nvd_published_at": "2023-10-27T15:15:14Z",
+      "severity": "CRITICAL"
+    },
+    "details": "Apache ActiveMQ is vulnerable to Remote Code Execution.The vulnerability may allow a remote attacker with network access to a broker to run arbitrary shell commands by manipulating serialized class types in the OpenWire protocol to cause the broker to instantiate\u00a0any class on the classpath.\u00a0\n\nUsers are recommended to upgrade to version 5.15.16, 5.16.7, 5.17.6, or 5.18.3, which fixes this issue.",
+    "id": "GHSA-crg9-44h2-xw35",
+    "modified": "2025-11-04T01:00:17.187812Z",
+    "published": "2023-10-27T15:30:20Z",
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-46604"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/activemq/pull/1098"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/activemq/commit/22442b2385b1000312aec3d19e510131d595a5fc"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/activemq/commit/80089f9f476afab7d976f5fc37c5ab4aa0c2139d"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/activemq/commit/958330df26cf3d5cdb63905dc2c6882e98781d8f"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/activemq/commit/9905e2a5bf9862a049f94ce0a2465b0c7ad52436"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/apache/activemq/commit/d0ccdd31544ada83185554c87c7aa141064020f0"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.openwall.com/lists/oss-security/2023/10/27/5"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-46604"
+      },
+      {
+        "type": "WEB",
+        "url": "https://security.netapp.com/advisory/ntap-20231110-0010"
+      },
+      {
+        "type": "WEB",
+        "url": "https://packetstormsecurity.com/files/175676/Apache-ActiveMQ-Unauthenticated-Remote-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.debian.org/debian-lts-announce/2024/10/msg00027.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00013.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://issues.apache.org/jira/browse/AMQ-9370"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://github.com/apache/activemq"
+      },
+      {
+        "type": "WEB",
+        "url": "https://activemq.apache.org/security-advisories.data/CVE-2023-46604-announcement.txt"
+      },
+      {
+        "type": "WEB",
+        "url": "https://activemq.apache.org/security-advisories.data/CVE-2023-46604"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/175676/Apache-ActiveMQ-Unauthenticated-Remote-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://seclists.org/fulldisclosure/2024/Apr/18"
+      },
+      {
+        "type": "WEB",
+        "url": "http://www.openwall.com/lists/oss-security/2023/10/27/5"
+      }
+    ],
+    "schema_version": "1.9.0",
+    "severity": [
+      {
+        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:H/A:H/E:H",
+        "type": "CVSS_V3"
+      }
+    ],
+    "summary": "Apache ActiveMQ is vulnerable to Remote Code Execution"
+  },
+  "pages": {
+    "https://github.com/apache/activemq": {
+      "text": "GitHub - apache/activemq: Apache ActiveMQ \u00b7 GitHub\n\nRepository navigation\nactivemq\nPublic\nNotificationsYou must be signed in to change notification settings\nFork1.5k (1.5k)\nStar2.5k (2.5k)You must be signed in to star a repository\nAbout\nApache ActiveMQ\nactivemq.apache.org\nTopics\nactivemqamqpamqpsapachebrokerjavajmsmessagingmqttopenwirestomp\nResources\nReadme\nApache-2.0 license\nCode of conduct\nCode of conduct\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n2.5k stars\nWatchers\n195 watching\nForks\n1.5k forks\nReport repository\nmain\nBranchesTags\nGo to file\nCode\nOpen more actions menu\nLatest commit\nHistory\n12,707 Commits\n12,707 Commits\nFolders and files\nNameName\nLast commit message\nLast commit date\n.github\n.github\nactivemq-all\nactivemq-all\nactivemq-amqp\nactivemq-amqp\nactivemq-blueprint\nactivemq-blueprint\nactivemq-broker\nactivemq-broker\nactivemq-cf\nactivemq-cf\nactivemq-client\nactivemq-client\nactivemq-console\nactivemq-console\nactivemq-http\nactivemq-http\nactivemq-jaas-oauth2\nactivemq-jaas-oauth2\nactivemq-jaas\nactivemq-jaas\nactivemq-jdbc-store\nactivemq-jdbc-store\nactivemq-jms-pool\nactivemq-jms-pool\nactivemq-kahadb-store\nactivemq-kahadb-store\nactivemq-karaf-itest\nactivemq-karaf-itest\nactivemq-karaf\nactivemq-karaf\nactivemq-log4j-appender\nactivemq-log4j-appender\nactivemq-mqtt\nactivemq-mqtt\nactivemq-opentelemetry\nactivemq-opentelemetry\nactivemq-openwire-generator\nactivemq-openwire-generator\nactivemq-openwire-legacy\nactivemq-openwire-legacy\nactivemq-osgi\nactivemq-osgi\nactivemq-pool\nactivemq-pool\nactivemq-protobuf-test\nactivemq-protobuf-test\nactivemq-protobuf\nactivemq-protobuf\nactivemq-ra\nactivemq-ra\nactivemq-rar\nactivemq-rar\nactivemq-run\nactivemq-run\nactivemq-runtime-config\nactivemq-runtime-config\nactivemq-shiro\nactivemq-shiro\nactivemq-spring\nactivemq-spring\nactivemq-stomp\nactivemq-stomp\nactivemq-tooling\nactivemq-tooling\nactivemq-unit-tests\nactivemq-unit-tests\nactivemq-web-console\nactivemq-web-console\nactivemq-web-demo\nactivemq-web-demo\nactivemq-web\nactivemq-web\nassembly\nassembly\nbom\nbom\ncommitter-tools\ncommitter-tools\ndocs/img\ndocs/img\netc/css\netc/css\nhelm/activemq\nhelm/activemq\n.asf.yaml\n.asf.yaml\n.gitignore\n.gitignore\n.ratignore\n.ratignore\nAGENTS.md\nAGENTS.md\nJenkinsfile\nJenkinsfile\nKEYS\nKEYS\nLICENSE\nLICENSE\nNOTICE\nNOTICE\nREADME.md\nREADME.md\nSECURITY.md\nSECURITY.md\nTHREAT_MODEL.md\nTHREAT_MODEL.md\ndoap.rdf\ndoap.rdf\npom.xml\npom.xml\nView all files\nRepository files navigation\nWelcome to Apache ActiveMQ\nApache ActiveMQ is a high performance Message Broker licensed under Apache 2.0.\nActiveMQ supports several API and protocols:\nJakarta Messaging 3.1.0, JMS 2.0 and JMS 1.1.\nAMQP\nMQTT\nHTTP/WS\nSTOMP\nActiveMQ also provides advanced features like:\nnetwork of brokers\nscheduling\nand much more!\nGetting Started\nTo help you get started, try the following links:\nGetting Started\nYou need JDK17+ to run Apache ActiveMQ\nAfter having extracted ActiveMQ binary distribution, you can start ActiveMQ with ./bin/activemq console (foreground) or ./bin/activemq start\nDocker images are also available on Docker Hub (https://hub.docker.com/r/apache/activemq)\nBuilding\nYou can build (fast) using Apache Maven: mvn clean install -DskipTests\nYou can build (including all tests) using Apache Maven: mvn clean install\nExamples\nhttps://activemq.apache.org/examples.html\nWe welcome contributions of all kinds, for details of how you can help\nhttps://activemq.apache.org/contributing.html\nPlease refer to the website for details of finding the issue tracker,\nemail lists, wiki or Slack channel at https://activemq.apache.org/\nPlease help us make Apache ActiveMQ better - we appreciate any feedback\nyou may have.\nEnjoy!\nLicensing\nThis software is licensed under the terms you may find in the file\nnamed \"LICENSE\" in this directory.\nThis distribution includes cryptographic software. The country in\nwhich you currently reside may have restrictions on the import,\npossession, use, and/or re-export to another country, of\nencryption software. BEFORE using any encryption software, please\ncheck your country's laws, regulations and policies concerning the\nimport, possession, or use, and re-export of encryption software, to\nsee if this is permitted. See https://www.wassenaar.org/ for more\ninformation.\nThe U.S. Government Department of Commerce, Bureau of Industry and\nSecurity (BIS), has classified this software as Export Commodity\nControl Number (ECCN) 5D002.C.1, which includes information security\nsoftware using or performing cryptographic functions with asymmetric\nalgorithms. The form and manner of this Apache Software Foundation\ndistribution makes it eligible for export under the License Exception\nENC Technology Software Unrestricted (TSU) exception (see the BIS\nExport Administration Regulations, Section 740.13) for both object\ncode and source code.\nThe following provides more details on the included cryptographic\nsoftware:\nActiveMQ supports the use of SSL TCP connections when used with\nwith a JVM supporting the Java Cryptography extensions\nhttps://www.oracle.com/java/technologies/javase/javase-tech-security.html.\nActiveMQ does not include these libraries itself, but is designed to use them.\nAbout\nApache ActiveMQ\nactivemq.apache.org\nTopics\nactivemqamqpamqpsapachebrokerjavajmsmessagingmqttopenwirestomp\nResources\nReadme\nApache-2.0 license\nCode of conduct\nCode of conduct\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n2.5k stars\nWatchers\n195 watching\nForks\n1.5k forks\nReport repository\nReleases\nPackages\nUsed by\nContributors\nLanguages"
+    },
+    "https://github.com/apache/activemq/commit/22442b2385b1000312aec3d19e510131d595a5fc": {
+      "text": "AMQ-9370 - Openwire marshaller should validate Throwable class type \u00b7 apache/activemq@22442b2 \u00b7 GitHub\n\nRepository navigation\nCommit 22442b2\nBrowse filesBrowse the repository at this point in the historyBrowse files\ncshannon\ncommitted\nAMQ-9370 - Openwire marshaller should validate Throwable class type\n(cherry picked from commit 3eaf310)\n(cherry picked from commit d0ccdd3)\n1 parent e7606d7 commit 22442b2\nCopy full SHA for 22442b2\n18 files changed\n+405Lines changed: 405 additions & 0 deletions\nFile tree\nExpand file treeCollapse file tree\nOpen diff view settings\nFilter options\nactivemq-client\npom.xml\nsrc\nmain/java/org/apache/activemq/openwire\nOpenWireUtil.java\nv10\nBaseDataStreamMarshaller.java\nv11\nBaseDataStreamMarshaller.java\nv12\nBaseDataStreamMarshaller.java\nv1\nBaseDataStreamMarshaller.java\nv9\nBaseDataStreamMarshaller.java\ntest/java/org/apache/activemq/openwire\nOpenWireValidationTest.java\nactivemq-openwire-legacy\npom.xml\nsrc\nmain/java/org/apache/activemq/openwire\nv2\nBaseDataStreamMarshaller.java\nv3\nBaseDataStreamMarshaller.java\nv4\nBaseDataStreamMarshaller.java\nv5\nBaseDataStreamMarshaller.java\nv6\nBaseDataStreamMarshaller.java\nv7\nBaseDataStreamMarshaller.java\nv8\nBaseDataStreamMarshaller.java\ntest/java/org/apache/activemq/openwire\nOpenWireLegacyValidationTest.java\npom.xml\nExpand file treeCollapse file tree\nOpen diff view settings\nCollapse file\n\u200eactivemq-client/pom.xml\u200e\nCopy file name to clipboardExpand all lines: activemq-client/pom.xml\n+11Lines changed: 11 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -268,6 +268,17 @@\n268268\n</execution>\n269269\n</executions>\n270270\n</plugin>\n271+\n<!-- generate the attached tests jar -->\n272+\n<plugin>\n273+\n<artifactId>maven-jar-plugin</artifactId>\n274+\n<executions>\n275+\n<execution>\n276+\n<goals>\n277+\n<goal>test-jar</goal>\n278+\n</goals>\n279+\n</execution>\n280+\n</executions>\n281+\n</plugin>\n271282\n</plugins>\n272283\n<pluginManagement>\n273284\n<plugins>\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/OpenWireUtil.java\u200e\nCopy file name to clipboard\n+32Lines changed: 32 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -0,0 +1,32 @@\n1+\n/**\n2+\n* Licensed to the Apache Software Foundation (ASF) under one or more\n3+\n* contributor license agreements. See the NOTICE file distributed with\n4+\n* this work for additional information regarding copyright ownership.\n5+\n* The ASF licenses this file to You under the Apache License, Version 2.0\n6+\n* (the \"License\"); you may not use this file except in compliance with\n7+\n* the License. You may obtain a copy of the License at\n8+\n*\n9+\n* http://www.apache.org/licenses/LICENSE-2.0\n10+\n*\n11+\n* Unless required by applicable law or agreed to in writing, software\n12+\n* distributed under the License is distributed on an \"AS IS\" BASIS,\n13+\n* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n14+\n* See the License for the specific language governing permissions and\n15+\n* limitations under the License.\n16+\n*/\n17+\npackage org.apache.activemq.openwire;\n18+\n19+\npublic class OpenWireUtil {\n20+\n21+\n/**\n22+\n* Verify that the provided class extends {@link Throwable} and throw an\n23+\n* {@link IllegalArgumentException} if it does not.\n24+\n*\n25+\n* @param clazz\n26+\n*/\n27+\npublic static void validateIsThrowable(Class<?> clazz) {\n28+\nif (!Throwable.class.isAssignableFrom(clazz)) {\n29+\nthrow new IllegalArgumentException(\"Class \" + clazz + \" is not assignable to Throwable\");\n30+\n}\n31+\n}\n32+\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -25,6 +25,7 @@\n2525\nimport org.apache.activemq.openwire.BooleanStream;\n2626\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2727\nimport org.apache.activemq.openwire.OpenWireFormat;\n28+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2829\nimport org.apache.activemq.util.ByteSequence;\n2930\n3031\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -229,8 +230,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n229230\nprivate Throwable createThrowable(String className, String message) {\n230231\ntry {\n231232\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n233+\nOpenWireUtil.validateIsThrowable(clazz);\n232234\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n233235\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n236+\n} catch (IllegalArgumentException e) {\n237+\nreturn e;\n234238\n} catch (Throwable e) {\n235239\nreturn new Throwable(className + \": \" + message);\n236240\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,7 @@\n2424\nimport org.apache.activemq.openwire.BooleanStream;\n2525\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2626\nimport org.apache.activemq.openwire.OpenWireFormat;\n27+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2728\nimport org.apache.activemq.util.ByteSequence;\n2829\n2930\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -228,8 +229,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n228229\nprivate Throwable createThrowable(String className, String message) {\n229230\ntry {\n230231\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n232+\nOpenWireUtil.validateIsThrowable(clazz);\n231233\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n232234\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n235+\n} catch (IllegalArgumentException e) {\n236+\nreturn e;\n233237\n} catch (Throwable e) {\n234238\nreturn new Throwable(className + \": \" + message);\n235239\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,7 @@\n2424\nimport org.apache.activemq.openwire.BooleanStream;\n2525\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2626\nimport org.apache.activemq.openwire.OpenWireFormat;\n27+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2728\nimport org.apache.activemq.util.ByteSequence;\n2829\n2930\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -227,8 +228,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n227228\nprivate Throwable createThrowable(String className, String message) {\n228229\ntry {\n229230\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n231+\nOpenWireUtil.validateIsThrowable(clazz);\n230232\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n231233\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n234+\n} catch (IllegalArgumentException e) {\n235+\nreturn e;\n232236\n} catch (Throwable e) {\n233237\nreturn new Throwable(className + \": \" + message);\n234238\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line "
+    },
+    "https://github.com/apache/activemq/commit/80089f9f476afab7d976f5fc37c5ab4aa0c2139d": {
+      "text": "Merge pull request #1098 from cshannon/openwire-throwable-fix \u00b7 apache/activemq@80089f9 \u00b7 GitHub\n\nRepository navigation\nCommit 80089f9\nBrowse filesBrowse the repository at this point in the historyBrowse files\ncshannon\nauthored\nMerge pull request #1098 from cshannon/openwire-throwable-fix\nAMQ-9370 - Openwire marshaller should validate Throwable class type\n2 parents b4ace58 + 3eaf310 commit 80089f9\nCopy full SHA for 80089f9\n18 files changed\n+405Lines changed: 405 additions & 0 deletions\nFile tree\nExpand file treeCollapse file tree\nOpen diff view settings\nFilter options\nactivemq-client\npom.xml\nsrc\nmain/java/org/apache/activemq/openwire\nOpenWireUtil.java\nv10\nBaseDataStreamMarshaller.java\nv11\nBaseDataStreamMarshaller.java\nv12\nBaseDataStreamMarshaller.java\nv1\nBaseDataStreamMarshaller.java\nv9\nBaseDataStreamMarshaller.java\ntest/java/org/apache/activemq/openwire\nOpenWireValidationTest.java\nactivemq-openwire-legacy\npom.xml\nsrc\nmain/java/org/apache/activemq/openwire\nv2\nBaseDataStreamMarshaller.java\nv3\nBaseDataStreamMarshaller.java\nv4\nBaseDataStreamMarshaller.java\nv5\nBaseDataStreamMarshaller.java\nv6\nBaseDataStreamMarshaller.java\nv7\nBaseDataStreamMarshaller.java\nv8\nBaseDataStreamMarshaller.java\ntest/java/org/apache/activemq/openwire\nOpenWireLegacyValidationTest.java\npom.xml\nExpand file treeCollapse file tree\nOpen diff view settings\nCollapse file\n\u200eactivemq-client/pom.xml\u200e\nCopy file name to clipboardExpand all lines: activemq-client/pom.xml\n+11Lines changed: 11 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -268,6 +268,17 @@\n268268\n</execution>\n269269\n</executions>\n270270\n</plugin>\n271+\n<!-- generate the attached tests jar -->\n272+\n<plugin>\n273+\n<artifactId>maven-jar-plugin</artifactId>\n274+\n<executions>\n275+\n<execution>\n276+\n<goals>\n277+\n<goal>test-jar</goal>\n278+\n</goals>\n279+\n</execution>\n280+\n</executions>\n281+\n</plugin>\n271282\n</plugins>\n272283\n<pluginManagement>\n273284\n<plugins>\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/OpenWireUtil.java\u200e\nCopy file name to clipboard\n+32Lines changed: 32 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -0,0 +1,32 @@\n1+\n/**\n2+\n* Licensed to the Apache Software Foundation (ASF) under one or more\n3+\n* contributor license agreements. See the NOTICE file distributed with\n4+\n* this work for additional information regarding copyright ownership.\n5+\n* The ASF licenses this file to You under the Apache License, Version 2.0\n6+\n* (the \"License\"); you may not use this file except in compliance with\n7+\n* the License. You may obtain a copy of the License at\n8+\n*\n9+\n* http://www.apache.org/licenses/LICENSE-2.0\n10+\n*\n11+\n* Unless required by applicable law or agreed to in writing, software\n12+\n* distributed under the License is distributed on an \"AS IS\" BASIS,\n13+\n* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n14+\n* See the License for the specific language governing permissions and\n15+\n* limitations under the License.\n16+\n*/\n17+\npackage org.apache.activemq.openwire;\n18+\n19+\npublic class OpenWireUtil {\n20+\n21+\n/**\n22+\n* Verify that the provided class extends {@link Throwable} and throw an\n23+\n* {@link IllegalArgumentException} if it does not.\n24+\n*\n25+\n* @param clazz\n26+\n*/\n27+\npublic static void validateIsThrowable(Class<?> clazz) {\n28+\nif (!Throwable.class.isAssignableFrom(clazz)) {\n29+\nthrow new IllegalArgumentException(\"Class \" + clazz + \" is not assignable to Throwable\");\n30+\n}\n31+\n}\n32+\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -25,6 +25,7 @@\n2525\nimport org.apache.activemq.openwire.BooleanStream;\n2626\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2727\nimport org.apache.activemq.openwire.OpenWireFormat;\n28+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2829\nimport org.apache.activemq.util.ByteSequence;\n2930\n3031\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -229,8 +230,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n229230\nprivate Throwable createThrowable(String className, String message) {\n230231\ntry {\n231232\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n233+\nOpenWireUtil.validateIsThrowable(clazz);\n232234\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n233235\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n236+\n} catch (IllegalArgumentException e) {\n237+\nreturn e;\n234238\n} catch (Throwable e) {\n235239\nreturn new Throwable(className + \": \" + message);\n236240\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,7 @@\n2424\nimport org.apache.activemq.openwire.BooleanStream;\n2525\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2626\nimport org.apache.activemq.openwire.OpenWireFormat;\n27+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2728\nimport org.apache.activemq.util.ByteSequence;\n2829\n2930\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -228,8 +229,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n228229\nprivate Throwable createThrowable(String className, String message) {\n229230\ntry {\n230231\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n232+\nOpenWireUtil.validateIsThrowable(clazz);\n231233\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n232234\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n235+\n} catch (IllegalArgumentException e) {\n236+\nreturn e;\n233237\n} catch (Throwable e) {\n234238\nreturn new Throwable(className + \": \" + message);\n235239\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,7 @@\n2424\nimport org.apache.activemq.openwire.BooleanStream;\n2525\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2626\nimport org.apache.activemq.openwire.OpenWireFormat;\n27+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2728\nimport org.apache.activemq.util.ByteSequence;\n2829\n2930\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -227,8 +228,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n227228\nprivate Throwable createThrowable(String className, String message) {\n228229\ntry {\n229230\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n231+\nOpenWireUtil.validateIsThrowable(clazz);\n230232\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n231233\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n234+\n} catch (IllegalArgumentException e) {\n235+\nreturn e;\n232236\n} catch (Throwable e) {\n233237\nreturn new Throwable(className + \": \" + message);\n234238\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line number"
+    },
+    "https://github.com/apache/activemq/commit/958330df26cf3d5cdb63905dc2c6882e98781d8f": {
+      "text": "AMQ-9370 - Openwire marshaller should validate Throwable class type \u00b7 apache/activemq@958330d \u00b7 GitHub\n\nRepository navigation\nCommit 958330d\nBrowse filesBrowse the repository at this point in the historyBrowse files\ncshannon\ncommitted\nAMQ-9370 - Openwire marshaller should validate Throwable class type\n(cherry picked from commit 3eaf310)\n1 parent 7c2cb01 commit 958330d\nCopy full SHA for 958330d\n18 files changed\n+405Lines changed: 405 additions & 0 deletions\nFile tree\nExpand file treeCollapse file tree\nOpen diff view settings\nFilter options\nactivemq-client\npom.xml\nsrc\nmain/java/org/apache/activemq/openwire\nOpenWireUtil.java\nv10\nBaseDataStreamMarshaller.java\nv11\nBaseDataStreamMarshaller.java\nv12\nBaseDataStreamMarshaller.java\nv1\nBaseDataStreamMarshaller.java\nv9\nBaseDataStreamMarshaller.java\ntest/java/org/apache/activemq/openwire\nOpenWireValidationTest.java\nactivemq-openwire-legacy\npom.xml\nsrc\nmain/java/org/apache/activemq/openwire\nv2\nBaseDataStreamMarshaller.java\nv3\nBaseDataStreamMarshaller.java\nv4\nBaseDataStreamMarshaller.java\nv5\nBaseDataStreamMarshaller.java\nv6\nBaseDataStreamMarshaller.java\nv7\nBaseDataStreamMarshaller.java\nv8\nBaseDataStreamMarshaller.java\ntest/java/org/apache/activemq/openwire\nOpenWireLegacyValidationTest.java\npom.xml\nExpand file treeCollapse file tree\nOpen diff view settings\nCollapse file\n\u200eactivemq-client/pom.xml\u200e\nCopy file name to clipboardExpand all lines: activemq-client/pom.xml\n+11Lines changed: 11 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -268,6 +268,17 @@\n268268\n</execution>\n269269\n</executions>\n270270\n</plugin>\n271+\n<!-- generate the attached tests jar -->\n272+\n<plugin>\n273+\n<artifactId>maven-jar-plugin</artifactId>\n274+\n<executions>\n275+\n<execution>\n276+\n<goals>\n277+\n<goal>test-jar</goal>\n278+\n</goals>\n279+\n</execution>\n280+\n</executions>\n281+\n</plugin>\n271282\n</plugins>\n272283\n<pluginManagement>\n273284\n<plugins>\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/OpenWireUtil.java\u200e\nCopy file name to clipboard\n+32Lines changed: 32 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -0,0 +1,32 @@\n1+\n/**\n2+\n* Licensed to the Apache Software Foundation (ASF) under one or more\n3+\n* contributor license agreements. See the NOTICE file distributed with\n4+\n* this work for additional information regarding copyright ownership.\n5+\n* The ASF licenses this file to You under the Apache License, Version 2.0\n6+\n* (the \"License\"); you may not use this file except in compliance with\n7+\n* the License. You may obtain a copy of the License at\n8+\n*\n9+\n* http://www.apache.org/licenses/LICENSE-2.0\n10+\n*\n11+\n* Unless required by applicable law or agreed to in writing, software\n12+\n* distributed under the License is distributed on an \"AS IS\" BASIS,\n13+\n* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n14+\n* See the License for the specific language governing permissions and\n15+\n* limitations under the License.\n16+\n*/\n17+\npackage org.apache.activemq.openwire;\n18+\n19+\npublic class OpenWireUtil {\n20+\n21+\n/**\n22+\n* Verify that the provided class extends {@link Throwable} and throw an\n23+\n* {@link IllegalArgumentException} if it does not.\n24+\n*\n25+\n* @param clazz\n26+\n*/\n27+\npublic static void validateIsThrowable(Class<?> clazz) {\n28+\nif (!Throwable.class.isAssignableFrom(clazz)) {\n29+\nthrow new IllegalArgumentException(\"Class \" + clazz + \" is not assignable to Throwable\");\n30+\n}\n31+\n}\n32+\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -25,6 +25,7 @@\n2525\nimport org.apache.activemq.openwire.BooleanStream;\n2626\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2727\nimport org.apache.activemq.openwire.OpenWireFormat;\n28+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2829\nimport org.apache.activemq.util.ByteSequence;\n2930\n3031\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -229,8 +230,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n229230\nprivate Throwable createThrowable(String className, String message) {\n230231\ntry {\n231232\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n233+\nOpenWireUtil.validateIsThrowable(clazz);\n232234\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n233235\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n236+\n} catch (IllegalArgumentException e) {\n237+\nreturn e;\n234238\n} catch (Throwable e) {\n235239\nreturn new Throwable(className + \": \" + message);\n236240\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,7 @@\n2424\nimport org.apache.activemq.openwire.BooleanStream;\n2525\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2626\nimport org.apache.activemq.openwire.OpenWireFormat;\n27+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2728\nimport org.apache.activemq.util.ByteSequence;\n2829\n2930\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -228,8 +229,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n228229\nprivate Throwable createThrowable(String className, String message) {\n229230\ntry {\n230231\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n232+\nOpenWireUtil.validateIsThrowable(clazz);\n231233\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n232234\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n235+\n} catch (IllegalArgumentException e) {\n236+\nreturn e;\n233237\n} catch (Throwable e) {\n234238\nreturn new Throwable(className + \": \" + message);\n235239\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,7 @@\n2424\nimport org.apache.activemq.openwire.BooleanStream;\n2525\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2626\nimport org.apache.activemq.openwire.OpenWireFormat;\n27+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2728\nimport org.apache.activemq.util.ByteSequence;\n2829\n2930\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -227,8 +228,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n227228\nprivate Throwable createThrowable(String className, String message) {\n228229\ntry {\n229230\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n231+\nOpenWireUtil.validateIsThrowable(clazz);\n230232\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n231233\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n234+\n} catch (IllegalArgumentException e) {\n235+\nreturn e;\n232236\n} catch (Throwable e) {\n233237\nreturn new Throwable(className + \": \" + message);\n234238\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,"
+    },
+    "https://github.com/apache/activemq/commit/9905e2a5bf9862a049f94ce0a2465b0c7ad52436": {
+      "text": "AMQ-9370 - Openwire marshaller should validate Throwable class type \u00b7 apache/activemq@9905e2a \u00b7 GitHub\n\nRepository navigation\nCommit 9905e2a\nBrowse filesBrowse the repository at this point in the historyBrowse files\ncshannon\nauthored and\njbonofre\ncommitted\nAMQ-9370 - Openwire marshaller should validate Throwable class type\n(cherry picked from commit 3eaf310)\n(cherry picked from commit d0ccdd3)\n1 parent 25b2055 commit 9905e2a\nCopy full SHA for 9905e2a\n18 files changed\n+405Lines changed: 405 additions & 0 deletions\nFile tree\nExpand file treeCollapse file tree\nOpen diff view settings\nFilter options\nactivemq-client\npom.xml\nsrc\nmain/java/org/apache/activemq/openwire\nOpenWireUtil.java\nv10\nBaseDataStreamMarshaller.java\nv11\nBaseDataStreamMarshaller.java\nv12\nBaseDataStreamMarshaller.java\nv1\nBaseDataStreamMarshaller.java\nv9\nBaseDataStreamMarshaller.java\ntest/java/org/apache/activemq/openwire\nOpenWireValidationTest.java\nactivemq-openwire-legacy\npom.xml\nsrc\nmain/java/org/apache/activemq/openwire\nv2\nBaseDataStreamMarshaller.java\nv3\nBaseDataStreamMarshaller.java\nv4\nBaseDataStreamMarshaller.java\nv5\nBaseDataStreamMarshaller.java\nv6\nBaseDataStreamMarshaller.java\nv7\nBaseDataStreamMarshaller.java\nv8\nBaseDataStreamMarshaller.java\ntest/java/org/apache/activemq/openwire\nOpenWireLegacyValidationTest.java\npom.xml\nExpand file treeCollapse file tree\nOpen diff view settings\nCollapse file\n\u200eactivemq-client/pom.xml\u200e\nCopy file name to clipboardExpand all lines: activemq-client/pom.xml\n+11Lines changed: 11 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -261,6 +261,17 @@\n261261\n</execution>\n262262\n</executions>\n263263\n</plugin>\n264+\n<!-- generate the attached tests jar -->\n265+\n<plugin>\n266+\n<artifactId>maven-jar-plugin</artifactId>\n267+\n<executions>\n268+\n<execution>\n269+\n<goals>\n270+\n<goal>test-jar</goal>\n271+\n</goals>\n272+\n</execution>\n273+\n</executions>\n274+\n</plugin>\n264275\n</plugins>\n265276\n<pluginManagement>\n266277\n<plugins>\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/OpenWireUtil.java\u200e\nCopy file name to clipboard\n+32Lines changed: 32 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -0,0 +1,32 @@\n1+\n/**\n2+\n* Licensed to the Apache Software Foundation (ASF) under one or more\n3+\n* contributor license agreements. See the NOTICE file distributed with\n4+\n* this work for additional information regarding copyright ownership.\n5+\n* The ASF licenses this file to You under the Apache License, Version 2.0\n6+\n* (the \"License\"); you may not use this file except in compliance with\n7+\n* the License. You may obtain a copy of the License at\n8+\n*\n9+\n* http://www.apache.org/licenses/LICENSE-2.0\n10+\n*\n11+\n* Unless required by applicable law or agreed to in writing, software\n12+\n* distributed under the License is distributed on an \"AS IS\" BASIS,\n13+\n* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n14+\n* See the License for the specific language governing permissions and\n15+\n* limitations under the License.\n16+\n*/\n17+\npackage org.apache.activemq.openwire;\n18+\n19+\npublic class OpenWireUtil {\n20+\n21+\n/**\n22+\n* Verify that the provided class extends {@link Throwable} and throw an\n23+\n* {@link IllegalArgumentException} if it does not.\n24+\n*\n25+\n* @param clazz\n26+\n*/\n27+\npublic static void validateIsThrowable(Class<?> clazz) {\n28+\nif (!Throwable.class.isAssignableFrom(clazz)) {\n29+\nthrow new IllegalArgumentException(\"Class \" + clazz + \" is not assignable to Throwable\");\n30+\n}\n31+\n}\n32+\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -25,6 +25,7 @@\n2525\nimport org.apache.activemq.openwire.BooleanStream;\n2626\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2727\nimport org.apache.activemq.openwire.OpenWireFormat;\n28+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2829\nimport org.apache.activemq.util.ByteSequence;\n2930\n3031\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -229,8 +230,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n229230\nprivate Throwable createThrowable(String className, String message) {\n230231\ntry {\n231232\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n233+\nOpenWireUtil.validateIsThrowable(clazz);\n232234\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n233235\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n236+\n} catch (IllegalArgumentException e) {\n237+\nreturn e;\n234238\n} catch (Throwable e) {\n235239\nreturn new Throwable(className + \": \" + message);\n236240\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,7 @@\n2424\nimport org.apache.activemq.openwire.BooleanStream;\n2525\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2626\nimport org.apache.activemq.openwire.OpenWireFormat;\n27+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2728\nimport org.apache.activemq.util.ByteSequence;\n2829\n2930\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -228,8 +229,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n228229\nprivate Throwable createThrowable(String className, String message) {\n229230\ntry {\n230231\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n232+\nOpenWireUtil.validateIsThrowable(clazz);\n231233\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n232234\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n235+\n} catch (IllegalArgumentException e) {\n236+\nreturn e;\n233237\n} catch (Throwable e) {\n234238\nreturn new Throwable(className + \": \" + message);\n235239\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,7 @@\n2424\nimport org.apache.activemq.openwire.BooleanStream;\n2525\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2626\nimport org.apache.activemq.openwire.OpenWireFormat;\n27+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2728\nimport org.apache.activemq.util.ByteSequence;\n2829\n2930\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -227,8 +228,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n227228\nprivate Throwable createThrowable(String className, String message) {\n228229\ntry {\n229230\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n231+\nOpenWireUtil.validateIsThrowable(clazz);\n230232\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n231233\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n234+\n} catch (IllegalArgumentException e) {\n235+\nreturn e;\n232236\n} catch (Throwable e) {\n233237\nreturn new Throwable(className + \": \" + message);\n234238\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file"
+    },
+    "https://github.com/apache/activemq/commit/d0ccdd31544ada83185554c87c7aa141064020f0": {
+      "text": "AMQ-9370 - Openwire marshaller should validate Throwable class type \u00b7 apache/activemq@d0ccdd3 \u00b7 GitHub\n\nRepository navigation\nCommit d0ccdd3\nBrowse filesBrowse the repository at this point in the historyBrowse files\ncshannon\ncommitted\nAMQ-9370 - Openwire marshaller should validate Throwable class type\n(cherry picked from commit 3eaf310)\n1 parent fab06fa commit d0ccdd3\nCopy full SHA for d0ccdd3\n18 files changed\n+405Lines changed: 405 additions & 0 deletions\nFile tree\nExpand file treeCollapse file tree\nOpen diff view settings\nFilter options\nactivemq-client\npom.xml\nsrc\nmain/java/org/apache/activemq/openwire\nOpenWireUtil.java\nv10\nBaseDataStreamMarshaller.java\nv11\nBaseDataStreamMarshaller.java\nv12\nBaseDataStreamMarshaller.java\nv1\nBaseDataStreamMarshaller.java\nv9\nBaseDataStreamMarshaller.java\ntest/java/org/apache/activemq/openwire\nOpenWireValidationTest.java\nactivemq-openwire-legacy\npom.xml\nsrc\nmain/java/org/apache/activemq/openwire\nv2\nBaseDataStreamMarshaller.java\nv3\nBaseDataStreamMarshaller.java\nv4\nBaseDataStreamMarshaller.java\nv5\nBaseDataStreamMarshaller.java\nv6\nBaseDataStreamMarshaller.java\nv7\nBaseDataStreamMarshaller.java\nv8\nBaseDataStreamMarshaller.java\ntest/java/org/apache/activemq/openwire\nOpenWireLegacyValidationTest.java\npom.xml\nExpand file treeCollapse file tree\nOpen diff view settings\nCollapse file\n\u200eactivemq-client/pom.xml\u200e\nCopy file name to clipboardExpand all lines: activemq-client/pom.xml\n+11Lines changed: 11 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -273,6 +273,17 @@\n273273\n</execution>\n274274\n</executions>\n275275\n</plugin>\n276+\n<!-- generate the attached tests jar -->\n277+\n<plugin>\n278+\n<artifactId>maven-jar-plugin</artifactId>\n279+\n<executions>\n280+\n<execution>\n281+\n<goals>\n282+\n<goal>test-jar</goal>\n283+\n</goals>\n284+\n</execution>\n285+\n</executions>\n286+\n</plugin>\n276287\n</plugins>\n277288\n<pluginManagement>\n278289\n<plugins>\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/OpenWireUtil.java\u200e\nCopy file name to clipboard\n+32Lines changed: 32 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -0,0 +1,32 @@\n1+\n/**\n2+\n* Licensed to the Apache Software Foundation (ASF) under one or more\n3+\n* contributor license agreements. See the NOTICE file distributed with\n4+\n* this work for additional information regarding copyright ownership.\n5+\n* The ASF licenses this file to You under the Apache License, Version 2.0\n6+\n* (the \"License\"); you may not use this file except in compliance with\n7+\n* the License. You may obtain a copy of the License at\n8+\n*\n9+\n* http://www.apache.org/licenses/LICENSE-2.0\n10+\n*\n11+\n* Unless required by applicable law or agreed to in writing, software\n12+\n* distributed under the License is distributed on an \"AS IS\" BASIS,\n13+\n* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n14+\n* See the License for the specific language governing permissions and\n15+\n* limitations under the License.\n16+\n*/\n17+\npackage org.apache.activemq.openwire;\n18+\n19+\npublic class OpenWireUtil {\n20+\n21+\n/**\n22+\n* Verify that the provided class extends {@link Throwable} and throw an\n23+\n* {@link IllegalArgumentException} if it does not.\n24+\n*\n25+\n* @param clazz\n26+\n*/\n27+\npublic static void validateIsThrowable(Class<?> clazz) {\n28+\nif (!Throwable.class.isAssignableFrom(clazz)) {\n29+\nthrow new IllegalArgumentException(\"Class \" + clazz + \" is not assignable to Throwable\");\n30+\n}\n31+\n}\n32+\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -25,6 +25,7 @@\n2525\nimport org.apache.activemq.openwire.BooleanStream;\n2626\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2727\nimport org.apache.activemq.openwire.OpenWireFormat;\n28+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2829\nimport org.apache.activemq.util.ByteSequence;\n2930\n3031\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -229,8 +230,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n229230\nprivate Throwable createThrowable(String className, String message) {\n230231\ntry {\n231232\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n233+\nOpenWireUtil.validateIsThrowable(clazz);\n232234\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n233235\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n236+\n} catch (IllegalArgumentException e) {\n237+\nreturn e;\n234238\n} catch (Throwable e) {\n235239\nreturn new Throwable(className + \": \" + message);\n236240\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,7 @@\n2424\nimport org.apache.activemq.openwire.BooleanStream;\n2525\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2626\nimport org.apache.activemq.openwire.OpenWireFormat;\n27+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2728\nimport org.apache.activemq.util.ByteSequence;\n2829\n2930\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -228,8 +229,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n228229\nprivate Throwable createThrowable(String className, String message) {\n229230\ntry {\n230231\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n232+\nOpenWireUtil.validateIsThrowable(clazz);\n231233\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n232234\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n235+\n} catch (IllegalArgumentException e) {\n236+\nreturn e;\n233237\n} catch (Throwable e) {\n234238\nreturn new Throwable(className + \": \" + message);\n235239\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,7 @@\n2424\nimport org.apache.activemq.openwire.BooleanStream;\n2525\nimport org.apache.activemq.openwire.DataStreamMarshaller;\n2626\nimport org.apache.activemq.openwire.OpenWireFormat;\n27+\nimport org.apache.activemq.openwire.OpenWireUtil;\n2728\nimport org.apache.activemq.util.ByteSequence;\n2829\n2930\npublic abstract class BaseDataStreamMarshaller implements DataStreamMarshaller {\n@@ -227,8 +228,11 @@ protected Throwable tightUnmarsalThrowable(OpenWireFormat wireFormat, DataInput\n227228\nprivate Throwable createThrowable(String className, String message) {\n228229\ntry {\n229230\nClass clazz = Class.forName(className, false, BaseDataStreamMarshaller.class.getClassLoader());\n231+\nOpenWireUtil.validateIsThrowable(clazz);\n230232\nConstructor constructor = clazz.getConstructor(new Class[] {String.class});\n231233\nreturn (Throwable)constructor.newInstance(new Object[] {message});\n234+\n} catch (IllegalArgumentException e) {\n235+\nreturn e;\n232236\n} catch (Throwable e) {\n233237\nreturn new Throwable(className + \": \" + message);\n234238\n}\nCollapse file\n\u200eactivemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java\u200e\nCopy file name to clipboardExpand all lines: activemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java\n+4Lines changed: 4 additions & 0 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -24,6 +24,"
+    }
+  },
+  "recorded_at": "2026-12-12"
+}

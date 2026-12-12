@@ -98,6 +98,11 @@ class OsvAffected(_Model):
     severity: list[OsvSeverity] = Field(default_factory=list)
 
 
+class OsvReference(_Model):
+    type: str = ""  # ADVISORY, ARTICLE, EVIDENCE (exploit or proof of concept), FIX, ...
+    url: str = ""
+
+
 class OsvRecord(_Model):
     id: str
     modified: str | None = None
@@ -108,6 +113,7 @@ class OsvRecord(_Model):
     details: str | None = None
     severity: list[OsvSeverity] = Field(default_factory=list)
     affected: list[OsvAffected] = Field(default_factory=list)
+    references: list[OsvReference] = Field(default_factory=list)
 
 
 # --- Result -------------------------------------------------------------------------------
@@ -177,6 +183,30 @@ class OsvClient:
             failed_components=tuple(failed),
             withdrawn_skipped=withdrawn,
         )
+
+    async def get_record(self, vuln_id: str) -> OsvRecord:
+        """One advisory record (with its references), from the cache when possible.
+
+        Used by the research agent; the scan has normally cached the record already.
+        Raises SourceError when the record cannot be fetched and nothing is cached.
+        """
+        if not _valid_id(vuln_id):
+            raise SourceError(f"OSV: not an advisory id: {printable(vuln_id, 64)}")
+        fresh = self._cache.get(CACHE_VULN, vuln_id)
+        if fresh is not None and (record := _parse_record(fresh.value, vuln_id)) is not None:
+            return record
+        try:
+            raw = await self._http.get_json(f"{self._base}/vulns/{vuln_id}")
+        except SourceError:
+            stale = self._cache.get(CACHE_VULN, vuln_id, allow_stale=True)
+            if stale is not None and (old := _parse_record(stale.value, vuln_id)) is not None:
+                return old
+            raise
+        parsed = _parse_record(raw, vuln_id)
+        if parsed is None:
+            raise SourceError(f"OSV record {vuln_id}: unexpected response shape")
+        self._cache.set(CACHE_VULN, vuln_id, raw)
+        return parsed
 
     # -- querybatch --
 

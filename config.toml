@@ -38,3 +38,23 @@ ttl_hours = 24
 
 [input]
 max_file_mb = 50
+
+[agent]
+# Settings for --agent, the optional exploit-evidence research agent.
+# Tool calls allowed per finding (--agent-max-steps overrides it). Hitting the limit
+# gives "unknown".
+max_steps = 8
+# Wall-clock limit per finding, in seconds. Hitting it gives "unknown".
+timeout_seconds = 60
+# Findings researched at the same time.
+concurrency = 3
+# Extra domains fetch_reference may read, on top of the built-in allowlist
+# (github.com, exploit-db.com, nvd.nist.gov, cisa.gov). Subdomains are included.
+# Example: vendor_domains = ["security.example.com"]
+vendor_domains = []
+# Fetched reference text is cut to this many characters before the model sees it.
+max_reference_chars = 4000
+# Reference pages larger than this (in KB) are refused.
+max_reference_kb = 2048
+# vulnprio eval-agent fails when precision for "exploit found" falls below this.
+eval_min_precision = 0.8

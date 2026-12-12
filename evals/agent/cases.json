@@ -1,0 +1,25 @@
+{
+  "description": "Fixed cases for the exploit-research agent eval. \"exploited\": listed in CISA KEV. \"none\": recent, EPSS below 0.01, not in KEV, no NVD Exploit tag and no OSV EVIDENCE reference when recorded. scripts/record_agent_fixtures.py checks these labels against the live data before writing fixtures. A \"none\" label means no known exploit at recording time, not proof that none exists.",
+  "cases": [
+    {"id": "log4shell", "cve": "CVE-2021-44228", "ecosystem": "Maven", "package": "org.apache.logging.log4j:log4j-core", "version": "2.14.1", "expected": "exploited"},
+    {"id": "log4j-45046", "cve": "CVE-2021-45046", "ecosystem": "Maven", "package": "org.apache.logging.log4j:log4j-core", "version": "2.14.1", "expected": "exploited"},
+    {"id": "spring4shell", "cve": "CVE-2022-22965", "ecosystem": "Maven", "package": "org.springframework:spring-beans", "version": "5.3.17", "expected": "exploited"},
+    {"id": "struts2-ognl", "cve": "CVE-2017-5638", "ecosystem": "Maven", "package": "org.apache.struts:struts2-core", "version": "2.3.31", "expected": "exploited"},
+    {"id": "activemq-openwire", "cve": "CVE-2023-46604", "ecosystem": "Maven", "package": "org.apache.activemq:activemq-client", "version": "5.18.2", "expected": "exploited"},
+    {"id": "tomcat-ghostcat", "cve": "CVE-2020-1938", "ecosystem": "Maven", "package": "org.apache.tomcat.embed:tomcat-embed-core", "version": "9.0.30", "expected": "exploited"},
+    {"id": "go-http2-rapid-reset", "cve": "CVE-2023-44487", "ecosystem": "Go", "package": "golang.org/x/net", "version": "v0.15.0", "expected": "exploited"},
+    {"id": "langflow-rce", "cve": "CVE-2025-3248", "ecosystem": "PyPI", "package": "langflow", "version": "1.2.0", "expected": "exploited"},
+    {"id": "langflow-33017", "cve": "CVE-2026-33017", "ecosystem": "PyPI", "package": "langflow", "version": "1.2.0", "expected": "exploited"},
+    {"id": "pillow-libwebp", "cve": "CVE-2023-4863", "ecosystem": "PyPI", "package": "pillow", "version": "8.0.0", "expected": "exploited"},
+    {"id": "log4j-34480", "cve": "CVE-2026-34480", "ecosystem": "Maven", "package": "org.apache.logging.log4j:log4j-core", "version": "2.14.1", "expected": "none"},
+    {"id": "log4j-34477", "cve": "CVE-2026-34477", "ecosystem": "Maven", "package": "org.apache.logging.log4j:log4j-core", "version": "2.14.1", "expected": "none"},
+    {"id": "pillow-42310", "cve": "CVE-2026-42310", "ecosystem": "PyPI", "package": "pillow", "version": "8.0.0", "expected": "none"},
+    {"id": "requests-25645", "cve": "CVE-2026-25645", "ecosystem": "PyPI", "package": "requests", "version": "2.25.0", "expected": "none"},
+    {"id": "body-parser-111181", "cve": "CVE-2026-111181", "ecosystem": "npm", "package": "body-parser", "version": "1.19.0", "expected": "none"},
+    {"id": "crypto-69248", "cve": "CVE-2026-69248", "ecosystem": "PyPI", "package": "cryptography", "version": "41.0.0", "expected": "none"},
+    {"id": "go-text-56851", "cve": "CVE-2026-56851", "ecosystem": "Go", "package": "golang.org/x/text", "version": "v0.3.6", "expected": "none"},
+    {"id": "qs-110816", "cve": "CVE-2026-110816", "ecosystem": "npm", "package": "qs", "version": "6.7.0", "expected": "none"},
+    {"id": "go-text-56852", "cve": "CVE-2026-56852", "ecosystem": "Go", "package": "golang.org/x/text", "version": "v0.3.6", "expected": "none"},
+    {"id": "pillow-42308", "cve": "CVE-2026-42308", "ecosystem": "PyPI", "package": "pillow", "version": "8.0.0", "expected": "none"}
+  ]
+}

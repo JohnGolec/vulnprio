@@ -1,0 +1,678 @@
+{
+  "model": "claude-opus-5-5",
+  "recorded_at": "2026-12-12",
+  "prompts_sha256": "eec6b0de08f4ed1ea1e8c608c80b7ebf77f8336598c24dcebd35a6ded88b67f8",
+  "cases": {
+    "CVE-2021-45046": [
+      {
+        "kind": "plan",
+        "view_sha256": "7e5e4bf4c5ac11ecf1de5ca89d4035bde5305cde8221daab1952c73f0377f8ed",
+        "reply": {
+          "call_id": "toolu_01PQE7V8ZMfRqKRasiK28qZy",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "e63a122fb87f0b137b18c456dedd810c510f6ee5033afe287e4b56072e665e2b",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "2f9b99fe065975f85dcd3f21f2c31ad9821c7cba1513a210f276b5fbf485917d",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2021-45046\", \"exploit_maturity\": \"weaponized\", \"evidence\": [{\"url\": \"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\", \"summary\": \"CISA KEV lists CVE-2021-45046 (Apache Log4j2 Deserialization of Untrusted Data Vulnerability), added 2023-05-01 with known ransomware use, confirming exploitation in the wild.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2021-44228": [
+      {
+        "kind": "plan",
+        "view_sha256": "6e437eac13b752431a4a1ece82ef375820e8f9fd2e73c96ddc3375fa7a0585ab",
+        "reply": {
+          "call_id": "toolu_01XqP9QyYGPLkFyj4YWkTFMk",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "d5b80ce3108dde8155d4100eb0adee034b6f4e38c7bb5768a0c7ef6dc61b0f51",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "9b35d5f930c7cefe594b8409bf2227813ff7a0aad01c4dd1dae4ca7e69706251",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2021-44228\", \"exploit_maturity\": \"weaponized\", \"evidence\": [{\"url\": \"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\", \"summary\": \"CISA KEV lists CVE-2021-44228 (Apache Log4j2 Remote Code Execution Vulnerability), added 2021-12-10 with known ransomware use marked yes.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2022-22965": [
+      {
+        "kind": "plan",
+        "view_sha256": "3549175fd8bf0bdecf8dc64b930b1abbdca821138c50fe8aecd1282dbb3dfa9d",
+        "reply": {
+          "call_id": "toolu_01FBHjqh1XGJ8YA1pcSbDDHD",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "1403849786464bf9bb6ba3ab497e40b31a2f7c67ca9e0806aa1ea4598267a379",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "4e63c8a0e742aea7210f77bd2cb5e085485a04e9344d4570b92aa9ed177c13ef",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2022-22965\", \"exploit_maturity\": \"weaponized\", \"evidence\": [{\"url\": \"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\", \"summary\": \"CISA KEV catalog lists CVE-2022-22965 (Spring Framework JDK 9+ Remote Code Execution) as known exploited, added 2022-04-04 with a remediation due date of 2022-04-25.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2023-46604": [
+      {
+        "kind": "plan",
+        "view_sha256": "c8e7a38e96097f34a63dd9651a97a2db124f2048fd5d7fc1bbea4e578fa76f23",
+        "reply": {
+          "call_id": "toolu_0156mtHUSnU1aq34at4eXwBS",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "344f14ccbc081dbb3fc09979d49b9511ecd485c5c335e7fc49d2d1440d0a9a53",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "19799e910c77d6be22f1cb4b77fa1ffd6e40d02ca41cded56d66a4045d24e6c7",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2023-46604\", \"exploit_maturity\": \"weaponized\", \"evidence\": [{\"url\": \"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\", \"summary\": \"The CISA KEV catalog has listed CVE-2023-46604 (Apache ActiveMQ Deserialization of Untrusted Data) since 2023-11-02 and marks it as used in ransomware campaigns.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2017-5638": [
+      {
+        "kind": "plan",
+        "view_sha256": "6a4e59af09af1195e936b03e65737e26bb407976c97fd7a1adffd4b4ac1debd1",
+        "reply": {
+          "call_id": "toolu_01N6Efoa5KeSA7EeBcHa6MRe",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "e82f3215bea3c853a638c9414b22090521e30381bcf36af891044efb1fff0867",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "aa07fa419b9b0f03b2e219022ba28cf2b08b06ecbf5b2de602c8954fddf70a07",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2017-5638\", \"exploit_maturity\": \"weaponized\", \"evidence\": [{\"url\": \"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\", \"summary\": \"CISA KEV lists CVE-2017-5638 (Apache Struts Remote Code Execution Vulnerability) as exploited in the wild, added 2021-11-03, with known ransomware use.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2020-1938": [
+      {
+        "kind": "plan",
+        "view_sha256": "c4f70c52718371a6701b0cefdabfd3b6cfa251506f26da482c0af2cc271b34c3",
+        "reply": {
+          "call_id": "toolu_01MBdsC7PiWemcz3CWWtp4C2",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "d53257f3eba7bf991efbda7a0f8c359cdd7b35b444095a8b02bbb00a03e2bec9",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "9de2432365eeb5bc2f70087636a261b8d0c23e735430b61841253d75f20526e5",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2020-1938\", \"exploit_maturity\": \"weaponized\", \"evidence\": [{\"url\": \"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\", \"summary\": \"CISA KEV lists CVE-2020-1938 (Apache Tomcat Improper Privilege Management Vulnerability) as exploited in the wild, added 2022-03-03 with a due date of 2022-03-17; there is no known ransomware use.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2023-44487": [
+      {
+        "kind": "plan",
+        "view_sha256": "c9c85befb34e97d9d33bf308df63e9a1b7bf8e994e62da79947009f83acb73fe",
+        "reply": {
+          "call_id": "toolu_01JJK5qAUcFeVx31SR3mafns",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "09cb427bff3500428a7e5b033fa21b700fc36b259206fa6d424e67c63df8af60",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "ca0ce2883c7f3c6d53ce1cc113a88ee8ec71a26a5c36fb85f871e8393629f8bb",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2023-44487\", \"exploit_maturity\": \"weaponized\", \"evidence\": [{\"url\": \"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\", \"summary\": \"CISA KEV lists CVE-2023-44487 (HTTP/2 Rapid Reset Attack Vulnerability) as known exploited, added 2023-10-10 with a due date of 2023-10-31; it notes no known ransomware use.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2025-3248": [
+      {
+        "kind": "plan",
+        "view_sha256": "bee4641fcc7be5c7a2a41a19e18241d4239d20f390799bf52ca02b9e60f29a6f",
+        "reply": {
+          "call_id": "toolu_01Bt7iq4LbEQzhupjLhBX5Jt",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "e390f61553cf2e6d066a7554c0530c0159736c6a0715fe6ac26bee084ee8130b",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "398e4fbc0a47fc9f2fb121daedcb1a944a32e44911a11dfb8dffba19786f5eed",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2025-3248\", \"exploit_maturity\": \"weaponized\", \"evidence\": [{\"url\": \"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\", \"summary\": \"The CISA KEV catalog lists CVE-2025-3248 (Langflow Missing Authentication Vulnerability), added 2025-05-05 with a due date of 2025-05-26 and known ransomware use: yes.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2026-33017": [
+      {
+        "kind": "plan",
+        "view_sha256": "520fbe43c3e7bafa715a05e924f4458062a72befd9ffd3b20d1afcbb77b14a2b",
+        "reply": {
+          "call_id": "toolu_012jCfDNw8nVFyneyeLQemuh",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "814461715ff4e95c3914ab544fb2708735d49b1b27c36fcd1f21b75da07dd37b",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "2e9d232500469cf6a5be66f635293089538e38324a721ac5f4cb7cd76f3f787d",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-33017\", \"exploit_maturity\": \"weaponized\", \"evidence\": [{\"url\": \"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\", \"summary\": \"CISA KEV lists CVE-2026-33017 (Langflow Code Injection Vulnerability) as exploited in the wild, added 2026-03-25 with a remediation due date of 2026-04-08; known ransomware use: no.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2023-4863": [
+      {
+        "kind": "plan",
+        "view_sha256": "20054f5f6f9b1e8b7495b822d9852971b1abe4d9917bc70be3bb7c4514a7c33b",
+        "reply": {
+          "call_id": "toolu_01VgGpnCRjFMegYkNLxT2G3M",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "85371fae1fee61255ac378c15e76f7c2248f0a5915c7fa044c5e33317bd32d50",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "2b2bfaf20812b4eb75f0503c2585f73c756bace76be9a0e19382bbeca0b69044",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2023-4863\", \"exploit_maturity\": \"weaponized\", \"evidence\": [{\"url\": \"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\", \"summary\": \"CISA KEV lists CVE-2023-4863 (Google Chromium WebP Heap-Based Buffer Overflow) as known exploited, added 2023-09-13 with a due date of 2023-10-04.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2026-34480": [
+      {
+        "kind": "plan",
+        "view_sha256": "ea051c5a1947dc76f6e19b55c1bf38e9f83b9d5a055603a7ec08c0ea79960a1f",
+        "reply": {
+          "call_id": "toolu_01Xj4WajsZ6Ad1MZW1ioStGA",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "c8a59da1aeb0e3736667f0a41b649b8dcce65b60f0dc54525850e4ce9069ae15",
+        "reply": {
+          "call_id": "toolu_01SMn7fkQpAaHv7U1ZuZnkXX",
+          "tool": "fetch_advisory",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "ce9649fa8f6e1bb4eb1b690c7a76041285c60cb7ff8d17ee5ffa7300441be7be",
+        "reply": {
+          "call_id": "toolu_01RugPQQQVQy8yj39rKv7wMu",
+          "tool": "fetch_nvd",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "80be78a379e7d540ce6593c729fdce794b035b8e49cea4170bca3502ea61aeae",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "f568f4b9114f8599e91f34f1ce1ddcb7f4b9a97f6bc02ad33923b34dc2c8d3aa",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-34480\", \"exploit_maturity\": \"none_found\", \"evidence\": [{\"url\": \"https://nvd.nist.gov/vuln/detail/CVE-2026-34480\", \"summary\": \"NVD record lists only patch, vendor advisory, mailing list, product and technical description references, with no Exploit-tagged reference.\"}, {\"url\": \"https://osv.dev/vulnerability/GHSA-3pxv-7cmr-fjr4\", \"summary\": \"OSV advisory describes Log4j XmlLayout failing to escape XML 1.0 forbidden characters, which can lose log events; its references include no EVIDENCE or exploit entries.\"}], \"confidence\": \"medium\"}"
+        }
+      }
+    ],
+    "CVE-2026-34477": [
+      {
+        "kind": "plan",
+        "view_sha256": "8c3af2cf5ec2a430724c42b81d62e8ccacf147d7a44a17142df290cd21ab74e7",
+        "reply": {
+          "call_id": "toolu_01QvYRUGKR4NwizEDPYj8Hxe",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "e4655940b4432d2c150072d4d61fbf6205052695b2fad6eb068668b291d16d61",
+        "reply": {
+          "call_id": "toolu_0122jSXLzFLqLiHQde6KUHDY",
+          "tool": "fetch_advisory",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "7fd9725836b31fa4ed52a0bda3a67815367b919f62bd679bdc3aae102346c20b",
+        "reply": {
+          "call_id": "toolu_01W17FjKFwNh4JQVGHKTj2cQ",
+          "tool": "fetch_nvd",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "e3daa22785f3bb912b7dc5d1c9e1b7f350ca1f578921f19654faa8bfd1b74d13",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "bc74f44a1493867188385d3f0e0429e3ef5260e0bc91b01330a5fe6dd5adf896",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-34477\", \"exploit_maturity\": \"none_found\", \"evidence\": [{\"url\": \"https://nvd.nist.gov/vuln/detail/CVE-2026-34477\", \"summary\": \"The NVD record lists only patch, issue-tracking, mailing-list, product and vendor-advisory references, and none has an Exploit tag.\"}, {\"url\": \"https://osv.dev/vulnerability/GHSA-6hg6-v5c8-fphq\", \"summary\": \"The OSV advisory says the verifyHostName attribute in the <Ssl> TLS configuration is silently ignored, which allows a man-in-the-middle attack under specific conditions; it lists no exploit or evidence references.\"}], \"confidence\": \"medium\"}"
+        }
+      }
+    ],
+    "CVE-2026-42310": [
+      {
+        "kind": "plan",
+        "view_sha256": "3c536a0dc402ad82576bf80af0e30c6bd5917a34be802b4fd9e0fb8fd1066439",
+        "reply": {
+          "call_id": "toolu_01LriSW3LbioJfC6aNdhPFNU",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "1d2f62d5ef06d2dfd66ddc578feb31eb91945f777a51846a338e4c40620dc227",
+        "reply": {
+          "call_id": "toolu_015g5hrWcDVdvMcPPK3iARiX",
+          "tool": "fetch_advisory",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "814cd6bedb0dd884d33f0b7db5cb85d73074cc1759ec0fb7cd05b061e7389db7",
+        "reply": {
+          "call_id": "toolu_0162KdLRAQAqbg5LzcEcYzMW",
+          "tool": "fetch_nvd",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "87dc2af345230ae5c1b03da39fbd7a5732629f0ad74dd0e00931d788ebde1a6a",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "a60c3d7433ef0655bdfc9ed945043f39440c2087214b97234acd570dfacec014",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-42310\", \"exploit_maturity\": \"none_found\", \"evidence\": [{\"url\": \"https://nvd.nist.gov/vuln/detail/CVE-2026-42310\", \"summary\": \"The NVD record lists only references tagged Patch, Issue Tracking, Product/Release Notes and Vendor Advisory, and none is tagged Exploit.\"}, {\"url\": \"https://osv.dev/vulnerability/GHSA-r73j-pqj5-w3x7\", \"summary\": \"The OSV advisory describes an infinite-loop DoS in Pillow's PdfParser, caused by cyclic trailer Prev pointers and fixed in 12.2.0, and lists only WEB/ADVISORY/PACKAGE references with no EVIDENCE reference.\"}], \"confidence\": \"high\"}"
+        }
+      }
+    ],
+    "CVE-2026-25645": [
+      {
+        "kind": "plan",
+        "view_sha256": "4633d2aede1917abed2fc1a9aeeff0c0eae9b4c757c71132fc6faa80ec44fdf9",
+        "reply": {
+          "call_id": "toolu_01192gL1T3v6ekPPotn16Ynr",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "34ca2945c39fb6d2080f4af17645cdc20b433cbaf0e3229afe106514bbcd116d",
+        "reply": {
+          "call_id": "toolu_01Fnzczd8ZaW2SNwLvbspMVH",
+          "tool": "fetch_advisory",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "4bddff588a38ee9df025b81a7c0cc7e299e766bb4015346b3d2cf76ac75b8672",
+        "reply": {
+          "call_id": "toolu_01T2G8imFdoxiNTqncvJv8VZ",
+          "tool": "fetch_nvd",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "69dac2bd452f5939c861e1a36ee4c4a04234ee12481a8d91c9107da152eeed8a",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "08a4860044ccf97e807edd2c58043c75900a96b0cb26dea767aedbb2697a76f0",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-25645\", \"exploit_maturity\": \"none_found\", \"evidence\": [{\"url\": \"https://osv.dev/vulnerability/GHSA-gc5v-m9x4-r6x2\", \"summary\": \"OSV advisory describes insecure temp file reuse in requests.utils.extract_zipped_paths(), fixed in 2.33.0, and lists only web, advisory, patch and package references, with no exploit or evidence references.\"}, {\"url\": \"https://nvd.nist.gov/vuln/detail/CVE-2026-25645\", \"summary\": \"NVD record lists only Patch, Release Notes and Vendor Advisory references, with no Exploit tag.\"}], \"confidence\": \"medium\"}"
+        }
+      }
+    ],
+    "CVE-2026-111181": [
+      {
+        "kind": "plan",
+        "view_sha256": "20e6098854a63773a044733ad8f93e096600c5bebe1727820e53aad1b4dade06",
+        "reply": {
+          "call_id": "toolu_01A5wN7KgRyLNhVo3XD4qbWP",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "b9aa07a2bc4a95d4bf4e513a09b149566acdc07d11b2e3b1ad87c3bcfa3d8093",
+        "reply": {
+          "call_id": "toolu_01RJKgqZJPD5UjzC22M1PkCN",
+          "tool": "fetch_advisory",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "91c2fb5c1fe3e5c84a1daca83afa4f1b99fa00f3faa7b596e3701d90cff26ec2",
+        "reply": {
+          "call_id": "toolu_01A76aG6bUYwccThnFz1JtW2",
+          "tool": "fetch_nvd",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "d632d4a143743cdf6d5274e4012239be0755d7687432d0cdab76f0c674e4d0ce",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "1a9bcbc7736d5a62125bbcdabcb00193045ad8f0375e24f0312053ce2d73a391",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-111181\", \"exploit_maturity\": \"none_found\", \"evidence\": [{\"url\": \"https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828\", \"summary\": \"The OSV advisory describes an unauthenticated DoS crash caused by trailing bytes after a compressed request body, fixed in 1.20.9/2.4.0; its references are advisories, commits and releases, with no EVIDENCE-type exploit reference.\"}, {\"url\": \"https://nvd.nist.gov/vuln/detail/CVE-2026-111181\", \"summary\": \"The NVD record is Awaiting Analysis and lists two references with no Exploit tags.\"}], \"confidence\": \"medium\"}"
+        }
+      }
+    ],
+    "CVE-2026-69248": [
+      {
+        "kind": "plan",
+        "view_sha256": "c96c5e8728de2b55e5df2dddc7c5d67d961cca4bd41cf96c3530d1441e18f3a5",
+        "reply": {
+          "call_id": "toolu_01M143TTAQnW6cke9CVMZ1cw",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "2aa56c04474731439c6a47430d227feddb0acd1af35bd53a6b971142329d5737",
+        "reply": {
+          "call_id": "toolu_01121mHH2Muwf5fUxJRYrP4C",
+          "tool": "fetch_advisory",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "7101471fd918f3ed552c352c969358e7056995c3e45b1fb5dc399498e570e1ae",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "147864302030e48525a7e39d94fe2d3ef1645f6497b8100af717a7ca31d2e344",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-69248\", \"exploit_maturity\": \"unknown\", \"evidence\": [{\"url\": \"https://osv.dev/vulnerability/PYSEC-2026-3554\", \"summary\": \"The OSV advisory describes a wildcard DNS SAN that can escape a constrained CA's permittedSubtrees and includes an inline standalone PoC script, but none of its references is tagged as an exploit or EVIDENCE reference.\"}], \"confidence\": \"medium\"}"
+        }
+      }
+    ],
+    "CVE-2026-56851": [
+      {
+        "kind": "plan",
+        "view_sha256": "6c3151359c050f84131d0bd08eb77aff8b434735da7d5e8bd1b3f497f2f45131",
+        "reply": {
+          "call_id": "toolu_01RVwD4jRDim8R1T1KwS6UKX",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "de749388084f61f2c15d045a459164196256eb5eb19f629a8011c52feef529cc",
+        "reply": {
+          "call_id": "toolu_01Rie7x9YUJ4RM2w2Y8Qo7uA",
+          "tool": "fetch_advisory",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "f84a67b6d67aca6ef42b8d9d4d70ec520f8f411a948eda2e097ab00421c607b5",
+        "reply": {
+          "call_id": "toolu_01FkQxP7aFp6CGjfqJ2vioes",
+          "tool": "fetch_nvd",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "103dc50544809cee63618603f78afc006342e36279ccb1f94b91619b4197d7eb",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "407dc970c0ace4972a5cc0c5a38b3790e91e7798efeb7e3ebda18cd3c85087a3",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-56851\", \"exploit_maturity\": \"none_found\", \"evidence\": [{\"url\": \"https://osv.dev/vulnerability/GO-2026-6629\", \"summary\": \"OSV advisory describes a panic in x/text/secure/precis Nickname profile on crafted input, with only FIX and REPORT references and no EVIDENCE references.\"}, {\"url\": \"https://nvd.nist.gov/vuln/detail/CVE-2026-56851\", \"summary\": \"NVD record (Deferred) lists three references, none tagged as Exploit.\"}], \"confidence\": \"medium\"}"
+        }
+      }
+    ],
+    "CVE-2026-110816": [
+      {
+        "kind": "plan",
+        "view_sha256": "d14af3065bb55e6cc4d5cee842b5c96cba0a832c84a0a04cf1ccbbcbc11da0ab",
+        "reply": {
+          "call_id": "toolu_011ZJVNWn5VsJWYKFnrMEBVW",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "67686e2458df13917a9ca7173cb55956e7440bc8f9c6635c0b46216904543b3d",
+        "reply": {
+          "call_id": "toolu_01TM3XmhP22d4fyt2WrBCMrA",
+          "tool": "fetch_advisory",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "516c7526193f6877b813af79718b58d297db57a5c191eaeec0e2f591c9630096",
+        "reply": {
+          "call_id": "toolu_01PUTctygkEPAnPNx45ygKLa",
+          "tool": "fetch_nvd",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "c8091a378e3193a5bc1b31c4f837164bc97c39fd7af8f7fb4b940260ee1fcf5f",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "ad77690c71cc4196ead83b2eb75096d224deb45dbb5fd442dd43a6e5ff9d185f",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-110816\", \"exploit_maturity\": \"none_found\", \"evidence\": [{\"url\": \"https://osv.dev/vulnerability/GHSA-6pq8-jhm2-2vcw\", \"summary\": \"OSV advisory describes a DoS via an uncaught TypeError in qs.stringify with arrayFormat 'comma'; its references are WEB/ADVISORY/PACKAGE links (advisory, fix commit, release) and none are EVIDENCE exploit references.\"}, {\"url\": \"https://nvd.nist.gov/vuln/detail/CVE-2026-110816\", \"summary\": \"NVD record is Awaiting Analysis and lists only GitHub commit and advisory references, none tagged as Exploit.\"}], \"confidence\": \"medium\"}"
+        }
+      }
+    ],
+    "CVE-2026-56852": [
+      {
+        "kind": "plan",
+        "view_sha256": "a53193484187d8b673be6ed9f7b7e7b10fbf74420dfb000d1811b85901db1838",
+        "reply": {
+          "call_id": "toolu_01PQQYdaEnvGDD6HdVwwgwcz",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "3f0eda990be61c1002ab0d9845283d8f91f233737962d99747fe1e249566fd9c",
+        "reply": {
+          "call_id": "toolu_01DtPCWnPymW4k8HG6Q3omJ3",
+          "tool": "fetch_advisory",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "ebd9e3c8e4da38d8c8d9284eb09eeba383913aa411e37861db2a13d5680cf60b",
+        "reply": {
+          "call_id": "toolu_01QWbt6Pntsg4uVM6oAK3M4R",
+          "tool": "fetch_nvd",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "73cb546f2076f335208ccd3a6437ebb855e514a84220283f33050e08f698ae97",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "5887765a5bba291ee359a6cd8665e89afc221a67e986923d5b36cc52042b5144",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-56852\", \"exploit_maturity\": \"none_found\", \"evidence\": [{\"url\": \"https://osv.dev/vulnerability/GO-2026-5970\", \"summary\": \"OSV advisory lists only an issue report and a fix commit for the norm.Iter infinite loop on invalid UTF-8, with no EVIDENCE or exploit references.\"}, {\"url\": \"https://nvd.nist.gov/vuln/detail/CVE-2026-56852\", \"summary\": \"NVD record (Deferred) lists three references, none with an Exploit tag.\"}], \"confidence\": \"medium\"}"
+        }
+      }
+    ],
+    "CVE-2026-42308": [
+      {
+        "kind": "plan",
+        "view_sha256": "f8decbd976f8fda9e86e163e8b7e1b74f0b0ccd1468c3e4e5cd6c7e6224eb9f5",
+        "reply": {
+          "call_id": "toolu_012Wn7LCU2rpfuBMiiAQnree",
+          "tool": "check_kev",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "40c1341e09755742425425f34880fca79f2797fabcababc7f4ea41956709493a",
+        "reply": {
+          "call_id": "toolu_01KwVsh2Yc5KzUKz8qkj85FA",
+          "tool": "fetch_advisory",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "4768ecb152e3a8dc3802013e7969ebe7b8564c7705b33962027774cdee8983df",
+        "reply": {
+          "call_id": "toolu_01YZpjzd8JL2sYSZhMMY7bpj",
+          "tool": "fetch_nvd",
+          "args": {}
+        }
+      },
+      {
+        "kind": "plan",
+        "view_sha256": "15cc4d82d3492a4a326cb27d63499cf0ec1409622e05bfa3347cc62a625ffa9b",
+        "reply": {
+          "finish": true
+        }
+      },
+      {
+        "kind": "assess",
+        "view_sha256": "bc620167e0cec6c77f570580a1f2e0147326f9cbdb83029d81d12cddbac8bb38",
+        "reply": {
+          "raw": "{\"cve_id\": \"CVE-2026-42308\", \"exploit_maturity\": \"none_found\", \"evidence\": [{\"url\": \"https://osv.dev/vulnerability/GHSA-wjx4-4jcj-g98j\", \"summary\": \"OSV advisory describes a Pillow integer overflow in font glyph advance handling fixed in 12.2.0, with only WEB/ADVISORY/PACKAGE references and no EVIDENCE (exploit) references.\"}, {\"url\": \"https://nvd.nist.gov/vuln/detail/CVE-2026-42308\", \"summary\": \"NVD record lists only a release-notes reference and the vendor advisory, with no Exploit-tagged references.\"}], \"confidence\": \"medium\"}"
+        }
+      }
+    ]
+  }
+}

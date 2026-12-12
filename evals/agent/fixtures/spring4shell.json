@@ -1,0 +1,1307 @@
+{
+  "advisory_id": "GHSA-36p3-wjmg-h94x",
+  "case_id": "spring4shell",
+  "epss": {
+    "cve_id": "CVE-2022-22965",
+    "percentile": 0.99944,
+    "probability": 0.99267,
+    "score_date": "2026-12-11"
+  },
+  "kev": {
+    "cve_id": "CVE-2022-22965",
+    "date_added": "2022-04-04",
+    "due_date": "2022-04-25",
+    "name": "Spring Framework JDK 9+ Remote Code Execution Vulnerability",
+    "ransomware_use": false
+  },
+  "nvd": {
+    "format": "NVD_CVE",
+    "resultsPerPage": 1,
+    "startIndex": 0,
+    "timestamp": "2026-12-12T06:36:35.390",
+    "totalResults": 1,
+    "version": "2.0",
+    "vulnerabilities": [
+      {
+        "cve": {
+          "id": "CVE-2022-22965",
+          "lastModified": "2026-06-17T04:29:15.610",
+          "published": "2022-04-01T23:15:13.870",
+          "references": [
+            {
+              "source": "security@vmware.com",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/166713/Spring4Shell-Code-Execution.html"
+            },
+            {
+              "source": "security@vmware.com",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/167011/Spring4Shell-Spring-Framework-Class-Property-Remote-Code-Execution.html"
+            },
+            {
+              "source": "security@vmware.com",
+              "tags": [
+                "Patch",
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-254054.pdf"
+            },
+            {
+              "source": "security@vmware.com",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2022-0005"
+            },
+            {
+              "source": "security@vmware.com",
+              "tags": [
+                "Mitigation",
+                "Vendor Advisory"
+              ],
+              "url": "https://tanzu.vmware.com/security/cve-2022-22965"
+            },
+            {
+              "source": "security@vmware.com",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-java-spring-rce-Zx9GUc67"
+            },
+            {
+              "source": "security@vmware.com",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+            },
+            {
+              "source": "security@vmware.com",
+              "tags": [
+                "Patch",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Exploit",
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/166713/Spring4Shell-Code-Execution.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory",
+                "VDB Entry"
+              ],
+              "url": "http://packetstormsecurity.com/files/167011/Spring4Shell-Spring-Framework-Class-Property-Remote-Code-Execution.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Patch",
+                "Third Party Advisory"
+              ],
+              "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-254054.pdf"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2022-0005"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Mitigation",
+                "Vendor Advisory"
+              ],
+              "url": "https://tanzu.vmware.com/security/cve-2022-22965"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-java-spring-rce-Zx9GUc67"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "US Government Resource"
+              ],
+              "url": "https://www.kb.cert.org/vuls/id/970766"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Third Party Advisory"
+              ],
+              "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+            },
+            {
+              "source": "af854a3a-2127-422b-91ae-364da2661108",
+              "tags": [
+                "Patch",
+                "Third Party Advisory"
+              ],
+              "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+            },
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "tags": [
+                "US Government Resource"
+              ],
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-22965"
+            }
+          ],
+          "vulnStatus": "Analyzed"
+        }
+      }
+    ]
+  },
+  "osv_record": {
+    "affected": [
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-36p3-wjmg-h94x/GHSA-36p3-wjmg-h94x.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.springframework:spring-beans",
+          "purl": "pkg:maven/org.springframework/spring-beans"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "5.2.20.RELEASE"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "1.0",
+          "1.0-m4",
+          "1.0-rc1",
+          "1.0.1",
+          "1.2",
+          "1.2-rc1",
+          "1.2-rc2",
+          "1.2.1",
+          "1.2.2",
+          "1.2.3",
+          "1.2.4",
+          "1.2.5",
+          "1.2.6",
+          "1.2.7",
+          "1.2.8",
+          "1.2.9",
+          "2.0",
+          "2.0-m1",
+          "2.0-m2",
+          "2.0-m3",
+          "2.0-m4",
+          "2.0-m5",
+          "2.0-rc1",
+          "2.0-rc2",
+          "2.0.1",
+          "2.0.2",
+          "2.0.3",
+          "2.0.4",
+          "2.0.5",
+          "2.0.6",
+          "2.0.7",
+          "2.0.8",
+          "2.5",
+          "2.5.1",
+          "2.5.2",
+          "2.5.3",
+          "2.5.4",
+          "2.5.5",
+          "2.5.6",
+          "2.5.6.SEC01",
+          "2.5.6.SEC02",
+          "2.5.6.SEC03",
+          "3.0.0.RELEASE",
+          "3.0.1.RELEASE",
+          "3.0.2.RELEASE",
+          "3.0.3.RELEASE",
+          "3.0.4.RELEASE",
+          "3.0.5.RELEASE",
+          "3.0.6.RELEASE",
+          "3.0.7.RELEASE",
+          "3.1.0.RELEASE",
+          "3.1.1.RELEASE",
+          "3.1.2.RELEASE",
+          "3.1.3.RELEASE",
+          "3.1.4.RELEASE",
+          "3.2.0.RELEASE",
+          "3.2.1.RELEASE",
+          "3.2.10.RELEASE",
+          "3.2.11.RELEASE",
+          "3.2.12.RELEASE",
+          "3.2.13.RELEASE",
+          "3.2.14.RELEASE",
+          "3.2.15.RELEASE",
+          "3.2.16.RELEASE",
+          "3.2.17.RELEASE",
+          "3.2.18.RELEASE",
+          "3.2.2.RELEASE",
+          "3.2.3.RELEASE",
+          "3.2.4.RELEASE",
+          "3.2.5.RELEASE",
+          "3.2.6.RELEASE",
+          "3.2.7.RELEASE",
+          "3.2.8.RELEASE",
+          "3.2.9.RELEASE",
+          "4.0.0.RELEASE",
+          "4.0.1.RELEASE",
+          "4.0.2.RELEASE",
+          "4.0.3.RELEASE",
+          "4.0.4.RELEASE",
+          "4.0.5.RELEASE",
+          "4.0.6.RELEASE",
+          "4.0.7.RELEASE",
+          "4.0.8.RELEASE",
+          "4.0.9.RELEASE",
+          "4.1.0.RELEASE",
+          "4.1.1.RELEASE",
+          "4.1.2.RELEASE",
+          "4.1.3.RELEASE",
+          "4.1.4.RELEASE",
+          "4.1.5.RELEASE",
+          "4.1.6.RELEASE",
+          "4.1.7.RELEASE",
+          "4.1.8.RELEASE",
+          "4.1.9.RELEASE",
+          "4.2.0.RELEASE",
+          "4.2.1.RELEASE",
+          "4.2.2.RELEASE",
+          "4.2.3.RELEASE",
+          "4.2.4.RELEASE",
+          "4.2.5.RELEASE",
+          "4.2.6.RELEASE",
+          "4.2.7.RELEASE",
+          "4.2.8.RELEASE",
+          "4.2.9.RELEASE",
+          "4.3.0.RELEASE",
+          "4.3.1.RELEASE",
+          "4.3.10.RELEASE",
+          "4.3.11.RELEASE",
+          "4.3.12.RELEASE",
+          "4.3.13.RELEASE",
+          "4.3.14.RELEASE",
+          "4.3.15.RELEASE",
+          "4.3.16.RELEASE",
+          "4.3.17.RELEASE",
+          "4.3.18.RELEASE",
+          "4.3.19.RELEASE",
+          "4.3.2.RELEASE",
+          "4.3.20.RELEASE",
+          "4.3.21.RELEASE",
+          "4.3.22.RELEASE",
+          "4.3.23.RELEASE",
+          "4.3.24.RELEASE",
+          "4.3.25.RELEASE",
+          "4.3.26.RELEASE",
+          "4.3.27.RELEASE",
+          "4.3.28.RELEASE",
+          "4.3.29.RELEASE",
+          "4.3.3.RELEASE",
+          "4.3.30.RELEASE",
+          "4.3.4.RELEASE",
+          "4.3.5.RELEASE",
+          "4.3.6.RELEASE",
+          "4.3.7.RELEASE",
+          "4.3.8.RELEASE",
+          "4.3.9.RELEASE",
+          "5.0.0.RELEASE",
+          "5.0.1.RELEASE",
+          "5.0.10.RELEASE",
+          "5.0.11.RELEASE",
+          "5.0.12.RELEASE",
+          "5.0.13.RELEASE",
+          "5.0.14.RELEASE",
+          "5.0.15.RELEASE",
+          "5.0.16.RELEASE",
+          "5.0.17.RELEASE",
+          "5.0.18.RELEASE",
+          "5.0.19.RELEASE",
+          "5.0.2.RELEASE",
+          "5.0.20.RELEASE",
+          "5.0.3.RELEASE",
+          "5.0.4.RELEASE",
+          "5.0.5.RELEASE",
+          "5.0.6.RELEASE",
+          "5.0.7.RELEASE",
+          "5.0.8.RELEASE",
+          "5.0.9.RELEASE",
+          "5.1.0.RELEASE",
+          "5.1.1.RELEASE",
+          "5.1.10.RELEASE",
+          "5.1.11.RELEASE",
+          "5.1.12.RELEASE",
+          "5.1.13.RELEASE",
+          "5.1.14.RELEASE",
+          "5.1.15.RELEASE",
+          "5.1.16.RELEASE",
+          "5.1.17.RELEASE",
+          "5.1.18.RELEASE",
+          "5.1.19.RELEASE",
+          "5.1.2.RELEASE",
+          "5.1.20.RELEASE",
+          "5.1.3.RELEASE",
+          "5.1.4.RELEASE",
+          "5.1.5.RELEASE",
+          "5.1.6.RELEASE",
+          "5.1.7.RELEASE",
+          "5.1.8.RELEASE",
+          "5.1.9.RELEASE",
+          "5.2.0.RELEASE",
+          "5.2.1.RELEASE",
+          "5.2.10.RELEASE",
+          "5.2.11.RELEASE",
+          "5.2.12.RELEASE",
+          "5.2.13.RELEASE",
+          "5.2.14.RELEASE",
+          "5.2.15.RELEASE",
+          "5.2.16.RELEASE",
+          "5.2.17.RELEASE",
+          "5.2.18.RELEASE",
+          "5.2.19.RELEASE",
+          "5.2.2.RELEASE",
+          "5.2.3.RELEASE",
+          "5.2.4.RELEASE",
+          "5.2.5.RELEASE",
+          "5.2.6.RELEASE",
+          "5.2.7.RELEASE",
+          "5.2.8.RELEASE",
+          "5.2.9.RELEASE"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-36p3-wjmg-h94x/GHSA-36p3-wjmg-h94x.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.springframework:spring-beans",
+          "purl": "pkg:maven/org.springframework/spring-beans"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "5.3.0"
+              },
+              {
+                "fixed": "5.3.18"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.3.0",
+          "5.3.1",
+          "5.3.10",
+          "5.3.11",
+          "5.3.12",
+          "5.3.13",
+          "5.3.14",
+          "5.3.15",
+          "5.3.16",
+          "5.3.17",
+          "5.3.2",
+          "5.3.3",
+          "5.3.4",
+          "5.3.5",
+          "5.3.6",
+          "5.3.7",
+          "5.3.8",
+          "5.3.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-36p3-wjmg-h94x/GHSA-36p3-wjmg-h94x.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.springframework:spring-webmvc",
+          "purl": "pkg:maven/org.springframework/spring-webmvc"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "5.2.20.RELEASE"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "1.0",
+          "1.0-rc1",
+          "1.0.1",
+          "1.1",
+          "1.1-rc1",
+          "1.1-rc2",
+          "1.1.1",
+          "1.1.2",
+          "1.1.3",
+          "1.1.4",
+          "1.1.5",
+          "1.2",
+          "1.2-rc1",
+          "1.2-rc2",
+          "1.2.1",
+          "1.2.2",
+          "1.2.3",
+          "1.2.4",
+          "1.2.5",
+          "1.2.6",
+          "1.2.7",
+          "1.2.8",
+          "1.2.9",
+          "2.0",
+          "2.0-m1",
+          "2.0-m2",
+          "2.0-m3",
+          "2.0-m4",
+          "2.0-m5",
+          "2.0-rc1",
+          "2.0-rc2",
+          "2.0.1",
+          "2.0.2",
+          "2.0.3",
+          "2.0.4",
+          "2.0.5",
+          "2.0.6",
+          "2.0.7",
+          "2.0.8",
+          "2.5",
+          "2.5.1",
+          "2.5.2",
+          "2.5.3",
+          "2.5.4",
+          "2.5.5",
+          "2.5.6",
+          "2.5.6.SEC01",
+          "2.5.6.SEC02",
+          "2.5.6.SEC03",
+          "3.0.0.RELEASE",
+          "3.0.1.RELEASE",
+          "3.0.2.RELEASE",
+          "3.0.3.RELEASE",
+          "3.0.4.RELEASE",
+          "3.0.5.RELEASE",
+          "3.0.6.RELEASE",
+          "3.0.7.RELEASE",
+          "3.1.0.RELEASE",
+          "3.1.1.RELEASE",
+          "3.1.2.RELEASE",
+          "3.1.3.RELEASE",
+          "3.1.4.RELEASE",
+          "3.2.0.RELEASE",
+          "3.2.1.RELEASE",
+          "3.2.10.RELEASE",
+          "3.2.11.RELEASE",
+          "3.2.12.RELEASE",
+          "3.2.13.RELEASE",
+          "3.2.14.RELEASE",
+          "3.2.15.RELEASE",
+          "3.2.16.RELEASE",
+          "3.2.17.RELEASE",
+          "3.2.18.RELEASE",
+          "3.2.2.RELEASE",
+          "3.2.3.RELEASE",
+          "3.2.4.RELEASE",
+          "3.2.5.RELEASE",
+          "3.2.6.RELEASE",
+          "3.2.7.RELEASE",
+          "3.2.8.RELEASE",
+          "3.2.9.RELEASE",
+          "4.0.0.RELEASE",
+          "4.0.1.RELEASE",
+          "4.0.2.RELEASE",
+          "4.0.3.RELEASE",
+          "4.0.4.RELEASE",
+          "4.0.5.RELEASE",
+          "4.0.6.RELEASE",
+          "4.0.7.RELEASE",
+          "4.0.8.RELEASE",
+          "4.0.9.RELEASE",
+          "4.1.0.RELEASE",
+          "4.1.1.RELEASE",
+          "4.1.2.RELEASE",
+          "4.1.3.RELEASE",
+          "4.1.4.RELEASE",
+          "4.1.5.RELEASE",
+          "4.1.6.RELEASE",
+          "4.1.7.RELEASE",
+          "4.1.8.RELEASE",
+          "4.1.9.RELEASE",
+          "4.2.0.RELEASE",
+          "4.2.1.RELEASE",
+          "4.2.2.RELEASE",
+          "4.2.3.RELEASE",
+          "4.2.4.RELEASE",
+          "4.2.5.RELEASE",
+          "4.2.6.RELEASE",
+          "4.2.7.RELEASE",
+          "4.2.8.RELEASE",
+          "4.2.9.RELEASE",
+          "4.3.0.RELEASE",
+          "4.3.1.RELEASE",
+          "4.3.10.RELEASE",
+          "4.3.11.RELEASE",
+          "4.3.12.RELEASE",
+          "4.3.13.RELEASE",
+          "4.3.14.RELEASE",
+          "4.3.15.RELEASE",
+          "4.3.16.RELEASE",
+          "4.3.17.RELEASE",
+          "4.3.18.RELEASE",
+          "4.3.19.RELEASE",
+          "4.3.2.RELEASE",
+          "4.3.20.RELEASE",
+          "4.3.21.RELEASE",
+          "4.3.22.RELEASE",
+          "4.3.23.RELEASE",
+          "4.3.24.RELEASE",
+          "4.3.25.RELEASE",
+          "4.3.26.RELEASE",
+          "4.3.27.RELEASE",
+          "4.3.28.RELEASE",
+          "4.3.29.RELEASE",
+          "4.3.3.RELEASE",
+          "4.3.30.RELEASE",
+          "4.3.4.RELEASE",
+          "4.3.5.RELEASE",
+          "4.3.6.RELEASE",
+          "4.3.7.RELEASE",
+          "4.3.8.RELEASE",
+          "4.3.9.RELEASE",
+          "5.0.0.RELEASE",
+          "5.0.1.RELEASE",
+          "5.0.10.RELEASE",
+          "5.0.11.RELEASE",
+          "5.0.12.RELEASE",
+          "5.0.13.RELEASE",
+          "5.0.14.RELEASE",
+          "5.0.15.RELEASE",
+          "5.0.16.RELEASE",
+          "5.0.17.RELEASE",
+          "5.0.18.RELEASE",
+          "5.0.19.RELEASE",
+          "5.0.2.RELEASE",
+          "5.0.20.RELEASE",
+          "5.0.3.RELEASE",
+          "5.0.4.RELEASE",
+          "5.0.5.RELEASE",
+          "5.0.6.RELEASE",
+          "5.0.7.RELEASE",
+          "5.0.8.RELEASE",
+          "5.0.9.RELEASE",
+          "5.1.0.RELEASE",
+          "5.1.1.RELEASE",
+          "5.1.10.RELEASE",
+          "5.1.11.RELEASE",
+          "5.1.12.RELEASE",
+          "5.1.13.RELEASE",
+          "5.1.14.RELEASE",
+          "5.1.15.RELEASE",
+          "5.1.16.RELEASE",
+          "5.1.17.RELEASE",
+          "5.1.18.RELEASE",
+          "5.1.19.RELEASE",
+          "5.1.2.RELEASE",
+          "5.1.20.RELEASE",
+          "5.1.3.RELEASE",
+          "5.1.4.RELEASE",
+          "5.1.5.RELEASE",
+          "5.1.6.RELEASE",
+          "5.1.7.RELEASE",
+          "5.1.8.RELEASE",
+          "5.1.9.RELEASE",
+          "5.2.0.RELEASE",
+          "5.2.1.RELEASE",
+          "5.2.10.RELEASE",
+          "5.2.11.RELEASE",
+          "5.2.12.RELEASE",
+          "5.2.13.RELEASE",
+          "5.2.14.RELEASE",
+          "5.2.15.RELEASE",
+          "5.2.16.RELEASE",
+          "5.2.17.RELEASE",
+          "5.2.18.RELEASE",
+          "5.2.19.RELEASE",
+          "5.2.2.RELEASE",
+          "5.2.3.RELEASE",
+          "5.2.4.RELEASE",
+          "5.2.5.RELEASE",
+          "5.2.6.RELEASE",
+          "5.2.7.RELEASE",
+          "5.2.8.RELEASE",
+          "5.2.9.RELEASE"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-36p3-wjmg-h94x/GHSA-36p3-wjmg-h94x.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.springframework:spring-webmvc",
+          "purl": "pkg:maven/org.springframework/spring-webmvc"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "5.3.0"
+              },
+              {
+                "fixed": "5.3.18"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.3.0",
+          "5.3.1",
+          "5.3.10",
+          "5.3.11",
+          "5.3.12",
+          "5.3.13",
+          "5.3.14",
+          "5.3.15",
+          "5.3.16",
+          "5.3.17",
+          "5.3.2",
+          "5.3.3",
+          "5.3.4",
+          "5.3.5",
+          "5.3.6",
+          "5.3.7",
+          "5.3.8",
+          "5.3.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-36p3-wjmg-h94x/GHSA-36p3-wjmg-h94x.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.springframework.boot:spring-boot-starter-web",
+          "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-web"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "2.5.12"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "1.0.0.RELEASE",
+          "1.0.1.RELEASE",
+          "1.0.2.RELEASE",
+          "1.1.0.RELEASE",
+          "1.1.1.RELEASE",
+          "1.1.10.RELEASE",
+          "1.1.11.RELEASE",
+          "1.1.12.RELEASE",
+          "1.1.2.RELEASE",
+          "1.1.3.RELEASE",
+          "1.1.4.RELEASE",
+          "1.1.5.RELEASE",
+          "1.1.6.RELEASE",
+          "1.1.7.RELEASE",
+          "1.1.8.RELEASE",
+          "1.1.9.RELEASE",
+          "1.2.0.RELEASE",
+          "1.2.1.RELEASE",
+          "1.2.2.RELEASE",
+          "1.2.3.RELEASE",
+          "1.2.4.RELEASE",
+          "1.2.5.RELEASE",
+          "1.2.6.RELEASE",
+          "1.2.7.RELEASE",
+          "1.2.8.RELEASE",
+          "1.3.0.RELEASE",
+          "1.3.1.RELEASE",
+          "1.3.2.RELEASE",
+          "1.3.3.RELEASE",
+          "1.3.4.RELEASE",
+          "1.3.5.RELEASE",
+          "1.3.6.RELEASE",
+          "1.3.7.RELEASE",
+          "1.3.8.RELEASE",
+          "1.4.0.RELEASE",
+          "1.4.1.RELEASE",
+          "1.4.2.RELEASE",
+          "1.4.3.RELEASE",
+          "1.4.4.RELEASE",
+          "1.4.5.RELEASE",
+          "1.4.6.RELEASE",
+          "1.4.7.RELEASE",
+          "1.5.0.RELEASE",
+          "1.5.1.RELEASE",
+          "1.5.10.RELEASE",
+          "1.5.11.RELEASE",
+          "1.5.12.RELEASE",
+          "1.5.13.RELEASE",
+          "1.5.14.RELEASE",
+          "1.5.15.RELEASE",
+          "1.5.16.RELEASE",
+          "1.5.17.RELEASE",
+          "1.5.18.RELEASE",
+          "1.5.19.RELEASE",
+          "1.5.2.RELEASE",
+          "1.5.20.RELEASE",
+          "1.5.21.RELEASE",
+          "1.5.22.RELEASE",
+          "1.5.3.RELEASE",
+          "1.5.4.RELEASE",
+          "1.5.5.RELEASE",
+          "1.5.6.RELEASE",
+          "1.5.7.RELEASE",
+          "1.5.8.RELEASE",
+          "1.5.9.RELEASE",
+          "2.0.0.RELEASE",
+          "2.0.1.RELEASE",
+          "2.0.2.RELEASE",
+          "2.0.3.RELEASE",
+          "2.0.4.RELEASE",
+          "2.0.5.RELEASE",
+          "2.0.6.RELEASE",
+          "2.0.7.RELEASE",
+          "2.0.8.RELEASE",
+          "2.0.9.RELEASE",
+          "2.1.0.RELEASE",
+          "2.1.1.RELEASE",
+          "2.1.10.RELEASE",
+          "2.1.11.RELEASE",
+          "2.1.12.RELEASE",
+          "2.1.13.RELEASE",
+          "2.1.14.RELEASE",
+          "2.1.15.RELEASE",
+          "2.1.16.RELEASE",
+          "2.1.17.RELEASE",
+          "2.1.18.RELEASE",
+          "2.1.2.RELEASE",
+          "2.1.3.RELEASE",
+          "2.1.4.RELEASE",
+          "2.1.5.RELEASE",
+          "2.1.6.RELEASE",
+          "2.1.7.RELEASE",
+          "2.1.8.RELEASE",
+          "2.1.9.RELEASE",
+          "2.2.0.RELEASE",
+          "2.2.1.RELEASE",
+          "2.2.10.RELEASE",
+          "2.2.11.RELEASE",
+          "2.2.12.RELEASE",
+          "2.2.13.RELEASE",
+          "2.2.2.RELEASE",
+          "2.2.3.RELEASE",
+          "2.2.4.RELEASE",
+          "2.2.5.RELEASE",
+          "2.2.6.RELEASE",
+          "2.2.7.RELEASE",
+          "2.2.8.RELEASE",
+          "2.2.9.RELEASE",
+          "2.3.0.RELEASE",
+          "2.3.1.RELEASE",
+          "2.3.10.RELEASE",
+          "2.3.11.RELEASE",
+          "2.3.12.RELEASE",
+          "2.3.2.RELEASE",
+          "2.3.3.RELEASE",
+          "2.3.4.RELEASE",
+          "2.3.5.RELEASE",
+          "2.3.6.RELEASE",
+          "2.3.7.RELEASE",
+          "2.3.8.RELEASE",
+          "2.3.9.RELEASE",
+          "2.4.0",
+          "2.4.1",
+          "2.4.10",
+          "2.4.11",
+          "2.4.12",
+          "2.4.13",
+          "2.4.2",
+          "2.4.3",
+          "2.4.4",
+          "2.4.5",
+          "2.4.6",
+          "2.4.7",
+          "2.4.8",
+          "2.4.9",
+          "2.5.0",
+          "2.5.1",
+          "2.5.10",
+          "2.5.11",
+          "2.5.2",
+          "2.5.3",
+          "2.5.4",
+          "2.5.5",
+          "2.5.6",
+          "2.5.7",
+          "2.5.8",
+          "2.5.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-36p3-wjmg-h94x/GHSA-36p3-wjmg-h94x.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.springframework.boot:spring-boot-starter-web",
+          "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-web"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "2.6.0"
+              },
+              {
+                "fixed": "2.6.6"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "2.6.0",
+          "2.6.1",
+          "2.6.2",
+          "2.6.3",
+          "2.6.4",
+          "2.6.5"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-36p3-wjmg-h94x/GHSA-36p3-wjmg-h94x.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.springframework:spring-webflux",
+          "purl": "pkg:maven/org.springframework/spring-webflux"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "5.2.20.RELEASE"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.0.0.RELEASE",
+          "5.0.1.RELEASE",
+          "5.0.10.RELEASE",
+          "5.0.11.RELEASE",
+          "5.0.12.RELEASE",
+          "5.0.13.RELEASE",
+          "5.0.14.RELEASE",
+          "5.0.15.RELEASE",
+          "5.0.16.RELEASE",
+          "5.0.17.RELEASE",
+          "5.0.18.RELEASE",
+          "5.0.19.RELEASE",
+          "5.0.2.RELEASE",
+          "5.0.20.RELEASE",
+          "5.0.3.RELEASE",
+          "5.0.4.RELEASE",
+          "5.0.5.RELEASE",
+          "5.0.6.RELEASE",
+          "5.0.7.RELEASE",
+          "5.0.8.RELEASE",
+          "5.0.9.RELEASE",
+          "5.1.0.RELEASE",
+          "5.1.1.RELEASE",
+          "5.1.10.RELEASE",
+          "5.1.11.RELEASE",
+          "5.1.12.RELEASE",
+          "5.1.13.RELEASE",
+          "5.1.14.RELEASE",
+          "5.1.15.RELEASE",
+          "5.1.16.RELEASE",
+          "5.1.17.RELEASE",
+          "5.1.18.RELEASE",
+          "5.1.19.RELEASE",
+          "5.1.2.RELEASE",
+          "5.1.20.RELEASE",
+          "5.1.3.RELEASE",
+          "5.1.4.RELEASE",
+          "5.1.5.RELEASE",
+          "5.1.6.RELEASE",
+          "5.1.7.RELEASE",
+          "5.1.8.RELEASE",
+          "5.1.9.RELEASE",
+          "5.2.0.RELEASE",
+          "5.2.1.RELEASE",
+          "5.2.10.RELEASE",
+          "5.2.11.RELEASE",
+          "5.2.12.RELEASE",
+          "5.2.13.RELEASE",
+          "5.2.14.RELEASE",
+          "5.2.15.RELEASE",
+          "5.2.16.RELEASE",
+          "5.2.17.RELEASE",
+          "5.2.18.RELEASE",
+          "5.2.19.RELEASE",
+          "5.2.2.RELEASE",
+          "5.2.3.RELEASE",
+          "5.2.4.RELEASE",
+          "5.2.5.RELEASE",
+          "5.2.6.RELEASE",
+          "5.2.7.RELEASE",
+          "5.2.8.RELEASE",
+          "5.2.9.RELEASE"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-36p3-wjmg-h94x/GHSA-36p3-wjmg-h94x.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.springframework:spring-webflux",
+          "purl": "pkg:maven/org.springframework/spring-webflux"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "5.3.0"
+              },
+              {
+                "fixed": "5.3.18"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "5.3.0",
+          "5.3.1",
+          "5.3.10",
+          "5.3.11",
+          "5.3.12",
+          "5.3.13",
+          "5.3.14",
+          "5.3.15",
+          "5.3.16",
+          "5.3.17",
+          "5.3.2",
+          "5.3.3",
+          "5.3.4",
+          "5.3.5",
+          "5.3.6",
+          "5.3.7",
+          "5.3.8",
+          "5.3.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-36p3-wjmg-h94x/GHSA-36p3-wjmg-h94x.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.springframework.boot:spring-boot-starter-webflux",
+          "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-webflux"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "2.5.12"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "2.0.0.RELEASE",
+          "2.0.1.RELEASE",
+          "2.0.2.RELEASE",
+          "2.0.3.RELEASE",
+          "2.0.4.RELEASE",
+          "2.0.5.RELEASE",
+          "2.0.6.RELEASE",
+          "2.0.7.RELEASE",
+          "2.0.8.RELEASE",
+          "2.0.9.RELEASE",
+          "2.1.0.RELEASE",
+          "2.1.1.RELEASE",
+          "2.1.10.RELEASE",
+          "2.1.11.RELEASE",
+          "2.1.12.RELEASE",
+          "2.1.13.RELEASE",
+          "2.1.14.RELEASE",
+          "2.1.15.RELEASE",
+          "2.1.16.RELEASE",
+          "2.1.17.RELEASE",
+          "2.1.18.RELEASE",
+          "2.1.2.RELEASE",
+          "2.1.3.RELEASE",
+          "2.1.4.RELEASE",
+          "2.1.5.RELEASE",
+          "2.1.6.RELEASE",
+          "2.1.7.RELEASE",
+          "2.1.8.RELEASE",
+          "2.1.9.RELEASE",
+          "2.2.0.RELEASE",
+          "2.2.1.RELEASE",
+          "2.2.10.RELEASE",
+          "2.2.11.RELEASE",
+          "2.2.12.RELEASE",
+          "2.2.13.RELEASE",
+          "2.2.2.RELEASE",
+          "2.2.3.RELEASE",
+          "2.2.4.RELEASE",
+          "2.2.5.RELEASE",
+          "2.2.6.RELEASE",
+          "2.2.7.RELEASE",
+          "2.2.8.RELEASE",
+          "2.2.9.RELEASE",
+          "2.3.0.RELEASE",
+          "2.3.1.RELEASE",
+          "2.3.10.RELEASE",
+          "2.3.11.RELEASE",
+          "2.3.12.RELEASE",
+          "2.3.2.RELEASE",
+          "2.3.3.RELEASE",
+          "2.3.4.RELEASE",
+          "2.3.5.RELEASE",
+          "2.3.6.RELEASE",
+          "2.3.7.RELEASE",
+          "2.3.8.RELEASE",
+          "2.3.9.RELEASE",
+          "2.4.0",
+          "2.4.1",
+          "2.4.10",
+          "2.4.11",
+          "2.4.12",
+          "2.4.13",
+          "2.4.2",
+          "2.4.3",
+          "2.4.4",
+          "2.4.5",
+          "2.4.6",
+          "2.4.7",
+          "2.4.8",
+          "2.4.9",
+          "2.5.0",
+          "2.5.1",
+          "2.5.10",
+          "2.5.11",
+          "2.5.2",
+          "2.5.3",
+          "2.5.4",
+          "2.5.5",
+          "2.5.6",
+          "2.5.7",
+          "2.5.8",
+          "2.5.9"
+        ]
+      },
+      {
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-36p3-wjmg-h94x/GHSA-36p3-wjmg-h94x.json"
+        },
+        "package": {
+          "ecosystem": "Maven",
+          "name": "org.springframework.boot:spring-boot-starter-webflux",
+          "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-webflux"
+        },
+        "ranges": [
+          {
+            "events": [
+              {
+                "introduced": "2.6.0"
+              },
+              {
+                "fixed": "2.6.6"
+              }
+            ],
+            "type": "ECOSYSTEM"
+          }
+        ],
+        "versions": [
+          "2.6.0",
+          "2.6.1",
+          "2.6.2",
+          "2.6.3",
+          "2.6.4",
+          "2.6.5"
+        ]
+      }
+    ],
+    "aliases": [
+      "CVE-2022-22965"
+    ],
+    "database_specific": {
+      "cwe_ids": [
+        "CWE-74",
+        "CWE-94"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2022-03-31T18:30:50Z",
+      "nvd_published_at": "2022-04-01T23:15:00Z",
+      "severity": "CRITICAL"
+    },
+    "details": "Spring Framework prior to versions 5.2.20 and 5.3.18 contains a remote code execution vulnerability known as `Spring4Shell`. \n\n## Impact\n\nA Spring MVC or Spring WebFlux application running on JDK 9+ may be vulnerable to remote code execution (RCE) via data binding. The specific exploit requires the application to run on Tomcat as a WAR deployment. If the application is deployed as a Spring Boot executable jar, i.e. the default, it is not vulnerable to the exploit. However, the nature of the vulnerability is more general, and there may be other ways to exploit it.\n\nThese are the prerequisites for the exploit:\n- JDK 9 or higher\n- Apache Tomcat as the Servlet container\n- Packaged as WAR\n- `spring-webmvc` or `spring-webflux` dependency\n\n## Patches\n\n- Spring Framework [5.3.18](https://github.com/spring-projects/spring-framework/releases/tag/v5.3.18) and [5.2.20](https://github.com/spring-projects/spring-framework/releases/tag/v5.2.20.RELEASE)\n- Spring Boot [2.6.6](https://github.com/spring-projects/spring-boot/releases/tag/v2.6.6) and [2.5.12](https://github.com/spring-projects/spring-boot/releases/tag/v2.5.12)\n\n## Workarounds\n\nFor those who are unable to upgrade, leaked reports recommend setting `disallowedFields` on `WebDataBinder` through an `@ControllerAdvice`. This works generally, but as a centrally applied workaround fix, may leave some loopholes, in particular if a controller sets `disallowedFields` locally through its own `@InitBinder` method, which overrides the global setting.\n\nTo apply the workaround in a more fail-safe way, applications could extend `RequestMappingHandlerAdapter` to update the `WebDataBinder` at the end after all other initialization. In order to do that, a Spring Boot application can declare a `WebMvcRegistrations` bean (Spring MVC) or a `WebFluxRegistrations` bean (Spring WebFlux).",
+    "id": "GHSA-36p3-wjmg-h94x",
+    "modified": "2025-10-22T19:34:48.935927Z",
+    "published": "2022-03-31T18:30:50Z",
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-22965"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/spring-projects/spring-framework/commit/002546b3e4b8d791ea6acccb81eb3168f51abb15"
+      },
+      {
+        "type": "WEB",
+        "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-254054.pdf"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/spring-projects/spring-boot/releases/tag/v2.5.12"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/spring-projects/spring-boot/releases/tag/v2.6.6"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://github.com/spring-projects/spring-framework"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/spring-projects/spring-framework/releases/tag/v5.2.20.RELEASE"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/spring-projects/spring-framework/releases/tag/v5.3.18"
+      },
+      {
+        "type": "WEB",
+        "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2022-0005"
+      },
+      {
+        "type": "WEB",
+        "url": "https://spring.io/blog/2022/03/31/spring-framework-rce-early-announcement"
+      },
+      {
+        "type": "WEB",
+        "url": "https://tanzu.vmware.com/security/cve-2022-22965"
+      },
+      {
+        "type": "WEB",
+        "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-java-spring-rce-Zx9GUc67"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-22965"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.kb.cert.org/vuls/id/970766"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/166713/Spring4Shell-Code-Execution.html"
+      },
+      {
+        "type": "WEB",
+        "url": "http://packetstormsecurity.com/files/167011/Spring4Shell-Spring-Framework-Class-Property-Remote-Code-Execution.html"
+      }
+    ],
+    "schema_version": "1.9.0",
+    "severity": [
+      {
+        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:H",
+        "type": "CVSS_V3"
+      }
+    ],
+    "summary": "Remote Code Execution in Spring Framework"
+  },
+  "pages": {
+    "https://github.com/spring-projects/spring-boot/releases/tag/v2.5.12": {
+      "text": "Release v2.5.12 \u00b7 spring-projects/spring-boot \u00b7 GitHub\n\nRepository navigation\nv2.5.12\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nNo results found\nView all tags\nspring-builds\nreleased this\n31 Mar 13:26\n\u00b7\n30376 commits\nto main\nsince this release\nv2.5.12\n35105a0\n\ud83d\udc1e Bug Fixes\nMustacheAutoConfiguration in a Servlet web application fails with a ClassNotFoundException when Spring MVC is not on the classpath #30456\n\ud83d\udcd4 Documentation\nJavadoc of org.springframework.boot.gradle.plugin.ResolveMainClassName.setClasspath(Object) is inaccurate #30468\nDocument that @DefaultValue can be used on a record component #30460\n\ud83d\udd28 Dependency Upgrades\nUpgrade to Jackson Bom 2.12.6.20220326 #30477\nUpgrade to Spring Framework 5.3.18 #30491\n\u2764\ufe0f Contributors\nWe'd like to thank all the contributors who worked on this release!\n@quaff\n@eddumelendez\n@candrews\nAssets\n2\nLoading\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83d\udc4d\n2\ntadlakha9 and PrabhuMathi reacted with thumbs up emoji\n\ud83c\udf89\n5\nhusseyd, basisbit, mugioka, swissbuechi, and avaljot reacted with hooray emoji\n\ud83d\ude80\n7\nhasanbakhtiar, luizleite-hotmart, erwan-boulard, dsarlo-viso, mugioka, swissbuechi, and avaljot reacted with rocket emoji\nAll reactions\n\ud83d\udc4d\n2 reactions\n\ud83c\udf89\n5 reactions\n\ud83d\ude80\n7 reactions\n11 people reacted"
+    },
+    "https://github.com/spring-projects/spring-boot/releases/tag/v2.6.6": {
+      "text": "Release v2.6.6 \u00b7 spring-projects/spring-boot \u00b7 GitHub\n\nRepository navigation\nv2.6.6\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nNo results found\nView all tags\nspring-builds\nreleased this\n31 Mar 14:29\n\u00b7\n28772 commits\nto main\nsince this release\nv2.6.6\n25c233f\n\ud83d\udc1e Bug Fixes\nMustacheAutoConfiguration in a Servlet web application fails with a ClassNotFoundException when Spring MVC is not on the classpath #30475\n\ud83d\udcd4 Documentation\nJavadoc of org.springframework.boot.gradle.plugin.ResolveMainClassName.setClasspath(Object) is inaccurate #30469\nDocument that @DefaultValue can be used on a record component #30465\nRemove redundant Javadoc #30446\n\ud83d\udd28 Dependency Upgrades\nUpgrade to Jackson Bom 2.13.2.20220328 #30478\nUpgrade to Spring Framework 5.3.18 #30492\n\u2764\ufe0f Contributors\nWe'd like to thank all the contributors who worked on this release!\n@quaff\n@vikeychen\n@eddumelendez\n@candrews\nAssets\n2\nLoading\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83c\udf89\n20\nhusseyd, cxjava, weikangchia, moarychan, sungjk0, YutaKohashi, derTobsch, Alfagun74, PeterJakubik, djselzlein, and 10 more reacted with hooray emoji\n\ud83d\ude80\n38\nfstricker-optica, celcius112, Vity01, DamianFekete, wyfrel, adamklinkosz, cleankod, matf, beckerdennis, joschs, and 28 more reacted with rocket emoji\n\ud83d\udc40\n6\nAlfagun74, csh0034, lixlqwo, andreibaptista, thisguy726, and dmottarcn reacted with eyes emoji\nAll reactions\n\ud83c\udf89\n20 reactions\n\ud83d\ude80\n38 reactions\n\ud83d\udc40\n6 reactions\n51 people reacted"
+    },
+    "https://github.com/spring-projects/spring-framework": {
+      "text": "GitHub - spring-projects/spring-framework: Spring Framework \u00b7 GitHub\n\nRepository navigation\nspring-framework\nPublic\nNotificationsYou must be signed in to change notification settings\nFork39.3k (39.3k)\nStar60.3k (60.3k)You must be signed in to star a repository\nAbout\nSpring Framework\nspring.io/projects/spring-framework\nTopics\nspringspring-frameworkspring-mvc\nResources\nReadme\nApache-2.0 license\nCode of conduct\nCode of conduct\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n60.3k stars\nWatchers\n3.3k watching\nForks\n39.3k forks\nReport repository\nmain\nBranchesTags\nGo to file\nCode\nOpen more actions menu\nLatest commit\nHistory\n36,157 Commits\n36,157 Commits\nFolders and files\nNameName\nLast commit message\nLast commit date\n.github\n.github\n.idea\n.idea\nbuildSrc\nbuildSrc\nframework-api\nframework-api\nframework-bom\nframework-bom\nframework-docs\nframework-docs\nframework-platform\nframework-platform\ngradle\ngradle\nintegration-tests\nintegration-tests\nspring-aop\nspring-aop\nspring-aspects\nspring-aspects\nspring-beans\nspring-beans\nspring-context-indexer\nspring-context-indexer\nspring-context-support\nspring-context-support\nspring-context\nspring-context\nspring-core-test\nspring-core-test\nspring-core\nspring-core\nspring-expression\nspring-expression\nspring-instrument\nspring-instrument\nspring-jdbc\nspring-jdbc\nspring-jms\nspring-jms\nspring-messaging\nspring-messaging\nspring-orm\nspring-orm\nspring-oxm\nspring-oxm\nspring-r2dbc\nspring-r2dbc\nspring-test\nspring-test\nspring-tx\nspring-tx\nspring-web\nspring-web\nspring-webflux\nspring-webflux\nspring-webmvc\nspring-webmvc\nspring-websocket\nspring-websocket\nsrc\nsrc\n.editorconfig\n.editorconfig\n.gitattributes\n.gitattributes\n.gitignore\n.gitignore\n.sdkmanrc\n.sdkmanrc\nAGENTS.md\nAGENTS.md\nCONTRIBUTING.md\nCONTRIBUTING.md\nLICENSE\nLICENSE\nNOTICE\nNOTICE\nREADME.md\nREADME.md\nSECURITY.md\nSECURITY.md\nbuild.gradle\nbuild.gradle\ngradle.properties\ngradle.properties\ngradlew\ngradlew\ngradlew.bat\ngradlew.bat\nimport-into-eclipse.md\nimport-into-eclipse.md\nimport-into-intellij-idea.md\nimport-into-intellij-idea.md\nsettings.gradle\nsettings.gradle\nView all files\nRepository files navigation\nSpring Framework\nThis is the home of the Spring Framework: the foundation for all Spring projects. Collectively the Spring Framework and the family of Spring projects are often referred to simply as \"Spring\".\nSpring provides everything required beyond the Java programming language for creating enterprise applications for a wide range of scenarios and architectures. Please read the Overview section of the reference documentation for a more complete introduction.\nCode of Conduct\nThis project is governed by the Spring Code of Conduct. By participating, you are expected to uphold this code of conduct. Please report unacceptable behavior to spring-code-of-conduct@spring.io.\nAccess to Binaries\nFor access to artifacts or a distribution zip, see the Spring Framework Artifacts wiki page.\nDocumentation\nThe Spring Framework maintains reference documentation (published and source), GitHub wiki pages, and an\nAPI reference. There are also guides and tutorials across Spring projects.\nMicro-Benchmarks\nSee the Micro-Benchmarks wiki page.\nBuild from Source\nSee the Build from Source section of the CONTRIBUTING.md file.\nContinuous Integration Builds\nCI builds are defined with GitHub Actions workflows.\nStay in Touch\nFollow @SpringCentral, @SpringFramework, and its team members on \ud835\udd4f. In-depth articles can be found at The Spring Blog, and releases are announced via our releases feed.\nLicense\nThe Spring Framework is released under version 2.0 of the Apache License.\nAbout\nSpring Framework\nspring.io/projects/spring-framework\nTopics\nspringspring-frameworkspring-mvc\nResources\nReadme\nApache-2.0 license\nCode of conduct\nCode of conduct\nContributing\nContributing\nSecurity policy\nSecurity policy\nActivity\nCustom properties\nStars\n60.3k stars\nWatchers\n3.3k watching\nForks\n39.3k forks\nReport repository\nReleases\nUsed by\nContributors\nLanguages"
+    },
+    "https://github.com/spring-projects/spring-framework/commit/002546b3e4b8d791ea6acccb81eb3168f51abb15": {
+      "text": "Refine PropertyDescriptor filtering \u00b7 spring-projects/spring-framework@002546b \u00b7 GitHub\n\nRepository navigation\nCommit 002546b\nBrowse filesBrowse the repository at this point in the historyBrowse files\nbclozel\ncommitted\nRefine PropertyDescriptor filtering\nRestrict property paths under `Class` and properties of types\n`ClassLoader` or `ProtectionDomain`.\n1 parent 1627f57 commit 002546b\nCopy full SHA for 002546b\n1 file changed\n+14-4Lines changed: 14 additions & 4 deletions\nFile tree\nExpand file treeCollapse file tree\nOpen diff view settings\nFilter options\nspring-beans/src/main/java/org/springframework/beans\nCachedIntrospectionResults.java\nExpand file treeCollapse file tree\nOpen diff view settings\nCollapse file\n\u200espring-beans/src/main/java/org/springframework/beans/CachedIntrospectionResults.java\u200e\nCopy file name to clipboardExpand all lines: spring-beans/src/main/java/org/springframework/beans/CachedIntrospectionResults.java\n+14-4Lines changed: 14 additions & 4 deletions\nOriginal file line numberDiff line numberDiff line change\n@@ -1,5 +1,5 @@\n11\n/*\n2-\n* Copyright 2002-2020 the original author or authors.\n2+\n* Copyright 2002-2022 the original author or authors.\n33\n*\n44\n* Licensed under the Apache License, Version 2.0 (the \"License\");\n55\n* you may not use this file except in compliance with the License.\n@@ -22,6 +22,7 @@\n2222\nimport java.beans.PropertyDescriptor;\n2323\nimport java.lang.reflect.Method;\n2424\nimport java.lang.reflect.Modifier;\n25+\nimport java.security.ProtectionDomain;\n2526\nimport java.util.Collections;\n2627\nimport java.util.HashSet;\n2728\nimport java.util.LinkedHashMap;\n@@ -286,9 +287,13 @@ private CachedIntrospectionResults(Class<?> beanClass) throws BeansException {\n286287\n// This call is slow so we do it once.\n287288\nPropertyDescriptor[] pds = this.beanInfo.getPropertyDescriptors();\n288289\nfor (PropertyDescriptor pd : pds) {\n289-\nif (Class.class == beanClass &&\n290-\n(\"classLoader\".equals(pd.getName()) || \"protectionDomain\".equals(pd.getName()))) {\n291-\n// Ignore Class.getClassLoader() and getProtectionDomain() methods - nobody needs to bind to those\n290+\nif (Class.class == beanClass && (!\"name\".equals(pd.getName()) && !pd.getName().endsWith(\"Name\"))) {\n291+\n// Only allow all name variants of Class properties\n292+\ncontinue;\n293+\n}\n294+\nif (pd.getPropertyType() != null && (ClassLoader.class.isAssignableFrom(pd.getPropertyType())\n295+\n|| ProtectionDomain.class.isAssignableFrom(pd.getPropertyType()))) {\n296+\n// Ignore ClassLoader and ProtectionDomain types - nobody needs to bind to those\n292297\ncontinue;\n293298\n}\n294299\nif (logger.isTraceEnabled()) {\n@@ -337,6 +342,11 @@ private void introspectInterfaces(Class<?> beanClass, Class<?> currClass, Set<St\n337342\n// GenericTypeAwarePropertyDescriptor leniently resolves a set* write method\n338343\n// against a declared read method, so we prefer read method descriptors here.\n339344\npd = buildGenericTypeAwarePropertyDescriptor(beanClass, pd);\n345+\nif (pd.getPropertyType() != null && (ClassLoader.class.isAssignableFrom(pd.getPropertyType())\n346+\n|| ProtectionDomain.class.isAssignableFrom(pd.getPropertyType()))) {\n347+\n// Ignore ClassLoader and ProtectionDomain types - nobody needs to bind to those\n348+\ncontinue;\n349+\n}\n340350\nthis.propertyDescriptors.put(pd.getName(), pd);\n341351\nMethod readMethod = pd.getReadMethod();\n342352\nif (readMethod != null) {\n0 commit comments\nComments\n0 (0)"
+    },
+    "https://github.com/spring-projects/spring-framework/releases/tag/v5.2.20.RELEASE": {
+      "text": "Release v5.2.20.RELEASE \u00b7 spring-projects/spring-framework \u00b7 GitHub\n\nRepository navigation\nv5.2.20.RELEASE\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nNo results found\nView all tags\nspring-builds\nreleased this\n31 Mar 10:33\n\u00b7\n15169 commits\nto main\nsince this release\nv5.2.20.RELEASE\ncfa701b\n\u2b50 New Features\nRestrict access to property paths on Class references #28262\nImprove diagnostics in SpEL for large array creation #28257\nAssets\n2\nLoading\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83d\udc4d\n12\nilgrosso, noseidel, genidoxnick, ahgaoyong, s-kharitonov, ahubold, hytl, daqingchaowangle, gxrj, emrygun, and 2 more reacted with thumbs up emoji\n\ud83d\ude04\n1\ndaqingchaowangle reacted with laugh emoji\nAll reactions\n\ud83d\udc4d\n12 reactions\n\ud83d\ude04\n1 reaction\n12 people reacted"
+    },
+    "https://github.com/spring-projects/spring-framework/releases/tag/v5.3.18": {
+      "text": "Release v5.3.18 \u00b7 spring-projects/spring-framework \u00b7 GitHub\n\nRepository navigation\nv5.3.18\nCompare\nChoose a tag to compare\nSorry, something went wrong.\nFilter\nLoading\nSorry, something went wrong.\nUh oh!\nThere was an error while loading. Please reload this page.\nNo results found\nView all tags\nspring-builds\nreleased this\n31 Mar 09:41\n\u00b7\n12885 commits\nto main\nsince this release\nv5.3.18\n707a24c\n\u2b50 New Features\nRestrict access to property paths on Class references #28261\nIntroduce cancel(boolean mayInterruptIfRunning) in ScheduledTask #28233\n\ud83d\udc1e Bug Fixes\nMove off deprecated API in SessionTransactionData #28234\n\ud83d\udcd4 Documentation\nIntroduce warnings in documentation of SerializationUtils #28246\nUpdate copyright date in reference manual #28237\n@Transactional test does not execute all JPA lifecycle callback methods #28228\n\u2764\ufe0f Contributors\nWe'd like to thank all the contributors who worked on this release!\n@izeye\n@quaff\nAssets\n2\nLoading\nUh oh!\nThere was an error while loading. Please reload this page.\n\ud83d\udc4d\n15\nmagJ, luozhenyu, Felk, noseidel, janesser, hzxjy1, ahgaoyong, liu17584439, jasksingv1sa, ahubold, and 5 more reacted with thumbs up emoji\n\ud83c\udf89\n1\najannair reacted with hooray emoji\n\u2764\ufe0f\n1\ncnellekeri reacted with heart emoji\nAll reactions\n\ud83d\udc4d\n15 reactions\n\ud83c\udf89\n1 reaction\n\u2764\ufe0f\n1 reaction\n16 people reacted"
+    }
+  },
+  "recorded_at": "2026-12-12"
+}

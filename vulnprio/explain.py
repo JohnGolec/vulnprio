@@ -157,18 +157,29 @@ def finding_key(ranked: RankedFinding) -> str:
     return advisory.cve_id or advisory.id
 
 
+def neutralize(text: str, limit: int) -> str:
+    """Drop anything that could imitate a delimiter and non-printing characters, then
+    truncate to ``limit`` characters."""
+    cleaned = re.sub(r"<{3,}|>{3,}", "", text)
+    cleaned = "".join(ch for ch in cleaned if ch.isprintable() or ch in "\n\t")
+    if len(cleaned) > limit:
+        cleaned = cleaned[:limit] + " [truncated]"
+    return cleaned
+
+
+def wrap_untrusted(
+    text: str, limit: int, *, open_marker: str = ADVISORY_OPEN, close_marker: str = ADVISORY_CLOSE
+) -> str:
+    """Bound, neutralize and delimit third-party text (guardrail 2; reused by the agent)."""
+    return f"{open_marker}\n{neutralize(text, limit)}\n{close_marker}"
+
+
 def wrap_advisory_text(advisory: Advisory, limit: int) -> str:
     """Guardrail 2: bound, neutralize and delimit untrusted advisory text."""
     parts = [advisory.summary.strip()]
     if advisory.details.strip() and advisory.details.strip() != parts[0]:
         parts.append(advisory.details.strip())
-    raw = "\n\n".join(p for p in parts if p)
-    # Drop anything that could imitate a delimiter, and non-printing characters.
-    cleaned = re.sub(r"<{3,}|>{3,}", "", raw)
-    cleaned = "".join(ch for ch in cleaned if ch.isprintable() or ch in "\n\t")
-    if len(cleaned) > limit:
-        cleaned = cleaned[:limit] + " [truncated]"
-    return f"{ADVISORY_OPEN}\n{cleaned}\n{ADVISORY_CLOSE}"
+    return wrap_untrusted("\n\n".join(p for p in parts if p), limit)
 
 
 def finding_payload(ranked: RankedFinding, advisory_limit: int) -> dict[str, Any]:
