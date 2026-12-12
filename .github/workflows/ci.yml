@@ -43,6 +43,13 @@ jobs:
       - name: Test
         run: pytest
 
+      - name: Agent eval (offline replay)
+        # Replays recorded tool responses and model replies: no network, no API key.
+        # Fails if precision drops below [agent] eval_min_precision or the recording is stale.
+        env:
+          VULNPRIO_MODEL: claude-opus-5-5  # selects evals/agent/recordings/<model>.json
+        run: vulnprio eval-agent
+
       - name: Audit dependencies
         # Audits every installed dependency; vulnprio itself is editable and skipped.
         run: pip-audit --skip-editable
