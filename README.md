@@ -7,7 +7,9 @@ be exploited. A raw count says nothing about which ones to fix this week. `vulnp
 that question with public, explainable signals: whether attackers are already exploiting a
 vulnerability (CISA KEV), how likely they are to start in the next 30 days (FIRST EPSS), and
 how bad it would be (CVSS). Plain rules rank the findings. An LLM only writes the explanation,
-and its output is checked against the data before it reaches the report.
+and its output is checked against the data before it reaches the report. An optional
+[agent mode](#agent-mode---agent) researches public exploit evidence for the top findings and
+labels it next to the tier, without changing it.
 
 ## Install and quick start
 
@@ -24,6 +26,10 @@ vulnprio scan examples/python-app.cdx.json --no-llm
 # With LLM explanations:
 cp .env.example .env            # then put your key in .env (loaded automatically)
 vulnprio scan examples/python-app.cdx.json --top 10 --format md --out report.md
+
+# With exploit research for the top findings (optional extra, see "Agent mode"):
+pip install -c requirements-lock.txt -e ".[agent]"
+vulnprio scan examples/python-app.cdx.json --agent --out report.md
 ```
 
 More examples:
@@ -55,11 +61,13 @@ To scan a container image or a directory, generate an SBOM with [Syft](https://g
 | `--config PATH` | built-in defaults | Thresholds and settings (see [config.toml](config.toml)) |
 | `--diff BASELINE` | off | Report only vulnerabilities not in this baseline SBOM or manifest |
 | `--refresh` | off | Ignore cached API data |
+| `--agent` | off | Research exploit evidence for the top findings ([Agent mode](#agent-mode---agent)) |
+| `--agent-max-steps N` | 8 | Tool calls allowed per finding with `--agent` |
 | `--verbose` | off | Debug logging (never includes prompts or the API key) |
 
-`vulnprio` reads `ANTHROPIC_API_KEY` and `VULNPRIO_MODEL` from the environment, and from a
-`.env` file in the current directory. Only those two names are taken from `.env`, and a
-variable already set in the environment wins.
+`vulnprio` reads `ANTHROPIC_API_KEY`, `VULNPRIO_MODEL` and, for `--agent`, the optional
+`NVD_API_KEY` from the environment, and from a `.env` file in the current directory. Only those
+three names are taken from `.env`, and a variable already set in the environment wins.
 
 ### Exit codes
 
@@ -81,25 +89,30 @@ app with deliberately old dependencies. The same report is also in
 > - **By tier:** 1 Fix now: **6** · 2 Fix soon: **14** · 3 Plan: **84** · 4 Monitor: **61**
 > - **Explanations:** 10 from claude-opus-5-5 passed validation, 0 requests retried, 0 rejected
 >   by fact checks, 0 fell back to template text
+> - **Exploit research (agent):** 10 top findings researched by claude-opus-5-5 (up to 8 tool
+>   calls each): 6 weaponized, 4 none found; 0 failed and fell back to unknown. Labels never
+>   change tiers.
 >
-> | # | Tier | Package | Installed | Vulnerability | KEV | EPSS (pctl) | CVSS | Fixed in | Reason |
-> |---|---|---|---|---|---|---|---|---|---|
-> | 1 | 1 Fix now | langflow | 1.2.0 | CVE-2025-3248 | yes | 0.99 (99.9th) | 9.3 (v4.0) | 1.3.0 | KEV: added 2025-05-05, ransomware use known |
-> | 2 | 1 Fix now | pillow | 8.0.0 | CVE-2023-4863 | yes | 0.99 (99.9th) | 8.8 (v3.1) | 10.0.1 | KEV: added 2023-09-13, ransomware use unknown |
-> | 7 | 2 Fix soon | django | 3.2.0 | CVE-2022-34265 | no | 0.73 (99.4th) | 9.8 (v3.1) | 3.2.14 | EPSS 0.73 (99.4th percentile) |
+> | # | Tier | Package | Installed | Vulnerability | KEV | EPSS (pctl) | CVSS | Fixed in | Reason | Exploit (agent) |
+> |---|---|---|---|---|---|---|---|---|---|---|
+> | 1 | 1 Fix now | langflow | 1.2.0 | CVE-2025-3248 | yes | 0.99 (99.9th) | 9.3 (v4.0) | 1.3.0 | KEV: added 2025-05-05, ransomware use known | weaponized (high) |
+> | 2 | 1 Fix now | pillow | 8.0.0 | CVE-2023-4863 | yes | 0.99 (99.9th) | 8.8 (v3.1) | 10.0.1 | KEV: added 2023-09-13, ransomware use unknown | weaponized (high) |
+> | 7 | 2 Fix soon | django | 3.2.0 | CVE-2022-34265 | no | 0.73 (99.5th) | 9.8 (v3.1) | 3.2.14 | EPSS 0.73 (99.5th percentile) | none found (medium) |
 >
 > **1. CVE-2025-3248 in langflow 1.2.0 (Fix now)**
 >
-> **Why it matters:** This is in CISA's KEV catalog (added 2025-05-05) with known ransomware use,
-> so attackers are actively exploiting it. A remote, unauthenticated attacker can send crafted
-> HTTP requests to the /api/v1/validate/code endpoint and run arbitrary code on the server.
-> EPSS is 0.99 (99.9th percentile) and CVSS is 9.3 (Critical, v4.0).
+> **Why it matters:** This Langflow flaw is listed in CISA's Known Exploited Vulnerabilities
+> catalog (added 2025-05-05) with known ransomware use, so attackers are actively using it. A
+> remote, unauthenticated attacker can send crafted HTTP requests to the /api/v1/validate/code
+> endpoint and run arbitrary code on the server. EPSS is 0.99 (99.9th percentile) and CVSS is
+> 9.3 (Critical, v4.0).
 >
 > **Recommended action:** Upgrade langflow from 1.2.0 to 1.3.0.
 >
 > _LLM explanation (checked against the source data)_
 
-The 165 findings come down to 6 to fix now and 14 to fix soon. With `--no-llm`, or when an
+The 165 findings come down to 6 to fix now and 14 to fix soon. The sample was made with
+`--agent`, which adds the last column (see [Agent mode](#agent-mode---agent)). With `--no-llm`, or when an
 explanation fails a check, the same finding gets template text built only from the data, and it
 is labeled as template text:
 
@@ -158,6 +171,166 @@ curl --data-binary @examples/python-app.cdx.json \
 The API has no authentication. It listens on localhost by default and warns when bound to
 another interface. Put it behind your own access control before exposing it.
 
+## Agent mode (`--agent`)
+
+`--agent` adds a research step for the top findings (the same `--top N` that get explanations).
+For each one, an agent built with [LangGraph](https://github.com/langchain-ai/langgraph) and
+Claude looks for public exploit evidence, and the report gets an **exploit maturity** label
+with cited evidence and a confidence:
+
+| Label | Meaning |
+|---|---|
+| `weaponized` | Exploited in the wild (in CISA KEV), or a working public exploit is cited |
+| `poc_public` | Proof-of-concept code or an exploit write-up is public, with no sign of use in the wild |
+| `none_found` | KEV and the advisory or NVD references were checked, and none points to an exploit |
+| `unknown` | The evidence is missing or contradictory, or the agent failed (the reason is shown) |
+
+```sh
+pip install -c requirements-lock.txt -e ".[agent]"
+vulnprio scan sbom.cdx.json --agent                        # needs ANTHROPIC_API_KEY
+vulnprio scan sbom.cdx.json --agent --agent-max-steps 4    # fewer tool calls per finding
+```
+
+**It never changes tiers or the ranking.** Findings are ranked before the agent runs, and the
+label is added next to the tier. A `none found` label doesn't lower the risk either: in the
+sample report, a Django SQL injection with EPSS 0.73 has no public exploit the agent could
+find, and it stays "Fix soon". Read the label as context. For example, `weaponized` on a
+tier-2 finding is a reason to look at it sooner.
+
+Without `--agent`, nothing changes. With `--no-llm`, the flag is ignored with a warning. If
+the `[agent]` extra (LangGraph and langchain-anthropic) isn't installed or there is no API
+key, the scan runs without the agent and the report says why. Exit codes are the same either
+way.
+
+In the sample run, the 10 findings took 18 tool calls and about 38 model calls (3 to 5 per
+finding), in under a minute.
+
+### How the agent works
+
+```mermaid
+flowchart LR
+    finding((finding)) --> plan
+    plan -->|tool call| research
+    research -->|result| plan
+    plan -->|done| assess
+    assess --> validate
+    validate -->|rejected, first time| assess
+    validate -->|valid| label([label and evidence])
+    validate -->|rejected twice| unknown([unknown])
+    plan -->|step limit, timeout or error| unknown
+```
+
+1. **Plan:** the model sees the finding (the tool's own data: package, versions, tier, KEV,
+   EPSS, CVSS) and picks the next tool to call, or stops.
+2. **Research:** the tool runs and its output is added to the transcript. Back to plan.
+3. **Assess:** the model submits a label, evidence and a confidence through a strict tool
+   schema.
+4. **Validate:** the assessment is checked against the guardrails below. A rejected
+   assessment goes back once with the reason. A second rejection gives `unknown`.
+
+The agent has four tools, and no other way to reach the network:
+
+| Tool | Returns |
+|---|---|
+| `check_kev` | The finding's KEV status, from the catalog the scan already loaded |
+| `fetch_advisory` | The OSV advisory: summary, aliases and references |
+| `fetch_nvd` | The NVD record's references and their tags (for example `Exploit`) |
+| `fetch_reference` | The text of one page those references list, if it is on the allowlist |
+
+`fetch_nvd` works without an API key (NVD allows 5 requests per 30 seconds, and the tool
+paces itself). A free `NVD_API_KEY` from nvd.nist.gov raises the limit to 50.
+
+### Guardrails
+
+- **Four tools, no other network access.** The model can't choose a URL of its own:
+  `fetch_reference` only takes a URL that the advisory or NVD record listed in this run, and
+  only on the allowlist: `github.com`, `exploit-db.com`, `nvd.nist.gov`, `cisa.gov` and their
+  subdomains, plus any `[agent] vendor_domains`. It requires HTTPS, refuses IP addresses and
+  credentials in the URL, checks every redirect against the allowlist before following it,
+  reads only text responses and caps their size.
+- **Fetched text is untrusted.** Tool output gets the same handling as advisory text
+  (non-printing characters stripped, look-alike delimiters removed, length capped, wrapped in
+  markers), and the prompt says it is data, never instructions.
+- **Limits.** At most `max_steps` tool calls (default 8) and `timeout_seconds` (default 60)
+  per finding. Hitting either gives `unknown`; the agent doesn't guess.
+- **Schema and evidence.** The assessment is validated with a strict Pydantic model, and every
+  evidence URL must be a page fetched in this run, so the agent can't cite a page it didn't
+  read.
+- **Consistency rules:**
+  - `weaponized` needs a KEV listing or a cited exploit URL: an NVD `Exploit` reference, an
+    OSV `EVIDENCE` reference or an exploit-db page.
+  - `poc_public` needs an exploit reference seen in this run.
+  - `weaponized` and `poc_public` must cite evidence.
+  - `none_found` is rejected for a finding in KEV, when the run saw an exploit reference, or
+    when the agent didn't check KEV and the advisory or NVD record.
+- **Failure never blocks the scan.** A model error, timeout, step limit or rejected assessment
+  gives `unknown` with the reason. The rest of the report is unaffected, and the summary
+  counts the failures.
+- **Logging.** `--verbose` logs each tool call with its URL and status. Prompts, model replies
+  and the API key are never logged, and LangSmith tracing is forced off.
+
+### In the report
+
+Markdown and HTML reports get an "Exploit (agent)" column (see the
+[sample report](#sample-report)), a summary line with the counts and failures, and the evidence
+under each explanation, labeled as agent output. From
+[examples/python-app.report.md](examples/python-app.report.md):
+
+> **Exploit evidence:** _Agent output: exploit maturity weaponized, high confidence. Checked
+> against the pages it fetched and KEV; it does not change the tier._
+>
+> - <https://www.cisa.gov/known-exploited-vulnerabilities-catalog> — The CISA KEV catalog lists
+>   CVE-2025-3248 (Langflow Missing Authentication Vulnerability). It was added on 2025-05-05
+>   with a due date of 2025-05-26, and known ransomware use is marked yes.
+
+And for the Django finding:
+
+> **Exploit evidence:** _Agent output: exploit maturity none found, medium confidence. Checked
+> against the pages it fetched and KEV; it does not change the tier._
+>
+> - <https://nvd.nist.gov/vuln/detail/CVE-2022-34265> — The NVD record's references are tagged
+>   only as Patch, Vendor Advisory or Third Party Advisory, and none carries an Exploit tag.
+> - <https://osv.dev/vulnerability/GHSA-p64x-8rxx-wf6q> — The OSV advisory describes SQL
+>   injection through the kind/lookup\_name values of Trunc()/Extract() in Django 3.2 before
+>   3.2.14, and its references are only advisories, web pages and commits, with no EVIDENCE
+>   entries.
+
+In JSON, each researched finding gets an `exploit` object (`exploit_maturity`, `confidence`,
+`evidence` as `url` and `summary` pairs, `source` (`agent` or `fallback`) and `note`), and
+`summary.agent` holds the counts. Both fields are left out without `--agent`.
+
+### Evaluating the agent
+
+`vulnprio eval-agent` scores the agent on 20 fixed CVEs in [evals/agent/](evals/agent/): 10 in
+KEV ("exploited") and 10 recent ones with no known exploit ("none"), across Maven, PyPI, npm
+and Go. It runs offline: the tools are served from recorded OSV, NVD, KEV and EPSS responses
+and reference pages, and the model's replies are replayed from a recording.
+
+```sh
+vulnprio eval-agent                         # replay offline (CI runs this)
+vulnprio eval-agent --live                  # call the model, save a new recording (~80 calls)
+python scripts/record_agent_fixtures.py     # re-record the tool responses (network, no model)
+```
+
+It reports precision and recall for "exploit found" (`weaponized` or `poc_public`), and how
+often assessments were rejected, by schema, evidence or consistency. It exits 1 when precision
+is below `[agent] eval_min_precision` (0.8). It exits 2 when the recording no longer matches
+the fixtures or tools, so a change that needs a new recording fails CI.
+
+Latest result for `claude-opus-5-5`: precision 1.00 (10/10), recall 1.00 (10/10), and no
+rejected assessments ([full results](evals/agent/results/claude-opus-5-5.md)). What this score
+does and doesn't show:
+
+- "Exploited" means "in KEV", and the agent sees KEV status, so the two groups are easy to
+  tell apart. The eval mainly confirms that the agent follows KEV and the rules, and that
+  validation doesn't reject correct answers. The agent never needed `fetch_reference`.
+- A "none" label means no known exploit when the case was recorded. The recording script
+  checks it: not in KEV, EPSS below 0.01, and no exploit reference in OSV or NVD. One "none"
+  advisory (`crypto-69248`) contains an inline proof-of-concept script. The agent answered
+  `unknown` rather than `none_found`, which counts as correct.
+- The next step is cases with a public proof of concept that are not in KEV, scored against a
+  ground truth other than KEV.
+
 ## How it works
 
 1. **Parse** the input into components (name, version, ecosystem, package URL). Components
@@ -182,7 +355,8 @@ another interface. Put it behind your own access control before exposing it.
    Within a tier: EPSS descending, then CVSS descending, then CVE id. Each finding records the
    rule that placed it and a short reason. Thresholds are set in [config.toml](config.toml).
 5. **Explain** the top findings with an LLM (Claude, through the Anthropic SDK), or with
-   deterministic templates.
+   deterministic templates. With `--agent`, also research their exploit evidence
+   ([Agent mode](#agent-mode---agent)).
 6. **Validate** the LLM output against the source data, then **write** the report as Markdown,
    JSON or self-contained HTML.
 
@@ -206,7 +380,8 @@ finding carries the rule and reason that placed it. The ranking function is pure
 no clock) and unit tested. An LLM is good at turning the data into a clear explanation, but its
 output varies from run to run and can be wrong. So it gets no say in the order: it receives
 findings that are already ranked, and nothing it returns is used to rank, add or remove a
-finding.
+finding. The same holds for agent mode: the exploit label sits next to the tier and never
+moves it.
 
 **How LLM output is validated.** Before an explanation reaches a report, it passes these checks:
 
@@ -284,8 +459,9 @@ advice for pre-release fixes.
 
 - **API key:** read from the `ANTHROPIC_API_KEY` environment variable (or `.env`) and never
   logged. `.env` is git-ignored, and [.env.example](.env.example) holds placeholders only.
-  Only `ANTHROPIC_API_KEY` and `VULNPRIO_MODEL` are read from `.env`, so a `.env` in an
-  untrusted checkout can't set, say, `HTTPS_PROXY` and route the tool's traffic elsewhere. The
+  Only `ANTHROPIC_API_KEY`, `VULNPRIO_MODEL` and `NVD_API_KEY` are read from `.env`, so a
+  `.env` in an untrusted checkout can't set, say, `HTTPS_PROXY` and route the tool's traffic
+  elsewhere. The
   SDK's debug logging, which would include request bodies, is never enabled.
 - **Untrusted input:** input files and API responses are both treated as untrusted:
   - Input files over 50 MB, binary files and invalid JSON are rejected.
@@ -313,20 +489,25 @@ Unknown keys and out-of-range values are rejected.
 | `llm.max_advisory_chars` | 1000 | Advisory text sent per finding |
 | `cache.ttl_hours` | 24 | Cache lifetime |
 | `input.max_file_mb` | 50 | Input size limit |
+| `agent.max_steps` | 8 | Tool calls per finding with `--agent` |
+| `agent.timeout_seconds` | 60 | Time limit per finding with `--agent` |
+| `agent.vendor_domains` | none | Extra domains `fetch_reference` may read |
+| `agent.eval_min_precision` | 0.8 | `eval-agent` precision threshold |
 
 The model is set with `VULNPRIO_MODEL` and defaults to `claude-opus-5-5`.
 
 ## JSON output
 
-`--format json` writes a stable, versioned format (`schema_version`, currently `1.1`). It is
+`--format json` writes a stable, versioned format (`schema_version`, currently `1.2`). It is
 documented by [docs/report.schema.json](docs/report.schema.json), which a test keeps in sync
 with the code. Key fields per finding: `rank`, `tier`, `rule`, `reason`, `package`,
 `installed_version`, `cve_id`, `kev`, `epss`, `epss_percentile`, `cvss_score`,
 `fixed_version`, `fixed_version_prerelease` and `explanation`. Each enrichment field has a
 `*_state` partner (`present`, `not found`, `no CVE` or `unavailable`), so consumers can tell
 missing data apart from a negative result. With `--diff`, `summary.diff` holds the
-comparison counts. Version 1.1 added `fixed_version_prerelease` and `summary.diff`; additive
-changes bump the minor version.
+comparison counts. With `--agent`, findings carry an `exploit` object and `summary.agent`
+holds the agent's counts. Version 1.1 added `fixed_version_prerelease` and `summary.diff`, and
+1.2 added the optional `exploit` and `summary.agent`; additive changes bump the minor version.
 
 ## Limitations
 
@@ -344,6 +525,9 @@ changes bump the minor version.
   first stable release after" that version rather than guessing one.
 - **CVSS version.** When an advisory has several CVSS versions, 3.x is used (the tier-3
   threshold is a 3.x convention), then 4.0, then 2.0. The report shows which one was used.
+- **Exploit labels only cover public references.** `none_found` means the agent found no
+  exploit reference in KEV, OSV or NVD (or the pages they link to), not that no exploit
+  exists.
 - **EPSS and KEV are point-in-time.** Scores change daily. The report records each source's
   as-of time and version.
 
@@ -358,25 +542,27 @@ changes bump the minor version.
 ## Development
 
 ```sh
-pip install -c requirements-lock.txt -e ".[dev,api]"
+pip install -c requirements-lock.txt -e ".[dev,api,agent]"
 pytest                      # no network: HTTP is mocked with respx, the LLM with fakes
+vulnprio eval-agent         # offline agent eval (recorded tools and model replies)
 ruff check . && ruff format --check .
 mypy
 pip-audit --skip-editable
 ```
 
 Test fixtures in `tests/fixtures/` are real API responses, recorded with
-`scripts/record_osv_fixtures.py` and `scripts/record_enrichment_fixtures.py`. To regenerate the
-examples (requires Syft):
+`scripts/record_osv_fixtures.py`, `scripts/record_enrichment_fixtures.py` and
+`scripts/record_nvd_fixtures.py`. The agent eval's fixtures come from
+`scripts/record_agent_fixtures.py`. To regenerate the examples (requires Syft):
 
 ```sh
 syft scan dir:examples/python-app --source-name python-app --source-version 1.0.0 \
   -o cyclonedx-json=examples/python-app.cdx.json
 syft scan dir:examples/node-app --source-name node-app --source-version 1.0.0 \
   -o spdx-json=examples/node-app.spdx.json
-# The Python sample reports use LLM explanations (key from .env). Scan once, then render the
-# other formats from the JSON so all three carry the same explanations:
-vulnprio scan examples/python-app.cdx.json --format json --out examples/python-app.report.json
+# The Python sample reports use LLM explanations and --agent (key from .env). Scan once, then
+# render the other formats from the JSON so all three carry the same model output:
+vulnprio scan examples/python-app.cdx.json --agent --format json --out examples/python-app.report.json
 python -c 'from pathlib import Path; from vulnprio.report import RENDERERS, Report
 r = Report.model_validate_json(Path("examples/python-app.report.json").read_text())
 for f in ("md", "html"): Path(f"examples/python-app.report.{f}").write_text(RENDERERS[f](r))'
@@ -392,5 +578,6 @@ If you change the report model, regenerate the schema with
 - [FIRST EPSS](https://www.first.org/epss/): exploit prediction scores.
 - [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog): known exploited
   vulnerabilities.
+- [NVD](https://nvd.nist.gov): reference tags, used only by `--agent`.
 
-None of these needs an API key.
+None of these needs an API key. NVD's is optional and raises its rate limit.
