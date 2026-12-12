@@ -9,7 +9,8 @@
   or finishes. A tool call past ``max_steps`` ends the run with a failure.
 - research: runs that one tool call (tools.call_tool) and records the result.
 - assess: the model writes the structured assessment.
-- validate: checks it; on failure, assess is retried once, then the run fails.
+- validate: checks schema, evidence and consistency (validate.py); on failure, assess is
+  retried once with the problem stated, then the run fails.
 
 A failed run becomes an "unknown" result in runner.py. This module imports LangGraph, so it
 is only loaded when --agent is used.
@@ -22,10 +23,10 @@ from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from .models import ExploitAssessment
+from .models import ExploitAssessment, ValidationIssue
 from .protocol import AgentModel, AgentModelError, AgentView, Finish, ToolRequest, Turn
 from .tools import RunLedger, ToolContext, call_tool
-from .validate import parse_assessment
+from .validate import validate_assessment
 
 MAX_ASSESS_ATTEMPTS = 2
 
@@ -38,6 +39,7 @@ class AgentState(TypedDict):
     attempts: int  # assess attempts
     problem: str  # why the last assessment was rejected
     assessment: ExploitAssessment | None
+    issues: list[ValidationIssue]  # every rejected assessment
     failure: str  # why the run failed; empty while it has not
 
 
@@ -50,6 +52,7 @@ def initial_state() -> AgentState:
         attempts=0,
         problem="",
         assessment=None,
+        issues=[],
         failure="",
     )
 
@@ -115,12 +118,15 @@ def build_graph(deps: GraphDeps) -> Any:
     def validate(state: AgentState) -> dict[str, Any]:
         if state["failure"]:
             return {}
-        assessment, problem = parse_assessment(state["raw"], deps.key)
-        if assessment is not None:
+        assessment, issue = validate_assessment(
+            state["raw"], deps.key, deps.ctx.finding, deps.ledger
+        )
+        if issue is None:
             return {"assessment": assessment, "problem": ""}
+        update: dict[str, Any] = {"problem": issue.message, "issues": [*state["issues"], issue]}
         if state["attempts"] >= MAX_ASSESS_ATTEMPTS:
-            return {"failure": f"assessment rejected twice: {problem}", "problem": problem}
-        return {"problem": problem}
+            update["failure"] = f"assessment rejected twice: {issue.message}"
+        return update
 
     def after_plan(state: AgentState) -> str:
         if state["failure"]:

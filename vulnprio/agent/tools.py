@@ -109,18 +109,29 @@ class RunLedger:
     def was_fetched(self, url: str) -> bool:
         return normalize_url(url) in self.fetched
 
+    def saw_exploit_signal(self) -> bool:
+        """An exploit reference was listed (NVD Exploit tag, OSV EVIDENCE, an exploit-db
+        link) or fetched in this run."""
+        listed = (*self.references.items(), *self.fetched.items())
+        return any(labels & EXPLOIT_LABELS or _on_exploit_domain(url) for url, labels in listed)
+
+    def succeeded(self, tool: str) -> bool:
+        return any(c.tool == tool and c.status == "ok" for c in self.calls)
+
     def is_exploit_url(self, url: str) -> bool:
         """A fetched URL that NVD tags "Exploit", OSV types EVIDENCE, or is on exploit-db."""
         key = normalize_url(url)
         if key not in self.fetched:
             return False
-        if self.fetched[key] & EXPLOIT_LABELS:
-            return True
-        try:
-            host = host_of(httpx.URL(key))
-        except (httpx.InvalidURL, ValueError):
-            return False
-        return any(host == d or host.endswith("." + d) for d in EXPLOIT_DOMAINS)
+        return bool(self.fetched[key] & EXPLOIT_LABELS) or _on_exploit_domain(key)
+
+
+def _on_exploit_domain(url: str) -> bool:
+    try:
+        host = host_of(httpx.URL(url))
+    except (httpx.InvalidURL, ValueError):
+        return False
+    return any(host == d or host.endswith("." + d) for d in EXPLOIT_DOMAINS)
 
 
 @dataclass(frozen=True)

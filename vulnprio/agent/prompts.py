@@ -32,7 +32,8 @@ proof-of-concept references.
 - fetch_reference: the text of one URL that fetch_advisory or fetch_nvd listed, on an \
 allowed domain. Use it to confirm what an exploit reference contains.
 
-You have at most {{max_steps}} tool calls. Stop as soon as you have enough evidence by \
+Start with check_kev, then fetch_nvd or fetch_advisory. You have at most {{max_steps}} \
+tool calls. Stop as soon as you have enough evidence by \
 replying with one short sentence and no tool call. A KEV listing alone is enough to call \
 a finding weaponized.
 
@@ -54,10 +55,16 @@ last message (URLs fetched in this run); each summary is one sentence on what th
 shows.
 - confidence: high, medium or low.
 
-Rules: weaponized requires a KEV listing or an exploit URL in the evidence. Never answer \
-none_found for a finding that is in KEV. poc_public requires an exploit reference seen in \
-this run (an NVD Exploit tag, an OSV EVIDENCE reference, or an exploit-db page). Use only \
-facts from the tool output.
+Rules (assessments that break them are rejected):
+- weaponized requires a KEV listing or an exploit URL in the evidence. For a KEV listing, \
+cite the KEV catalog URL.
+- weaponized and poc_public must cite at least one evidence URL.
+- poc_public requires an exploit reference seen in this run (an NVD Exploit tag, an OSV \
+EVIDENCE reference, or an exploit-db page).
+- none_found is never allowed for a finding in KEV, nor when this run saw an exploit \
+reference, nor unless you checked KEV and the OSV or NVD references.
+- When the evidence does not support another label, answer unknown.
+Use only facts from the tool output.
 
 {_UNTRUSTED}"""
 

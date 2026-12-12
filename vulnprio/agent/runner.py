@@ -27,7 +27,7 @@ from vulnprio.sources.nvd import NvdClient
 from vulnprio.sources.osv import OsvClient
 
 from .graph import GraphDeps, run_graph
-from .models import AgentResult, AgentSource, AgentStats, fallback
+from .models import AgentResult, AgentSource, AgentStats, ValidationIssue, fallback
 from .prompts import finding_payload
 from .protocol import AgentModel
 from .tools import RunLedger, ToolContext
@@ -76,13 +76,16 @@ async def research_finding(
     except Exception as exc:  # the agent must never stop the scan
         log.debug("agent %s crashed", key, exc_info=True)
         return _failed(key, advisory_id, f"agent error ({type(exc).__name__})", len(ledger.calls))
+    issues = tuple(state["issues"])
     if state["failure"] or state["assessment"] is None:
-        return _failed(key, advisory_id, state["failure"] or "no assessment", state["steps"])
+        note = state["failure"] or "no assessment"
+        return _failed(key, advisory_id, note, state["steps"], issues)
     return AgentResult(
         advisory_id=advisory_id,
         assessment=state["assessment"],
         source=AgentSource.AGENT,
         steps=state["steps"],
+        issues=issues,
     )
 
 
@@ -124,6 +127,12 @@ def agent_stats(results: Sequence[AgentResult], model: str | None) -> AgentStats
     )
 
 
-def _failed(key: str, advisory_id: str, note: str, steps: int) -> AgentResult:
+def _failed(
+    key: str,
+    advisory_id: str,
+    note: str,
+    steps: int,
+    issues: tuple[ValidationIssue, ...] = (),
+) -> AgentResult:
     log.warning("Agent %s: %s; exploit maturity set to unknown", key, note)
-    return fallback(key, advisory_id, note, steps)
+    return fallback(key, advisory_id, note, steps, issues)

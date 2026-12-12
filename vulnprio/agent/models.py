@@ -47,6 +47,19 @@ class ExploitAssessment(BaseModel):
     confidence: Confidence
 
 
+class IssueKind(StrEnum):
+    SCHEMA = "schema"  # not valid JSON, wrong shape, or the wrong id
+    EVIDENCE = "evidence"  # cites a URL this run did not fetch
+    CONSISTENCY = "consistency"  # the label contradicts the evidence or the KEV data
+
+
+class ValidationIssue(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    kind: IssueKind
+    message: str
+
+
 class AgentResult(BaseModel):
     """One finding's research outcome, as the report shows it."""
 
@@ -57,6 +70,8 @@ class AgentResult(BaseModel):
     source: AgentSource
     note: str = ""  # why the fallback was used, e.g. "timed out after 60s"
     steps: int = Field(default=0, ge=0)  # tool calls made
+    # Assessments rejected along the way (the retry may still have passed).
+    issues: tuple[ValidationIssue, ...] = ()
 
 
 class AgentStats(BaseModel):
@@ -68,7 +83,13 @@ class AgentStats(BaseModel):
     failed: int = Field(default=0, ge=0)  # fallbacks to "unknown"
 
 
-def fallback(key: str, advisory_id: str, note: str, steps: int = 0) -> AgentResult:
+def fallback(
+    key: str,
+    advisory_id: str,
+    note: str,
+    steps: int = 0,
+    issues: tuple[ValidationIssue, ...] = (),
+) -> AgentResult:
     return AgentResult(
         advisory_id=advisory_id,
         assessment=ExploitAssessment(
@@ -77,4 +98,5 @@ def fallback(key: str, advisory_id: str, note: str, steps: int = 0) -> AgentResu
         source=AgentSource.FALLBACK,
         note=note,
         steps=steps,
+        issues=issues,
     )

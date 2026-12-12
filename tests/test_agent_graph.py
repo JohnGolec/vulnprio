@@ -22,6 +22,7 @@ from tests.test_scoring import finding, rank_one
 from vulnprio.agent.models import AgentResult, AgentSource, AgentStats, ExploitMaturity
 from vulnprio.agent.protocol import AgentModelError, AgentView, Finish, PlanDecision, ToolRequest
 from vulnprio.agent.runner import research_findings
+from vulnprio.agent.tools import KEV_CATALOG_URL
 from vulnprio.config import AgentConfig, HTTPConfig
 from vulnprio.scoring import RankedFinding
 from vulnprio.sources.cache import JsonCache
@@ -33,6 +34,7 @@ from vulnprio.sources.ratelimit import RateLimiter
 PlanStep = PlanDecision | Exception | Callable[[AgentView], Awaitable[PlanDecision]]
 KEV = ToolRequest("call_kev", "check_kev")
 NVD = ToolRequest("call_nvd", "fetch_nvd")
+KEV_EVIDENCE = [{"url": KEV_CATALOG_URL, "summary": "CISA lists the CVE as exploited."}]
 
 
 class ScriptedModel:
@@ -76,14 +78,26 @@ def assessment(
     evidence: list[dict[str, str]] | None = None,
     confidence: str = "high",
 ) -> str:
+    """Defaults to a valid answer for a run that called check_kev on Log4Shell."""
+    if evidence is None:
+        evidence = KEV_EVIDENCE if maturity == "weaponized" else []
     return json.dumps(
         {
             "cve_id": key,
             "exploit_maturity": maturity,
-            "evidence": evidence or [],
+            "evidence": evidence,
             "confidence": confidence,
         }
     )
+
+
+UNKNOWN = assessment(maturity="unknown", confidence="low")
+
+
+async def research_then_finish(view: AgentView) -> PlanDecision:
+    """check_kev, then fetch_nvd, then finish: enough research for any label."""
+    steps = (KEV, NVD)
+    return steps[len(view.transcript)] if len(view.transcript) < len(steps) else Finish()
 
 
 def run(
@@ -148,7 +162,7 @@ def test_assess_sees_the_urls_fetched_in_this_run(tmp_path: Path) -> None:
 
 
 def test_refused_tool_calls_do_not_stop_the_run(tmp_path: Path) -> None:
-    model = ScriptedModel([ToolRequest("c1", "run_shell", {"cmd": "id"}), Finish()], [assessment()])
+    model = ScriptedModel([ToolRequest("c1", "run_shell", {"cmd": "id"}), Finish()], [UNKNOWN])
     (result,), _ = run(model, tmp_path)
     assert result.source is AgentSource.AGENT
     assert model.plan_views[1].transcript[0].result == "Refused: unknown tool."
@@ -212,7 +226,7 @@ def test_recursion_backstop_gives_unknown(tmp_path: Path, monkeypatch: pytest.Mo
 
 
 def test_invalid_assessment_is_retried_once(tmp_path: Path) -> None:
-    model = ScriptedModel([Finish()], ["not json", assessment()])
+    model = ScriptedModel([Finish()], ["not json", UNKNOWN])
     (result,), _ = run(model, tmp_path)
     assert result.source is AgentSource.AGENT
     first, second = model.assess_views
@@ -266,7 +280,8 @@ def test_one_failure_does_not_affect_other_findings(tmp_path: Path) -> None:
 
     class PerFinding(ScriptedModel):
         async def plan(self, view: AgentView) -> PlanDecision:
-            return await plan_for(view)
+            await plan_for(view)
+            return await research_then_finish(view)
 
         async def assess(self, view: AgentView) -> str:
             key = view.finding["cve_id"]
@@ -329,5 +344,5 @@ def test_agent_never_changes_the_ranking(tmp_path: Path) -> None:
         async def assess(self, view: AgentView) -> str:
             return assessment(key=view.finding["cve_id"], maturity="none_found")
 
-    run(Downgrade([Finish(), Finish()]), tmp_path, top)
+    run(Downgrade(default=Finish()), tmp_path, top)
     assert [(r.tier, r.rule, r.reason, r.model_dump()) for r in top] == before
