@@ -1,9 +1,10 @@
 """Load vulnprio's own settings from a .env file.
 
-Only the variables vulnprio reads (the API key and the model) are taken from the file,
-and a variable already set in the environment always wins. Everything else in the file
-is ignored, so a .env in an untrusted checkout cannot set, say, HTTPS_PROXY and route
-the tool's traffic (including the API key) through someone else's server.
+Only the variables vulnprio reads (the Anthropic API key, the model and the optional NVD
+API key) are taken from the file, and a variable already set in the environment always
+wins. Everything else in the file is ignored, so a .env in an untrusted checkout cannot
+set, say, HTTPS_PROXY and route the tool's traffic (including the API key) through
+someone else's server.
 
 Supported syntax: ``KEY=value``, an optional ``export`` prefix, single or double quotes
 around the value, blank lines and ``#`` comments (whole-line, or after an unquoted value).
@@ -17,12 +18,12 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from vulnprio.config import API_KEY_ENV_VAR, MODEL_ENV_VAR
+from vulnprio.config import API_KEY_ENV_VAR, MODEL_ENV_VAR, NVD_API_KEY_ENV_VAR
 
 log = logging.getLogger(__name__)
 
 DEFAULT_ENV_FILE = Path(".env")
-ALLOWED_VARS = (API_KEY_ENV_VAR, MODEL_ENV_VAR)
+ALLOWED_VARS = (API_KEY_ENV_VAR, MODEL_ENV_VAR, NVD_API_KEY_ENV_VAR)
 _MAX_ENV_FILE_BYTES = 64 * 1024
 _LINE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$")
 

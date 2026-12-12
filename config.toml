@@ -38,3 +38,14 @@ ttl_hours = 24
 
 [input]
 max_file_mb = 50
+
+[agent]
+# Settings for --agent, the optional exploit-evidence research agent.
+# Extra domains fetch_reference may read, on top of the built-in allowlist
+# (github.com, exploit-db.com, nvd.nist.gov, cisa.gov). Subdomains are included.
+# Example: vendor_domains = ["security.example.com"]
+vendor_domains = []
+# Fetched reference text is cut to this many characters before the model sees it.
+max_reference_chars = 4000
+# Reference pages larger than this (in KB) are refused.
+max_reference_kb = 2048

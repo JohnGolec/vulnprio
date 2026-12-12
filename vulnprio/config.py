@@ -7,15 +7,18 @@ so the tool runs without a config file. Unknown keys are rejected so typos fail 
 from __future__ import annotations
 
 import os
+import re
 import tomllib
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 DEFAULT_MODEL = "claude-opus-5-5"
 MODEL_ENV_VAR = "VULNPRIO_MODEL"
 API_KEY_ENV_VAR = "ANTHROPIC_API_KEY"
+# Optional. Without it, NVD requests stay under the free rate limit.
+NVD_API_KEY_ENV_VAR = "NVD_API_KEY"
 
 # A config file is a few hundred bytes; anything far larger is a mistake.
 _MAX_CONFIG_BYTES = 64 * 1024
@@ -64,12 +67,36 @@ class InputConfig(_Section):
         return int(self.max_file_mb * 1024 * 1024)
 
 
+# A plain DNS name with at least two labels: no scheme, port, path or wildcard.
+_DOMAIN = re.compile(r"^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
+
+
+class AgentConfig(_Section):
+    # Extra domains fetch_reference may read, on top of the built-in allowlist
+    # (github.com, exploit-db.com, nvd.nist.gov, cisa.gov). Subdomains are included.
+    vendor_domains: tuple[str, ...] = ()
+    # Fetched reference text is cut to this many characters before the model sees it.
+    max_reference_chars: int = Field(default=4000, ge=500, le=20_000)
+    # Reference pages larger than this are refused.
+    max_reference_kb: int = Field(default=2048, ge=64, le=16_384)
+
+    @field_validator("vendor_domains")
+    @classmethod
+    def _check_domains(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        cleaned = tuple(d.strip().lower().rstrip(".") for d in value)
+        bad = [d for d in cleaned if not _DOMAIN.match(d)]
+        if bad:
+            raise ValueError(f"not a plain domain name: {', '.join(bad)}")
+        return cleaned
+
+
 class Config(_Section):
     scoring: ScoringConfig = ScoringConfig()
     llm: LLMConfig = LLMConfig()
     http: HTTPConfig = HTTPConfig()
     cache: CacheConfig = CacheConfig()
     input: InputConfig = InputConfig()
+    agent: AgentConfig = AgentConfig()
 
 
 def load_config(path: Path | None = None) -> Config:
@@ -96,3 +123,8 @@ def load_config(path: Path | None = None) -> Config:
 def model_id() -> str:
     """The Claude model to use, from VULNPRIO_MODEL or the default."""
     return os.environ.get(MODEL_ENV_VAR, "").strip() or DEFAULT_MODEL
+
+
+def nvd_api_key() -> str | None:
+    """The optional NVD API key, from NVD_API_KEY."""
+    return os.environ.get(NVD_API_KEY_ENV_VAR, "").strip() or None
