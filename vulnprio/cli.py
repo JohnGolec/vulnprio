@@ -57,9 +57,10 @@ def _setup_logging(verbose: bool) -> None:
     # HTTP client libraries log every request at INFO/DEBUG; keep them quiet unless asked.
     for noisy in ("httpx", "httpcore"):
         logging.getLogger(noisy).setLevel(logging.DEBUG if verbose else logging.WARNING)
-    # The Anthropic SDK's debug log includes full request bodies, so it stays at WARNING
-    # even with --verbose: prompts are never logged.
-    for sdk in ("anthropic", "httpx2"):
+    # The Anthropic SDK's and LangChain's debug logs include full request bodies, so they
+    # stay at WARNING even with --verbose: prompts are never logged.
+    for sdk in ("anthropic", "httpx2", "langchain", "langchain_core", "langchain_anthropic",
+                "langgraph", "langsmith"):  # fmt: skip
         logging.getLogger(sdk).setLevel(logging.WARNING)
 
 

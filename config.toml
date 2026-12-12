@@ -41,6 +41,13 @@ max_file_mb = 50
 
 [agent]
 # Settings for --agent, the optional exploit-evidence research agent.
+# Tool calls allowed per finding (--agent-max-steps overrides it). Hitting the limit
+# gives "unknown".
+max_steps = 8
+# Wall-clock limit per finding, in seconds. Hitting it gives "unknown".
+timeout_seconds = 60
+# Findings researched at the same time.
+concurrency = 3
 # Extra domains fetch_reference may read, on top of the built-in allowlist
 # (github.com, exploit-db.com, nvd.nist.gov, cisa.gov). Subdomains are included.
 # Example: vendor_domains = ["security.example.com"]

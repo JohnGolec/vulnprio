@@ -72,6 +72,13 @@ _DOMAIN = re.compile(r"^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+
 
 
 class AgentConfig(_Section):
+    # Tool calls allowed per finding (--agent-max-steps overrides it). Hitting it gives
+    # "unknown".
+    max_steps: int = Field(default=8, ge=1, le=50)
+    # Wall-clock limit per finding, in seconds. Hitting it gives "unknown".
+    timeout_seconds: float = Field(default=60.0, gt=0, le=600)
+    # Findings researched at the same time.
+    concurrency: int = Field(default=3, ge=1, le=10)
     # Extra domains fetch_reference may read, on top of the built-in allowlist
     # (github.com, exploit-db.com, nvd.nist.gov, cisa.gov). Subdomains are included.
     vendor_domains: tuple[str, ...] = ()

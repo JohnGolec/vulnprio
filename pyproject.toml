@@ -9,7 +9,7 @@ description = "Rank SBOM vulnerabilities by real-world exploit risk and explain 
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-authors = [{ name = "John" }]
+authors = [{ name = "John Golec" }]
 dependencies = [
     "typer==0.29.3",
     "httpx==0.29.0",
@@ -25,6 +25,12 @@ dependencies = [
 api = [
     "fastapi==0.166.0",
     "uvicorn==0.56.0",
+]
+# The exploit-evidence research agent (vulnprio scan --agent). Optional so the CLI install
+# stays small: it adds about 23 packages.
+agent = [
+    "langgraph==1.3.3",
+    "langchain-anthropic==1.9.1",
 ]
 dev = [
     "pytest==9.2.0",
