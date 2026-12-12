@@ -11,14 +11,19 @@ import html
 
 from vulnprio.parsers.common import printable
 from vulnprio.report.common import (
+    agent_summary_text,
     cvss_text,
     diff_text,
     epss_text,
     explanation_label,
+    exploit_label,
+    exploit_text,
     fixed_text,
     kev_text,
     no_findings_text,
     reason_text,
+    safe_link,
+    show_exploit,
     source_as_of,
     vuln_id,
 )
@@ -68,6 +73,8 @@ def render_markdown(report: Report) -> str:
         )
     else:
         add(f"- **Explanations:** template text for all {e.requested} (LLM not used)")
+    if s.agent is not None:
+        add(f"- **Exploit research (agent):** {md(agent_summary_text(s.agent))}")
     t = s.thresholds
     add(
         f"- **Thresholds:** EPSS ≥ {t.epss_probability_threshold} or percentile ≥ "
@@ -99,11 +106,12 @@ def render_markdown(report: Report) -> str:
 
     add("## Top findings")
     add("")
+    exploit = show_exploit(report)
     if report.top_findings:
         add("| # | Tier | Package | Installed | Vulnerability | KEV | EPSS (pctl) | CVSS "
-            "| Fixed in | Reason |")  # fmt: skip
-        add("|---|---|---|---|---|---|---|---|---|---|")
-        lines.extend(_top_row(f) for f in report.top_findings)
+            "| Fixed in | Reason |" + (" Exploit (agent) |" if exploit else ""))  # fmt: skip
+        add("|---|---|---|---|---|---|---|---|---|---|" + ("---|" if exploit else ""))
+        lines.extend(_top_row(f, exploit=exploit) for f in report.top_findings)
     else:
         add(no_findings_text(report))
     add("")
@@ -126,6 +134,15 @@ def render_markdown(report: Report) -> str:
                     f"<{f.advisory_url}>" if f.advisory_url.startswith("https://osv.dev/") else ""
                 )
                 add(f"_{md(explanation_label(f))}_ · Advisory: {md(f.advisory_id)} {link}".rstrip())
+            if exploit and f.exploit is not None:
+                add("")
+                add(f"**Exploit evidence:** _{md(exploit_label(f))}_")
+                if f.exploit.evidence:
+                    add("")
+                for item in f.exploit.evidence:
+                    target = safe_link(item.url)
+                    shown = f"<{target}>" if target else md(item.url, 300)
+                    add(f"- {shown} — {md(item.summary, 300)}")
             add("")
 
     add("## All other findings")
@@ -141,11 +158,12 @@ def render_markdown(report: Report) -> str:
     return "\n".join(lines)
 
 
-def _top_row(f: ReportFinding) -> str:
+def _top_row(f: ReportFinding, *, exploit: bool = False) -> str:
     return (
         f"| {f.rank} | {f.tier} {f.tier_label} | {md(f.package)} | {md(f.installed_version)} "
         f"| {md(vuln_id(f))} | {kev_text(f)} | {epss_text(f)} | {cvss_text(f)} "
         f"| {md(fixed_text(f))} | {md(reason_text(f))} |"
+        + (f" {md(exploit_text(f))} |" if exploit else "")
     )
 
 

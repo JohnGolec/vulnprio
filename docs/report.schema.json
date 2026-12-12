@@ -110,6 +110,92 @@
       "title": "ExplanationStats",
       "type": "object"
     },
+    "ReportAgentSummary": {
+      "additionalProperties": false,
+      "description": "Present when the scan ran with --agent.",
+      "properties": {
+        "by_label": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Results per exploit_maturity, failures included",
+          "title": "By Label",
+          "type": "object"
+        },
+        "failed": {
+          "default": 0,
+          "description": "Runs that failed and fell back to \"unknown\"",
+          "title": "Failed",
+          "type": "integer"
+        },
+        "max_steps": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Steps"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "ran": {
+          "description": "False when --agent was ignored; note says why",
+          "title": "Ran",
+          "type": "boolean"
+        },
+        "researched": {
+          "default": 0,
+          "description": "Top findings the agent researched",
+          "title": "Researched",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ran"
+      ],
+      "title": "ReportAgentSummary",
+      "type": "object"
+    },
+    "ReportEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "description": "One sentence written by the agent (model output)",
+          "title": "Summary",
+          "type": "string"
+        },
+        "url": {
+          "description": "A page the agent fetched in this run",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "summary"
+      ],
+      "title": "ReportEvidence",
+      "type": "object"
+    },
     "ReportExplanation": {
       "additionalProperties": false,
       "properties": {
@@ -138,6 +224,47 @@
         "source"
       ],
       "title": "ReportExplanation",
+      "type": "object"
+    },
+    "ReportExploit": {
+      "additionalProperties": false,
+      "description": "Exploit research by the --agent research agent. Never affects tier or rank.",
+      "properties": {
+        "confidence": {
+          "description": "high, medium or low",
+          "title": "Confidence",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/ReportEvidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "exploit_maturity": {
+          "description": "weaponized, poc_public, none_found or unknown",
+          "title": "Exploit Maturity",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "source": {
+          "description": "\"agent\" (passed the evidence and consistency checks) or \"fallback\" (the agent failed; exploit_maturity is \"unknown\" and note says why)",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exploit_maturity",
+        "confidence",
+        "evidence",
+        "source"
+      ],
+      "title": "ReportExploit",
       "type": "object"
     },
     "ReportFinding": {
@@ -265,6 +392,18 @@
           ],
           "default": null,
           "description": "Present for the top findings only"
+        },
+        "exploit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportExploit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Agent exploit research; top findings only, and only with --agent"
         },
         "fix_available": {
           "title": "Fix Available",
@@ -404,6 +543,18 @@
     "ReportSummary": {
       "additionalProperties": false,
       "properties": {
+        "agent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportAgentSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set with --agent"
+        },
         "components_scanned": {
           "title": "Components Scanned",
           "type": "integer"
@@ -636,7 +787,7 @@
       "type": "array"
     },
     "schema_version": {
-      "default": "1.1",
+      "default": "1.2",
       "title": "Schema Version",
       "type": "string"
     },

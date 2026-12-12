@@ -13,7 +13,8 @@ from datetime import UTC, datetime
 from importlib.metadata import version as package_version
 from pathlib import Path
 
-from vulnprio.config import API_KEY_ENV_VAR, Config, model_id
+from vulnprio.agent.models import AgentResult, AgentStats, fallback
+from vulnprio.config import API_KEY_ENV_VAR, Config, model_id, nvd_api_key
 from vulnprio.diff import split_new
 from vulnprio.enrich import enrich
 from vulnprio.explain import (
@@ -21,20 +22,30 @@ from vulnprio.explain import (
     Explanation,
     ExplanationStats,
     explain_findings,
+    finding_key,
     template_explanations,
 )
 from vulnprio.models import DataState
 from vulnprio.parsers import ParseResult, parse_file
-from vulnprio.report.model import DiffSummary, Report, build_diff_summary, build_report
+from vulnprio.report.model import (
+    DiffSummary,
+    Report,
+    ReportAgentSummary,
+    build_diff_summary,
+    build_report,
+)
 from vulnprio.scoring import RankedFinding, rank_findings, tier_counts
 from vulnprio.sources.cache import JsonCache
 from vulnprio.sources.http import HttpClient
+from vulnprio.sources.nvd import NvdClient
 from vulnprio.sources.osv import OsvClient
 
 log = logging.getLogger("vulnprio")
 
 NOTE_NO_LLM = "LLM disabled with --no-llm"
 NOTE_NO_KEY = f"{API_KEY_ENV_VAR} is not set"
+NOTE_AGENT_NO_LLM = "--agent is ignored with --no-llm"
+NOTE_AGENT_NOT_INSTALLED = 'the agent needs extra packages: pip install "vulnprio[agent]"'
 
 
 @dataclass(frozen=True)
@@ -42,6 +53,8 @@ class ScanOptions:
     top: int = 10
     use_llm: bool = True
     refresh: bool = False
+    agent: bool = False  # research exploit evidence for the top findings (--agent)
+    agent_max_steps: int | None = None  # None: [agent] max_steps from the config
 
 
 @dataclass(frozen=True)
@@ -137,6 +150,7 @@ async def scan_input(
 
     top = ranked[: options.top]
     explanations, stats = await _explain(top, config, options)
+    agent_results, agent_summary = await _research(top, config, options, cache)
 
     return build_report(
         input_name=target.name,
@@ -151,6 +165,72 @@ async def scan_input(
         tool_version=package_version("vulnprio"),
         generated_at=datetime.now(UTC).replace(microsecond=0),
         diff=diff_summary,
+        agent_results=agent_results,
+        agent=agent_summary,
+    )
+
+
+async def _research(
+    top: Sequence[RankedFinding], config: Config, options: ScanOptions, cache: JsonCache
+) -> tuple[tuple[AgentResult, ...], ReportAgentSummary | None]:
+    """Run the research agent on the top findings when --agent is set.
+
+    It only adds labels and evidence; tiers and ranks are already final. Every problem
+    (no key, missing extra, any error) leaves the scan running.
+    """
+    if not options.agent:
+        return (), None
+    max_steps = options.agent_max_steps or config.agent.max_steps
+
+    def skipped(note: str) -> tuple[tuple[AgentResult, ...], ReportAgentSummary]:
+        log.warning("Agent not run: %s", note)
+        return (), ReportAgentSummary(ran=False, note=note, max_steps=max_steps)
+
+    if not options.use_llm:
+        return skipped(NOTE_AGENT_NO_LLM)
+    api_key = os.environ.get(API_KEY_ENV_VAR, "").strip()
+    if not api_key:
+        return skipped(NOTE_NO_KEY)
+    try:
+        from vulnprio.agent.claude import ClaudeAgentModel
+        from vulnprio.agent.runner import research_findings
+    except ImportError:
+        return skipped(NOTE_AGENT_NOT_INSTALLED)
+    if not top:
+        return (), ReportAgentSummary(ran=True, model=model_id(), max_steps=max_steps)
+
+    model = ClaudeAgentModel(api_key, model_id(), config.llm)
+    try:
+        async with HttpClient(config.http) as http:
+            nvd = NvdClient(http, cache, api_key=nvd_api_key())
+            results, agent_stats = await research_findings(
+                top,
+                model,
+                osv=OsvClient(http, cache),
+                nvd=nvd,
+                http=http,
+                config=config.agent,
+                max_steps=max_steps,
+            )
+    except Exception as exc:  # the agent must never stop the scan
+        log.warning("Agent failed: %s; exploit maturity set to unknown", type(exc).__name__)
+        note = f"agent error ({type(exc).__name__})"
+        results = tuple(fallback(finding_key(r), r.finding.match.advisory.id, note) for r in top)
+        agent_stats = AgentStats(
+            model=model.model,
+            requested=len(top),
+            by_label={"unknown": len(top)},
+            failed=len(top),
+        )
+    finally:
+        await model.aclose()
+    return results, ReportAgentSummary(
+        ran=True,
+        model=agent_stats.model,
+        max_steps=max_steps,
+        researched=agent_stats.requested,
+        by_label=agent_stats.by_label,
+        failed=agent_stats.failed,
     )
 
 

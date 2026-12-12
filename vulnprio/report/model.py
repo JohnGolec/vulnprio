@@ -12,6 +12,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from vulnprio.agent.models import AgentResult
 from vulnprio.config import ScoringConfig
 from vulnprio.diff import DiffResult
 from vulnprio.explain import (
@@ -24,7 +25,7 @@ from vulnprio.models import Component, DataState, SourceStatus
 from vulnprio.parsers.common import ParseResult
 from vulnprio.scoring import RankedFinding, Tier, tier_counts
 
-SCHEMA_VERSION = "1.1"
+SCHEMA_VERSION = "1.2"
 MAX_LISTED_FAILURES = 50
 
 
@@ -43,6 +44,42 @@ class ReportExplanation(_Model):
     recommended_action: str
     source: str = Field(description='"llm" (validated model output) or "template"')
     note: str = ""
+
+
+def _absent(value: object) -> bool:
+    return value is None
+
+
+class ReportEvidence(_Model):
+    url: str = Field(description="A page the agent fetched in this run")
+    summary: str = Field(description="One sentence written by the agent (model output)")
+
+
+class ReportExploit(_Model):
+    """Exploit research by the --agent research agent. Never affects tier or rank."""
+
+    exploit_maturity: str = Field(description="weaponized, poc_public, none_found or unknown")
+    confidence: str = Field(description="high, medium or low")
+    evidence: list[ReportEvidence]
+    source: str = Field(
+        description='"agent" (passed the evidence and consistency checks) or "fallback" '
+        '(the agent failed; exploit_maturity is "unknown" and note says why)'
+    )
+    note: str = ""
+
+
+class ReportAgentSummary(_Model):
+    """Present when the scan ran with --agent."""
+
+    ran: bool = Field(description="False when --agent was ignored; note says why")
+    note: str = ""
+    model: str | None = None
+    max_steps: int | None = None
+    researched: int = Field(default=0, description="Top findings the agent researched")
+    by_label: dict[str, int] = Field(
+        default_factory=dict, description="Results per exploit_maturity, failures included"
+    )
+    failed: int = Field(default=0, description='Runs that failed and fell back to "unknown"')
 
 
 class ReportFinding(_Model):
@@ -82,6 +119,11 @@ class ReportFinding(_Model):
     fix_available: bool
     explanation: ReportExplanation | None = Field(
         default=None, description="Present for the top findings only"
+    )
+    exploit: ReportExploit | None = Field(
+        default=None,
+        exclude_if=_absent,
+        description="Agent exploit research; top findings only, and only with --agent",
     )
 
 
@@ -124,6 +166,9 @@ class ReportSummary(_Model):
     diff: DiffSummary | None = Field(
         default=None, description="Set with --diff; findings and tiers then cover new ones only"
     )
+    agent: ReportAgentSummary | None = Field(
+        default=None, exclude_if=_absent, description="Set with --agent"
+    )
 
 
 class Report(_Model):
@@ -153,10 +198,15 @@ def build_report(
     tool_version: str,
     generated_at: datetime,
     diff: DiffSummary | None = None,
+    agent_results: Sequence[AgentResult] = (),  # none, or one per top finding in rank order
+    agent: ReportAgentSummary | None = None,
 ) -> Report:
     top_ranked, rest = ranked[:top], ranked[top:]
     if len(explanations) != len(top_ranked):
         raise ValueError("need exactly one explanation per top finding, in rank order")
+    if agent_results and len(agent_results) != len(top_ranked):
+        raise ValueError("need no agent results, or one per top finding in rank order")
+    exploits: list[AgentResult | None] = list(agent_results) or [None] * len(top_ranked)
     counts = tier_counts(ranked)
     osv_ok = not failed_components
     kev_ok = all(s.available for s in sources if s.name == "CISA KEV")
@@ -180,17 +230,33 @@ def build_report(
         explanations=explanation_stats,
         warnings=list(parsed.warnings),
         diff=diff,
+        agent=agent,
     )
     return Report(
         tool_version=tool_version,
         generated_at=generated_at,
         summary=summary,
-        top_findings=[_finding(r, e) for r, e in zip(top_ranked, explanations, strict=True)],
+        top_findings=[
+            _finding(r, e, a) for r, e, a in zip(top_ranked, explanations, exploits, strict=True)
+        ],
         other_findings=[_finding(r, None) for r in rest],
     )
 
 
-def _finding(ranked: RankedFinding, explanation: Explanation | None) -> ReportFinding:
+def exploit_from_result(result: AgentResult) -> ReportExploit:
+    a = result.assessment
+    return ReportExploit(
+        exploit_maturity=a.exploit_maturity.value,
+        confidence=a.confidence.value,
+        evidence=[ReportEvidence(url=e.url, summary=e.summary) for e in a.evidence],
+        source=result.source.value,
+        note=result.note,
+    )
+
+
+def _finding(
+    ranked: RankedFinding, explanation: Explanation | None, agent_result: AgentResult | None = None
+) -> ReportFinding:
     finding = ranked.finding
     match = finding.match
     advisory = match.advisory
@@ -237,6 +303,7 @@ def _finding(ranked: RankedFinding, explanation: Explanation | None) -> ReportFi
             if explanation
             else None
         ),
+        exploit=exploit_from_result(agent_result) if agent_result is not None else None,
     )
 
 

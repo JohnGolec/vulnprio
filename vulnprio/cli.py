@@ -125,11 +125,37 @@ def scan(
     refresh: Annotated[
         bool, typer.Option("--refresh", help="Ignore cached data and fetch fresh.")
     ] = False,
+    agent: Annotated[
+        bool,
+        typer.Option(
+            "--agent",
+            help="Research public exploit evidence for the top findings with an AI agent and "
+            "add an exploit-maturity label. Never changes tiers. Needs ANTHROPIC_API_KEY and "
+            'pip install "vulnprio[agent]".',
+        ),
+    ] = False,
+    agent_max_steps: Annotated[
+        int | None,
+        typer.Option(
+            "--agent-max-steps",
+            min=1,
+            max=50,
+            help="Tool calls allowed per finding with --agent (default: [agent] max_steps, 8).",
+        ),
+    ] = None,
     verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Debug logging.")] = False,
 ) -> None:
     """Scan one SBOM or manifest and write a prioritized vulnerability report."""
     config = _start(verbose, config_path)
-    options = ScanOptions(top=top, use_llm=not no_llm, refresh=refresh)
+    if agent_max_steps is not None and not agent:
+        log.warning("--agent-max-steps has no effect without --agent")
+    options = ScanOptions(
+        top=top,
+        use_llm=not no_llm,
+        refresh=refresh,
+        agent=agent,
+        agent_max_steps=agent_max_steps,
+    )
     try:
         report = asyncio.run(run_scan(input_file, config, options, baseline=baseline))
     except InputError as exc:

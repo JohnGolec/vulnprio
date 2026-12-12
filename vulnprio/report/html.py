@@ -11,14 +11,19 @@ from html import escape
 
 from vulnprio.parsers.common import printable
 from vulnprio.report.common import (
+    agent_summary_text,
     cvss_text,
     diff_text,
     epss_text,
     explanation_label,
+    exploit_label,
+    exploit_text,
     fixed_text,
     kev_text,
     no_findings_text,
     reason_text,
+    safe_link,
+    show_exploit,
     source_as_of,
     vuln_id,
 )
@@ -105,6 +110,8 @@ def render_html(report: Report) -> str:
         )
     else:
         add(f"<li>Explanations: template text for all {x.requested} (LLM not used)</li>")
+    if s.agent is not None:
+        add(f"<li>Exploit research (agent): {e(agent_summary_text(s.agent))}</li>")
     th = s.thresholds
     add(
         f"<li>Thresholds: EPSS ≥ {th.epss_probability_threshold} or percentile ≥ "
@@ -135,8 +142,9 @@ def render_html(report: Report) -> str:
         add("</ul></details>")
 
     add("<h2>Top findings</h2>")
+    exploit = show_exploit(report)
     if report.top_findings:
-        add(_table(report.top_findings, with_reason=True))
+        add(_table(report.top_findings, with_reason=True, with_exploit=exploit))
         add("<h2>Explanations</h2>")
         for f in report.top_findings:
             add(
@@ -155,6 +163,20 @@ def render_html(report: Report) -> str:
                     f'<a href="{_safe_url(f.advisory_url)}" rel="noopener noreferrer">'
                     f"{e(f.advisory_id)}</a></p>"
                 )
+            if exploit and f.exploit is not None:
+                label = e(exploit_label(f))
+                add(f'<p class="label"><strong>Exploit evidence:</strong> {label}</p>')
+                if f.exploit.evidence:
+                    add("<ul>")
+                    for item in f.exploit.evidence:
+                        target = safe_link(item.url)
+                        link = (
+                            f'<a href="{e(target)}" rel="noopener noreferrer">{e(item.url)}</a>'
+                            if target
+                            else e(item.url)
+                        )
+                        add(f"<li>{link} — {e(item.summary, 300)}</li>")
+                    add("</ul>")
     else:
         add(f"<p>{e(no_findings_text(report))}</p>")
 
@@ -168,9 +190,11 @@ def render_html(report: Report) -> str:
     return "\n".join(out) + "\n"
 
 
-def _table(findings: list[ReportFinding], *, with_reason: bool) -> str:
+def _table(findings: list[ReportFinding], *, with_reason: bool, with_exploit: bool = False) -> str:
     head = ["#", "Tier", "Package", "Installed", "Vulnerability", "KEV", "EPSS (pctl)", "CVSS",
             "Fixed in"] + (["Reason"] if with_reason else [])  # fmt: skip
+    if with_exploit:
+        head.append("Exploit (agent)")
     rows = []
     for f in findings:
         cells = [
@@ -186,6 +210,8 @@ def _table(findings: list[ReportFinding], *, with_reason: bool) -> str:
         ]
         if with_reason:
             cells.append(e(reason_text(f)))
+        if with_exploit:
+            cells.append(e(exploit_text(f)))
         rows.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
     header = "".join(f"<th>{h}</th>" for h in head)
     return (
