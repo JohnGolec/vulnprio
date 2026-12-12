@@ -1,10 +1,12 @@
 """The real agent model: Claude through langchain-anthropic.
 
 ``plan`` binds the four research tools and returns the first tool call, or Finish when
-the reply has none. ``assess`` forces the submit_assessment tool and returns its input as
-JSON for validation. The SDK client is built here with the same timeout and retry
-settings as the explanation path; its errors become AgentModelError with a safe message
-(no key, no prompt). This module imports LangChain, so it is only loaded with --agent.
+the reply has none. ``assess`` offers only the submit_assessment tool (strict schema, one
+call; current models reject a forced tool_choice, so the prompt asks for it) and returns
+its input as JSON for validation; a text reply fails validation and is retried. The SDK
+client is built here with the same timeout and retry settings as the explanation path;
+its errors become AgentModelError with a safe message (no key, no prompt). This module
+imports LangChain, so it is only loaded with --agent.
 """
 
 from __future__ import annotations
@@ -23,7 +25,6 @@ from vulnprio.parsers.common import printable
 from .prompts import (
     ASSESS_SYSTEM,
     ASSESSMENT_TOOL,
-    ASSESSMENT_TOOL_NAME,
     PLAN_SYSTEM,
     assess_instruction,
     tool_schemas,
@@ -32,7 +33,7 @@ from .protocol import AgentModelError, AgentView, Finish, PlanDecision, ToolRequ
 
 log = logging.getLogger(__name__)
 
-AGENT_MAX_TOKENS = 4096
+AGENT_MAX_TOKENS = 16000  # thinking is always on with current models
 
 
 class ClaudeAgentModel:
@@ -58,7 +59,9 @@ class ClaudeAgentModel:
             async_client=self._client,
         )
         self._planner = chat.bind_tools(tool_schemas())
-        self._assessor = chat.bind_tools([ASSESSMENT_TOOL], tool_choice=ASSESSMENT_TOOL_NAME)
+        self._assessor = chat.bind_tools(
+            [ASSESSMENT_TOOL], tool_choice="auto", parallel_tool_calls=False
+        )
 
     async def aclose(self) -> None:
         await self._client.close()
@@ -91,6 +94,8 @@ class ClaudeAgentModel:
             raise AgentModelError(f"model {printable(self.model, 64)} not found") from None
         except anthropic.RateLimitError:
             raise AgentModelError("rate limited") from None
+        except anthropic.BadRequestError as exc:
+            raise AgentModelError(f"API error (HTTP 400): {self._reason(exc)}") from None
         except anthropic.APIStatusError as exc:
             raise AgentModelError(f"API error (HTTP {exc.status_code})") from None
         except anthropic.APITimeoutError:
@@ -102,6 +107,18 @@ class ClaudeAgentModel:
         if not isinstance(reply, AIMessage):
             raise AgentModelError("unexpected reply type")
         return reply
+
+    def _reason(self, exc: anthropic.APIStatusError) -> str:
+        """The API's own error message (no request content), with the key redacted."""
+        body = exc.body if isinstance(exc.body, dict) else {}
+        error = body.get("error")
+        message = error.get("message") if isinstance(error, dict) else None
+        if not isinstance(message, str) or not message.strip():
+            return "invalid request"
+        key = self._client.api_key
+        if key:
+            message = message.replace(key, "[redacted]")
+        return printable(message, 200)
 
 
 def to_messages(view: AgentView, system: str) -> list[BaseMessage]:

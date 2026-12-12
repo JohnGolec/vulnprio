@@ -213,6 +213,15 @@ class ModelRecording(_Model):
     prompts_sha256: str
     cases: dict[str, list[RecordedStep]]
 
+    def errors(self) -> list[str]:
+        """Model calls that failed while recording, as "CVE: message"."""
+        return [
+            f"{cve}: {step.reply['error']}"
+            for cve, steps in self.cases.items()
+            for step in steps
+            if "error" in step.reply
+        ]
+
 
 def prompts_digest() -> str:
     parts = [

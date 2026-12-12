@@ -23,7 +23,7 @@ from vulnprio.agent.evaluation import (
     save_recording,
 )
 from vulnprio.agent.models import IssueKind
-from vulnprio.agent.protocol import AgentView, PlanDecision
+from vulnprio.agent.protocol import AgentModelError, AgentView, PlanDecision
 from vulnprio.cli import app
 from vulnprio.config import AgentConfig, Config
 
@@ -247,6 +247,25 @@ def test_cli_live_records_and_writes_results(
     assert result.exit_code == 0, result.output
     assert recording_path(directory, MODEL).is_file()
     assert (directory / "results" / f"{MODEL}.md").read_text().startswith("# Agent eval results")
+
+
+def test_cli_live_does_not_save_a_recording_with_failed_calls(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class Failing(EvalModel):
+        async def assess(self, view: AgentView) -> str:
+            raise AgentModelError("API error (HTTP 400): invalid request")
+
+    directory = make_eval_dir(tmp_path)
+    monkeypatch.setenv("VULNPRIO_MODEL", MODEL)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", FAKE_KEY)
+    monkeypatch.setattr("vulnprio.agent.claude.ClaudeAgentModel", lambda *_a, **_k: Failing())
+    result = CliRunner().invoke(app, ["eval-agent", "--cases", str(directory), "--live"])
+    assert result.exit_code == 2
+    assert "2 model call(s) failed, so the recording was not saved" in result.output
+    assert "(first: CVE-2021-44228: API error (HTTP 400): invalid request)" in result.output
+    assert not recording_path(directory, MODEL).exists()
+    assert not (directory / "results").exists()
 
 
 def test_cli_live_needs_a_key(tmp_path: Path) -> None:

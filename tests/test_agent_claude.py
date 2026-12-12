@@ -117,7 +117,7 @@ def test_plan_without_a_tool_call_finishes() -> None:
     assert plan(recorder, AgentView(FINDING, (), max_steps=8)) == Finish()
 
 
-def test_assess_forces_the_assessment_tool() -> None:
+def test_assess_offers_only_the_assessment_tool() -> None:
     args = {
         "cve_id": LOG4SHELL_CVE,
         "exploit_maturity": "weaponized",
@@ -137,10 +137,40 @@ def test_assess_forces_the_assessment_tool() -> None:
     raw = assess(recorder, view)
     assert json.loads(raw) == args
     sent = body(recorder)
-    assert sent["tool_choice"] == {"type": "tool", "name": ASSESSMENT_TOOL_NAME}
+    # Current models reject a forced tool_choice: offer one strict tool and ask for it.
+    assert sent["tool_choice"] == {"type": "auto", "disable_parallel_tool_use": True}
+    assert [t["name"] for t in sent["tools"]] == [ASSESSMENT_TOOL_NAME]
+    assert sent["tools"][0]["strict"] is True
+    assert sent["max_tokens"] == 16000
     last = json.dumps(sent["messages"][-1])
     assert "known-exploited-vulnerabilities-catalog" in last
     assert "previous assessment was rejected: evidence URL was not fetched" in last
+    assert f"calling the {ASSESSMENT_TOOL_NAME} tool" in last
+
+
+def test_assess_text_reply_is_returned_for_validation() -> None:
+    recorder = Recorder(
+        lambda _r: httpx2.Response(
+            200, json=reply([{"type": "text", "text": "It is weaponized."}], "end_turn")
+        )
+    )
+    assert assess(recorder, AgentView(FINDING, (TURN,), max_steps=8)) == "It is weaponized."
+
+
+def test_bad_request_shows_the_api_reason_without_the_key() -> None:
+    message = f'tool_choice: type "tool" is not supported for this model. key={FAKE_KEY}'
+    recorder = Recorder(
+        lambda _r: httpx2.Response(
+            400,
+            json={"type": "error", "error": {"type": "invalid_request_error", "message": message}},
+        )
+    )
+    with pytest.raises(AgentModelError) as info:
+        plan(recorder, AgentView(FINDING, (), max_steps=8))
+    text = str(info.value)
+    assert text.startswith('API error (HTTP 400): tool_choice: type "tool" is not supported')
+    assert FAKE_KEY not in text
+    assert "[redacted]" in text
 
 
 @pytest.mark.parametrize(

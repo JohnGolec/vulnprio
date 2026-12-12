@@ -73,6 +73,7 @@ ASSESSMENT_TOOL_NAME = "submit_assessment"
 ASSESSMENT_TOOL: dict[str, Any] = {
     "name": ASSESSMENT_TOOL_NAME,
     "description": "Submit the exploit assessment for this finding.",
+    "strict": True,  # the API guarantees schema-valid input
     "input_schema": {
         "type": "object",
         "properties": {
@@ -132,7 +133,10 @@ def finding_payload(ranked: RankedFinding) -> dict[str, Any]:
 
 
 def assess_instruction(citable_urls: tuple[str, ...], problem: str) -> str:
-    lines = ["Research is finished. Submit your assessment now."]
+    lines = [
+        "Research is finished. Submit your assessment now by calling the "
+        f"{ASSESSMENT_TOOL_NAME} tool; do not answer in text."
+    ]
     if citable_urls:
         lines.append("Citable URLs (fetched in this run):")
         lines.extend(f"- {url}" for url in citable_urls)

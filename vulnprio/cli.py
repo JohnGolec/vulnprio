@@ -284,6 +284,14 @@ def eval_agent(
     except EvalError as exc:
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(EXIT_ERROR) from exc
+    if new_recording is not None and (failed := new_recording.errors()):
+        typer.echo(report.to_text(), nl=False)
+        typer.echo(
+            f"Error: {len(failed)} model call(s) failed, so the recording was not saved "
+            f"(first: {failed[0]}). Fix the cause and run --live again.",
+            err=True,
+        )
+        raise typer.Exit(EXIT_ERROR)
     if new_recording is not None:
         target = recording or recording_path(cases, model_name)
         save_recording(new_recording, target)
