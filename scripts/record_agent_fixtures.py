@@ -29,6 +29,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import httpx
 
@@ -221,7 +222,11 @@ def check_label(
     osv_refs = record.get("references", [])
     if any(r.get("type", "").upper() == "EVIDENCE" for r in osv_refs):
         issues.append("labelled none but OSV has an EVIDENCE reference")
-    if any("exploit-db.com" in r.get("url", "") for r in [*osv_refs, *nvd_refs]):
+    if any(
+        (host := urlparse(r.get("url", "")).hostname) == "exploit-db.com"
+        or (host is not None and host.endswith(".exploit-db.com"))
+        for r in [*osv_refs, *nvd_refs]
+    ):
         issues.append("labelled none but links to exploit-db")
     return issues
 
