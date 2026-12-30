@@ -43,7 +43,7 @@ from vulnprio.sources.osv import OsvClient
 log = logging.getLogger("vulnprio")
 
 NOTE_NO_LLM = "LLM disabled with --no-llm"
-NOTE_NO_KEY = f"{API_KEY_ENV_VAR} is not set"
+NOTE_NO_KEY = "LLM API key is not set"
 NOTE_AGENT_NO_LLM = "--agent is ignored with --no-llm"
 NOTE_AGENT_NOT_INSTALLED = 'the agent needs extra packages: pip install "vulnprio[agent]"'
 
