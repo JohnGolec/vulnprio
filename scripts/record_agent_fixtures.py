@@ -173,7 +173,11 @@ def reference_candidates(record: dict[str, Any], nvd: dict[str, Any]) -> list[tu
         for ref in item["cve"].get("references", []):
             url = normalize_url(ref.get("url", ""))
             labels[url] = labels.get(url, False) or "Exploit" in ref.get("tags", [])
-    allowed = [(u, exploit or "exploit-db.com" in u) for u, exploit in labels.items()]
+    allowed = []
+    for u, exploit in labels.items():
+        host = (urlparse(u).hostname or "").lower()
+        is_exploit_db = host == "exploit-db.com" or host.endswith(".exploit-db.com")
+        allowed.append((u, exploit or is_exploit_db))
     allowed = [(u, e) for u, e in allowed if policy.check(u) is None]
     allowed.sort(key=lambda r: (not r[1], "github.com" not in r[0], r[0]))
     return allowed
