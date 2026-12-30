@@ -55,7 +55,7 @@ def test_scan_returns_the_json_report(client: TestClient) -> None:
 def test_llm_is_opt_in_and_needs_a_key(client: TestClient) -> None:
     response = client.post("/scan?llm=true&top=1", content=_bom(ALL_PURLS))
     note = response.json()["top_findings"][0]["explanation"]["note"]
-    assert note == "ANTHROPIC_API_KEY is not set"
+    assert note == "LLM API key is not set"
 
 
 def test_requirements_detected_by_filename(client: TestClient) -> None:

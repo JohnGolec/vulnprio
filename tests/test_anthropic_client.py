@@ -218,6 +218,6 @@ def test_missing_key_uses_templates(tmp_path: Path) -> None:
             scan(bom, Config(cache=CacheConfig(dir=tmp_path / "c")), ScanOptions(top=2))
         )
     assert {f.explanation.note for f in report.top_findings if f.explanation} == {
-        "ANTHROPIC_API_KEY is not set"
+        "LLM API key is not set"
     }
     assert report.summary.explanations.llm_enabled is False

@@ -170,7 +170,7 @@ def test_max_steps_option_reaches_the_agent(
     ("options", "key", "note"),
     [
         (ScanOptions(top=2, agent=True, use_llm=False), True, "--agent is ignored with --no-llm"),
-        (ScanOptions(top=2, agent=True), False, "ANTHROPIC_API_KEY is not set"),
+        (ScanOptions(top=2, agent=True), False, "LLM API key is not set"),
     ],
 )
 def test_agent_skipped_with_a_warning(
