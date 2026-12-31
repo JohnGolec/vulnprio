@@ -52,8 +52,10 @@ from .protocol import (
     AgentOutputError,
     AgentView,
     Finish,
+    OutputErrorKind,
     PlanDecision,
     ToolRequest,
+    Usage,
 )
 
 # The largest reply body read from Ollama. A chat reply is bounded by num_predict; /api/show
@@ -139,6 +141,7 @@ class OllamaAgentModel:
         except ValueError as exc:
             raise AgentModelError(str(exc)) from None
         self.info: ModelInfo | None = None
+        self.last_usage: Usage | None = None  # token counts of the last chat call
         self._plan_tools = ollama_tools(tool_schemas())
         self._assess_tools = ollama_tools([ASSESSMENT_TOOL])
         timeout = config.request_timeout_seconds
@@ -229,7 +232,10 @@ class OllamaAgentModel:
             return Finish()
         name, args = calls[0]  # one tool per research step
         if not isinstance(args, dict):
-            raise AgentOutputError("the model's tool call arguments are not a JSON object")
+            raise AgentOutputError(
+                "the model's tool call arguments are not a JSON object",
+                OutputErrorKind.TOOL_CALL_ARGUMENTS,
+            )
         # Ollama gives tool calls no id; derive a stable one from the transcript.
         return ToolRequest(call_id=f"call_{len(view.transcript) + 1}", name=name, args=args)
 
@@ -268,7 +274,9 @@ class OllamaAgentModel:
         }
         if c.think is not None:
             body["think"] = c.think
+        self.last_usage = None
         data = await self._call("POST", CHAT_PATH, body)
+        self.last_usage = _usage(data)
         self._check_local(data)
         if data.get("done") is not True:
             raise AgentModelError("Ollama's reply is incomplete")
@@ -279,7 +287,8 @@ class OllamaAgentModel:
         if data.get("done_reason") == "length":
             raise AgentOutputError(
                 f"the model reached the output limit ({c.max_output_tokens} tokens, "
-                "[ollama] max_output_tokens)"
+                "[ollama] max_output_tokens)",
+                OutputErrorKind.OUTPUT_LIMIT,
             )
         message = data.get("message")
         if not isinstance(message, Mapping):
@@ -290,7 +299,7 @@ class OllamaAgentModel:
         calls = _tool_calls(message.get("tool_calls"))
         # message["thinking"] is never read.
         if not calls and not content.strip():
-            raise AgentOutputError("the model's reply was empty")
+            raise AgentOutputError("the model's reply was empty", OutputErrorKind.EMPTY_REPLY)
         return calls, content
 
     async def _call(
@@ -309,10 +318,12 @@ class OllamaAgentModel:
         except (TimeoutError, httpx.ReadTimeout):
             # A slow chat call is the model's own result on this machine; a slow preflight
             # call is a setup problem.
-            error = AgentOutputError if path == CHAT_PATH else AgentModelError
-            raise error(
+            message = (
                 f"Ollama did not answer within {timeout:g}s ([ollama] request_timeout_seconds)"
-            ) from None
+            )
+            if path == CHAT_PATH:
+                raise AgentOutputError(message, OutputErrorKind.REQUEST_TIMEOUT) from None
+            raise AgentModelError(message) from None
         except httpx.HTTPError as exc:
             raise AgentModelError(f"HTTP error talking to Ollama ({type(exc).__name__})") from None
         if 300 <= status < 400:
@@ -331,7 +342,10 @@ class OllamaAgentModel:
         text = raw.lower() if isinstance(raw, str) else ""
         name = printable(self.model, 80)
         if "pars" in text and ("tool" in text or "json" in text):
-            return AgentOutputError("Ollama could not parse the model's tool call")
+            return AgentOutputError(
+                "Ollama could not parse the model's tool call",
+                OutputErrorKind.TOOL_CALL_UNPARSABLE,
+            )
         if status == 404:
             return AgentModelError(_not_installed(self.model))
         if "does not support tools" in text:
@@ -369,6 +383,14 @@ def _check_version(version: str) -> None:
         )
 
 
+def _usage(data: Mapping[str, Any]) -> Usage | None:
+    """The token counts Ollama reported: prompt_eval_count and eval_count."""
+    prompt, output = data.get("prompt_eval_count"), data.get("eval_count")
+    if isinstance(prompt, int) and isinstance(output, int):
+        return Usage(input_tokens=prompt, output_tokens=output)
+    return None
+
+
 def _not_installed(model: str) -> str:
     name = printable(model, 80)
     return f"model {name} is not installed; run: ollama pull {name}"
@@ -398,7 +420,9 @@ def _tool_calls(raw: Any) -> list[tuple[str, Any]]:
         function = item.get("function") if isinstance(item, Mapping) else None
         name = function.get("name") if isinstance(function, Mapping) else None
         if not isinstance(name, str) or not name:
-            raise AgentOutputError("the model made a tool call without a name")
+            raise AgentOutputError(
+                "the model made a tool call without a name", OutputErrorKind.TOOL_CALL_NAME
+            )
         args = function.get("arguments") if isinstance(function, Mapping) else None
         calls.append((name, {} if args is None else args))
     return calls

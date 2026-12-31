@@ -30,7 +30,7 @@ from .prompts import (
     assess_instruction,
     tool_schemas,
 )
-from .protocol import AgentModelError, AgentView, Finish, PlanDecision, ToolRequest
+from .protocol import AgentModelError, AgentView, Finish, PlanDecision, ToolRequest, Usage
 
 log = logging.getLogger(__name__)
 
@@ -63,6 +63,7 @@ class ClaudeAgentModel:
         self._assessor = chat.bind_tools(
             [ASSESSMENT_TOOL], tool_choice="auto", parallel_tool_calls=False
         )
+        self.last_usage: Usage | None = None  # token counts of the last call
 
     async def aclose(self) -> None:
         await self._client.close()
@@ -85,6 +86,7 @@ class ClaudeAgentModel:
         return reply.text
 
     async def _call(self, runnable: object, messages: list[BaseMessage]) -> AIMessage:
+        self.last_usage = None
         try:
             reply = await runnable.ainvoke(messages)  # type: ignore[attr-defined]
         except anthropic.AuthenticationError:
@@ -107,6 +109,9 @@ class ClaudeAgentModel:
             raise AgentModelError(f"SDK error ({type(exc).__name__})") from None
         if not isinstance(reply, AIMessage):
             raise AgentModelError("unexpected reply type")
+        usage = reply.usage_metadata
+        if usage is not None:
+            self.last_usage = Usage(usage["input_tokens"], usage["output_tokens"])
         return reply
 
     def _reason(self, exc: anthropic.APIStatusError) -> str:

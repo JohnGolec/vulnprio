@@ -10,6 +10,7 @@ this interface keeps the graph testable offline.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from enum import StrEnum
 from typing import Any, Protocol
 
 
@@ -53,11 +54,42 @@ class AgentModelError(Exception):
     """The model could not be used. The message is safe to log: no key, no prompt."""
 
 
+class OutputErrorKind(StrEnum):
+    TOOL_CALL_UNPARSABLE = "tool_call_unparsable"  # the server could not parse a tool call
+    TOOL_CALL_ARGUMENTS = "tool_call_arguments"  # arguments that are not a JSON object
+    TOOL_CALL_NAME = "tool_call_name"  # a tool call without a name
+    OUTPUT_LIMIT = "output_limit"
+    EMPTY_REPLY = "empty_reply"
+    REQUEST_TIMEOUT = "request_timeout"  # no reply within the per-call timeout
+
+
+# Output errors that are invalid tool calls (the eval counts them with refused calls).
+INVALID_TOOL_CALL_KINDS = frozenset(
+    {
+        OutputErrorKind.TOOL_CALL_UNPARSABLE,
+        OutputErrorKind.TOOL_CALL_ARGUMENTS,
+        OutputErrorKind.TOOL_CALL_NAME,
+    }
+)
+
+
 class AgentOutputError(AgentModelError):
     """The model's own output was unusable: a tool call the server could not parse, the
     output limit reached, an empty reply, or no reply within the per-call timeout. This is a
     result of the model, not a setup problem. The message is safe to log: it never quotes the
     output."""
+
+    def __init__(self, message: str, kind: OutputErrorKind) -> None:
+        super().__init__(message)
+        self.kind = kind
+
+
+@dataclass(frozen=True)
+class Usage:
+    """Token counts for one model call, as the API reported them."""
+
+    input_tokens: int
+    output_tokens: int
 
 
 class AgentModel(Protocol):
@@ -69,6 +101,10 @@ class AgentModel(Protocol):
 
 
 class ClosableAgentModel(AgentModel, Protocol):
-    """A real model: it holds an HTTP client that must be closed."""
+    """A real model: it holds an HTTP client that must be closed.
+
+    Real models also set ``last_usage`` (Usage or None) before each call returns or raises,
+    for the eval, which reads it right after the call, before any other await.
+    """
 
     async def aclose(self) -> None: ...

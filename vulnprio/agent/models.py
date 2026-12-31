@@ -29,6 +29,17 @@ class AgentSource(StrEnum):
     FALLBACK = "fallback"  # the agent failed; the label is "unknown" and ``note`` says why
 
 
+class FallbackCause(StrEnum):
+    """Why a finding fell back to "unknown" (for the eval; the report shows ``note``)."""
+
+    TIMEOUT = "timeout"  # the per-finding time limit
+    STEP_LIMIT = "step_limit"
+    BAD_OUTPUT = "bad_output"  # the model's own output was unusable (AgentOutputError)
+    REJECTED_TWICE = "rejected_twice"  # the assessment failed validation twice
+    MODEL_ERROR = "model_error"  # the model could not be used (a setup problem)
+    AGENT_ERROR = "agent_error"  # a bug or an unexpected error
+
+
 class Evidence(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -72,6 +83,7 @@ class AgentResult(BaseModel):
     steps: int = Field(default=0, ge=0)  # tool calls made
     # Assessments rejected along the way (the retry may still have passed).
     issues: tuple[ValidationIssue, ...] = ()
+    cause: FallbackCause | None = None  # set when source is FALLBACK
 
 
 class AgentStats(BaseModel):
@@ -89,6 +101,7 @@ def fallback(
     note: str,
     steps: int = 0,
     issues: tuple[ValidationIssue, ...] = (),
+    cause: FallbackCause = FallbackCause.AGENT_ERROR,
 ) -> AgentResult:
     return AgentResult(
         advisory_id=advisory_id,
@@ -99,4 +112,5 @@ def fallback(
         note=note,
         steps=steps,
         issues=issues,
+        cause=cause,
     )

@@ -27,7 +27,14 @@ from vulnprio.sources.nvd import NvdClient
 from vulnprio.sources.osv import OsvClient
 
 from .graph import GraphDeps, run_graph
-from .models import AgentResult, AgentSource, AgentStats, ValidationIssue, fallback
+from .models import (
+    AgentResult,
+    AgentSource,
+    AgentStats,
+    FallbackCause,
+    ValidationIssue,
+    fallback,
+)
 from .prompts import finding_payload
 from .protocol import AgentModel
 from .tools import RunLedger, ToolContext
@@ -68,18 +75,21 @@ async def research_finding(
     try:
         with tracing_context(enabled=False):
             state = await asyncio.wait_for(run_graph(deps), timeout=config.timeout_seconds)
-    except TimeoutError:
+    except TimeoutError:  # also a recorded timeout replayed by the eval
         note = f"timed out after {config.timeout_seconds:g}s"
-        return _failed(key, advisory_id, note, len(ledger.calls))
+        return _failed(key, advisory_id, note, len(ledger.calls), cause=FallbackCause.TIMEOUT)
     except GraphRecursionError:
-        return _failed(key, advisory_id, "graph step limit reached", len(ledger.calls))
+        steps = len(ledger.calls)
+        cause = FallbackCause.STEP_LIMIT
+        return _failed(key, advisory_id, "graph step limit reached", steps, cause=cause)
     except Exception as exc:  # the agent must never stop the scan
         log.debug("agent %s crashed", key, exc_info=True)
         return _failed(key, advisory_id, f"agent error ({type(exc).__name__})", len(ledger.calls))
     issues = tuple(state["issues"])
     if state["failure"] or state["assessment"] is None:
         note = state["failure"] or "no assessment"
-        return _failed(key, advisory_id, note, state["steps"], issues)
+        cause = state["cause"] or FallbackCause.AGENT_ERROR
+        return _failed(key, advisory_id, note, state["steps"], issues, cause=cause)
     return AgentResult(
         advisory_id=advisory_id,
         assessment=state["assessment"],
@@ -133,6 +143,8 @@ def _failed(
     note: str,
     steps: int,
     issues: tuple[ValidationIssue, ...] = (),
+    *,
+    cause: FallbackCause = FallbackCause.AGENT_ERROR,
 ) -> AgentResult:
     log.warning("Agent %s: %s; exploit maturity set to unknown", key, note)
-    return fallback(key, advisory_id, note, steps, issues)
+    return fallback(key, advisory_id, note, steps, issues, cause)

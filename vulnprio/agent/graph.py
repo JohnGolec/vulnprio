@@ -23,8 +23,16 @@ from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from .models import ExploitAssessment, ValidationIssue
-from .protocol import AgentModel, AgentModelError, AgentView, Finish, ToolRequest, Turn
+from .models import ExploitAssessment, FallbackCause, ValidationIssue
+from .protocol import (
+    AgentModel,
+    AgentModelError,
+    AgentOutputError,
+    AgentView,
+    Finish,
+    ToolRequest,
+    Turn,
+)
 from .tools import RunLedger, ToolContext, call_tool
 from .validate import validate_assessment
 
@@ -41,6 +49,7 @@ class AgentState(TypedDict):
     assessment: ExploitAssessment | None
     issues: list[ValidationIssue]  # every rejected assessment
     failure: str  # why the run failed; empty while it has not
+    cause: FallbackCause | None  # the kind of failure, with ``failure``
 
 
 def initial_state() -> AgentState:
@@ -54,6 +63,7 @@ def initial_state() -> AgentState:
         assessment=None,
         issues=[],
         failure="",
+        cause=None,
     )
 
 
@@ -73,6 +83,12 @@ class GraphDeps:
     max_steps: int
 
 
+def model_failure(exc: AgentModelError) -> dict[str, Any]:
+    if isinstance(exc, AgentOutputError):
+        return {"failure": f"unusable model output: {exc}", "cause": FallbackCause.BAD_OUTPUT}
+    return {"failure": f"model unavailable: {exc}", "cause": FallbackCause.MODEL_ERROR}
+
+
 def build_graph(deps: GraphDeps) -> Any:
     def view(state: AgentState, *, citable: bool = False) -> AgentView:
         return AgentView(
@@ -87,11 +103,14 @@ def build_graph(deps: GraphDeps) -> Any:
         try:
             decision = await deps.model.plan(view(state))
         except AgentModelError as exc:
-            return {"failure": f"model unavailable: {exc}"}
+            return model_failure(exc)
         if isinstance(decision, Finish):
             return {"pending": None}
         if state["steps"] >= deps.max_steps:
-            return {"failure": f"step limit reached ({deps.max_steps} tool calls)"}
+            return {
+                "failure": f"step limit reached ({deps.max_steps} tool calls)",
+                "cause": FallbackCause.STEP_LIMIT,
+            }
         return {"pending": decision}
 
     async def research(state: AgentState) -> dict[str, Any]:
@@ -112,7 +131,7 @@ def build_graph(deps: GraphDeps) -> Any:
         try:
             raw = await deps.model.assess(view(state, citable=True))
         except AgentModelError as exc:
-            return {"failure": f"model unavailable: {exc}", "attempts": state["attempts"] + 1}
+            return {**model_failure(exc), "attempts": state["attempts"] + 1}
         return {"raw": raw, "attempts": state["attempts"] + 1}
 
     def validate(state: AgentState) -> dict[str, Any]:
@@ -126,6 +145,7 @@ def build_graph(deps: GraphDeps) -> Any:
         update: dict[str, Any] = {"problem": issue.message, "issues": [*state["issues"], issue]}
         if state["attempts"] >= MAX_ASSESS_ATTEMPTS:
             update["failure"] = f"assessment rejected twice: {issue.message}"
+            update["cause"] = FallbackCause.REJECTED_TWICE
         return update
 
     def after_plan(state: AgentState) -> str:

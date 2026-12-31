@@ -767,4 +767,4 @@ def test_output_error_in_the_graph_falls_back_to_unknown(tmp_path: Path) -> None
     server = FakeOllama([chat_reply("", thinking="...")])
     result = run_graph_with(make_model(server), tmp_path)
     assert result.source is AgentSource.FALLBACK
-    assert result.note == "model unavailable: the model's reply was empty"
+    assert result.note == "unusable model output: the model's reply was empty"
