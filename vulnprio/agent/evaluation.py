@@ -36,7 +36,7 @@ from typing import Any, Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from vulnprio.config import Config
+from vulnprio.config import Config, Provider, agent_config_for
 from vulnprio.models import Component, DataState, Ecosystem, EnrichedFinding, EpssScore, KevEntry
 from vulnprio.parsers.common import normalize_pypi_name
 from vulnprio.scoring import RankedFinding, rank_findings
@@ -522,12 +522,15 @@ async def run_eval(
     config: Config,
     *,
     model_name: str,
+    provider: Provider = Provider.ANTHROPIC,
     live_model: AgentModel | None = None,
     recording_file: Path | None = None,
 ) -> tuple[EvalReport, ModelRecording | None]:
     """Run every case. With ``live_model`` the replies are recorded and returned; otherwise
-    they are replayed from ``recording_file`` (default: recordings/<model>.json)."""
+    they are replayed from ``recording_file`` (default: recordings/<model>.json). The
+    provider picks the timeout and concurrency (config.agent_config_for)."""
     cases = load_cases(directory)
+    agent_config = agent_config_for(config, provider)
     server = ReplayServer.from_cases(cases)
     recorder: RecordingModel | None = None
     replay: ReplayModel | None = None
@@ -557,13 +560,13 @@ async def run_eval(
                 osv=OsvClient(http, cache),
                 nvd=NvdClient(http, cache, limiter=RateLimiter(10_000, 1.0)),
                 http=http,
-                config=config.agent,
+                config=agent_config,
             )
     report = EvalReport(
         model=model.model,
         recorded_at=recorded_at,
         outcomes=tuple(CaseOutcome(c.case, r) for c, r in zip(cases, results, strict=True)),
-        min_precision=config.agent.eval_min_precision,
+        min_precision=agent_config.eval_min_precision,
         prompts_changed=prompts_changed,
         mismatches=tuple(replay.mismatches) if replay else (),
         unrecorded=tuple(server.unrecorded),

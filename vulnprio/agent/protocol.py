@@ -2,8 +2,9 @@
 
 The graph sees the model only through ``AgentModel``: ``plan`` picks the next tool call
 or finishes, ``assess`` returns the assessment as raw JSON for validation. The real
-implementation is ``claude.ClaudeAgentModel``; tests use a scripted fake. Keeping LangChain
-types out of this interface keeps the graph testable offline.
+implementations are ``claude.ClaudeAgentModel`` and ``ollama.OllamaAgentModel`` (built by
+``factory.open_agent_model``); tests use a scripted fake. Keeping LangChain types out of
+this interface keeps the graph testable offline.
 """
 
 from __future__ import annotations
@@ -52,9 +53,21 @@ class AgentModelError(Exception):
     """The model could not be used. The message is safe to log: no key, no prompt."""
 
 
+class AgentOutputError(AgentModelError):
+    """The model answered, but its own output was unusable: a tool call the server could not
+    parse, the output limit reached, or an empty reply. This is a result of the model, not a
+    setup problem. The message is safe to log: it never quotes the output."""
+
+
 class AgentModel(Protocol):
     model: str
 
     async def plan(self, view: AgentView) -> PlanDecision: ...
 
     async def assess(self, view: AgentView) -> str: ...
+
+
+class ClosableAgentModel(AgentModel, Protocol):
+    """A real model: it holds an HTTP client that must be closed."""
+
+    async def aclose(self) -> None: ...

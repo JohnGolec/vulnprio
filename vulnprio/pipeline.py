@@ -14,7 +14,17 @@ from importlib.metadata import version as package_version
 from pathlib import Path
 
 from vulnprio.agent.models import AgentResult, AgentStats, fallback
-from vulnprio.config import API_KEY_ENV_VAR, Config, model_id, nvd_api_key
+from vulnprio.agent.protocol import AgentModelError
+from vulnprio.config import (
+    API_KEY_ENV_VAR,
+    Config,
+    ConfigError,
+    Provider,
+    agent_config_for,
+    model_id,
+    nvd_api_key,
+    resolve_agent_model,
+)
 from vulnprio.diff import split_new
 from vulnprio.enrich import enrich
 from vulnprio.explain import (
@@ -55,6 +65,10 @@ class ScanOptions:
     refresh: bool = False
     agent: bool = False  # research exploit evidence for the top findings (--agent)
     agent_max_steps: int | None = None  # None: [agent] max_steps from the config
+    # The agent's provider and model (--provider, --model). The model None means the
+    # provider's environment variable (see config.resolve_agent_model).
+    provider: Provider = Provider.ANTHROPIC
+    agent_model: str | None = None
 
 
 @dataclass(frozen=True)
@@ -149,6 +163,19 @@ async def scan_input(
     log.info("Ranked: %s", ", ".join(f"{t.label} {counts[t]}" for t in counts))
 
     top = ranked[: options.top]
+    if (
+        top
+        and options.agent
+        and options.use_llm
+        and options.provider is Provider.OLLAMA
+        and os.environ.get(API_KEY_ENV_VAR, "").strip()
+    ):
+        log.info(
+            "--provider ollama covers the agent only: explanations still go to Claude (%s) "
+            "because %s is set. Unset it to keep them on this machine (template text).",
+            model_id(),
+            API_KEY_ENV_VAR,
+        )
     explanations, stats = await _explain(top, config, options)
     agent_results, agent_summary = await _research(top, config, options, cache)
 
@@ -176,7 +203,7 @@ async def _research(
     """Run the research agent on the top findings when --agent is set.
 
     It only adds labels and evidence; tiers and ranks are already final. Every problem
-    (no key, missing extra, any error) leaves the scan running.
+    (no key, no Ollama server, missing extra, any error) leaves the scan running.
     """
     if not options.agent:
         return (), None
@@ -188,18 +215,30 @@ async def _research(
 
     if not options.use_llm:
         return skipped(NOTE_AGENT_NO_LLM)
-    api_key = os.environ.get(API_KEY_ENV_VAR, "").strip()
-    if not api_key:
-        return skipped(NOTE_NO_KEY)
+    provider = options.provider
+    api_key = ""
+    if provider is Provider.ANTHROPIC:  # Ollama needs no key
+        api_key = os.environ.get(API_KEY_ENV_VAR, "").strip()
+        if not api_key:
+            return skipped(NOTE_NO_KEY)
     try:
-        from vulnprio.agent.claude import ClaudeAgentModel
+        model_name = resolve_agent_model(provider, options.agent_model)
+    except ConfigError as exc:
+        return skipped(str(exc))
+    try:
+        from vulnprio.agent.factory import open_agent_model
         from vulnprio.agent.runner import research_findings
     except ImportError:
         return skipped(NOTE_AGENT_NOT_INSTALLED)
     if not top:
-        return (), ReportAgentSummary(ran=True, model=model_id(), max_steps=max_steps)
+        return (), ReportAgentSummary(ran=True, model=model_name, max_steps=max_steps)
 
-    model = ClaudeAgentModel(api_key, model_id(), config.llm)
+    try:
+        model = await open_agent_model(provider, model_name, config, api_key=api_key)
+    except ImportError:
+        return skipped(NOTE_AGENT_NOT_INSTALLED)
+    except AgentModelError as exc:  # Ollama preflight: one clear message, the scan goes on
+        return skipped(f"model not ready: {exc}")
     try:
         async with HttpClient(config.http) as http:
             nvd = NvdClient(http, cache, api_key=nvd_api_key())
@@ -209,7 +248,7 @@ async def _research(
                 osv=OsvClient(http, cache),
                 nvd=nvd,
                 http=http,
-                config=config.agent,
+                config=agent_config_for(config, provider),
                 max_steps=max_steps,
             )
     except Exception as exc:  # the agent must never stop the scan

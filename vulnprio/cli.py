@@ -21,7 +21,15 @@ from typing import Annotated, Any
 import typer
 
 from vulnprio import envfile
-from vulnprio.config import API_KEY_ENV_VAR, Config, ConfigError, load_config, model_id
+from vulnprio.config import (
+    API_KEY_ENV_VAR,
+    Config,
+    ConfigError,
+    Provider,
+    load_config,
+    resolve_agent_model,
+    resolve_provider,
+)
 from vulnprio.parsers import InputError
 from vulnprio.pipeline import ScanOptions
 from vulnprio.pipeline import scan as run_scan
@@ -144,18 +152,43 @@ def scan(
             help="Tool calls allowed per finding with --agent (default: \\[agent] max_steps, 8).",
         ),
     ] = None,
+    provider: Annotated[
+        Provider | None,
+        typer.Option(
+            "--provider",
+            case_sensitive=False,
+            help="Model provider for --agent (default: VULNPRIO_PROVIDER, else anthropic). "
+            "It applies to the agent only: explanations use Claude.",
+        ),
+    ] = None,
+    model: Annotated[
+        str | None,
+        typer.Option(
+            "--model",
+            help="Model for --agent (default: VULNPRIO_MODEL for anthropic, "
+            "VULNPRIO_OLLAMA_MODEL for ollama). It applies to the agent only: explanations "
+            "use VULNPRIO_MODEL.",
+        ),
+    ] = None,
     verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Debug logging.")] = False,
 ) -> None:
     """Scan one SBOM or manifest and write a prioritized vulnerability report."""
     config = _start(verbose, config_path)
     if agent_max_steps is not None and not agent:
         log.warning("--agent-max-steps has no effect without --agent")
+    if (provider is not None or model is not None) and not agent:
+        log.warning("--provider and --model have no effect without --agent")
+    chosen, agent_model = Provider.ANTHROPIC, None
+    if agent:
+        chosen, agent_model = _agent_choice(provider, model)
     options = ScanOptions(
         top=top,
         use_llm=not no_llm,
         refresh=refresh,
         agent=agent,
         agent_max_steps=agent_max_steps,
+        provider=chosen,
+        agent_model=agent_model,
     )
     try:
         report = asyncio.run(run_scan(input_file, config, options, baseline=baseline))
@@ -217,10 +250,27 @@ def eval_agent(
         bool,
         typer.Option(
             "--live",
-            help="Call the model (needs ANTHROPIC_API_KEY), save its replies, then score them. "
-            "The tools still use the recorded fixtures.",
+            help="Call the model (Claude needs ANTHROPIC_API_KEY; Ollama needs a running "
+            "server), save its replies, then score them. The tools still use the recorded "
+            "fixtures.",
         ),
     ] = False,
+    provider: Annotated[
+        Provider | None,
+        typer.Option(
+            "--provider",
+            case_sensitive=False,
+            help="Model provider (default: VULNPRIO_PROVIDER, else anthropic).",
+        ),
+    ] = None,
+    model: Annotated[
+        str | None,
+        typer.Option(
+            "--model",
+            help="Model to score (default: VULNPRIO_MODEL for anthropic, "
+            "VULNPRIO_OLLAMA_MODEL for ollama).",
+        ),
+    ] = None,
     recording: Annotated[
         Path | None,
         typer.Option(
@@ -242,8 +292,8 @@ def eval_agent(
     Needs the optional dependencies: pip install "vulnprio\\[agent]".
     """
     config = _start(verbose, config_path)
+    chosen, model_name = _agent_choice(provider, model)
     try:
-        from vulnprio.agent.claude import ClaudeAgentModel
         from vulnprio.agent.evaluation import (
             EvalError,
             recording_path,
@@ -251,27 +301,34 @@ def eval_agent(
             run_eval,
             save_recording,
         )
+        from vulnprio.agent.factory import open_agent_model
+        from vulnprio.agent.protocol import AgentModelError, ClosableAgentModel
     except ImportError as exc:
         typer.echo(
             'Error: eval-agent needs extra packages: pip install "vulnprio[agent]"', err=True
         )
         raise typer.Exit(EXIT_ERROR) from exc
 
-    model_name = model_id()
-    live_model: ClaudeAgentModel | None = None
-    if live:
+    api_key = ""
+    if live and chosen is Provider.ANTHROPIC:
         api_key = os.environ.get(API_KEY_ENV_VAR, "").strip()
         if not api_key:
             typer.echo(f"Error: --live needs {API_KEY_ENV_VAR}", err=True)
             raise typer.Exit(EXIT_ERROR)
-        live_model = ClaudeAgentModel(api_key, model_name, config.llm)
 
     async def run() -> tuple[Any, Any]:
+        live_model: ClosableAgentModel | None = None
+        if live:
+            try:
+                live_model = await open_agent_model(chosen, model_name, config, api_key=api_key)
+            except AgentModelError as exc:  # e.g. the Ollama preflight failed
+                raise EvalError(f"the model is not ready: {exc}") from None
         try:
             return await run_eval(
                 cases,
                 config,
                 model_name=model_name,
+                provider=chosen,
                 live_model=live_model,
                 recording_file=recording,
             )
@@ -307,6 +364,17 @@ def eval_agent(
 def schema() -> None:
     """Print the JSON Schema of the --format json report."""
     typer.echo(json_schema_text(), nl=False)
+
+
+def _agent_choice(provider: Provider | None, model: str | None) -> tuple[Provider, str]:
+    """The agent's provider and model from the options and the environment; exit 2 when
+    they are invalid (for example ollama with no model)."""
+    try:
+        chosen = resolve_provider(provider)
+        return chosen, resolve_agent_model(chosen, model)
+    except ConfigError as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(EXIT_ERROR) from exc
 
 
 def _start(verbose: bool, config_path: Path | None) -> Config:

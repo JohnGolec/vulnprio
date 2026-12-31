@@ -1,10 +1,12 @@
 """Load vulnprio's own settings from a .env file.
 
-Only the variables vulnprio reads (the Anthropic API key, the model and the optional NVD
-API key) are taken from the file, and a variable already set in the environment always
-wins. Everything else in the file is ignored, so a .env in an untrusted checkout cannot
-set, say, HTTPS_PROXY and route the tool's traffic (including the API key) through
-someone else's server.
+Only the variables vulnprio reads (the Anthropic API key, the provider, the Claude and
+Ollama model names and the optional NVD API key) are taken from the file, and a variable
+already set in the environment always wins. Everything else in the file is ignored, so a
+.env in an untrusted checkout cannot set, say, HTTPS_PROXY and route the tool's traffic
+(including the API key) through someone else's server. For the same reason the Ollama
+server URL is not one of them: it comes from the config file only, so a .env file cannot
+send finding data and tool output to another machine.
 
 Supported syntax: ``KEY=value``, an optional ``export`` prefix, single or double quotes
 around the value, blank lines and ``#`` comments (whole-line, or after an unquoted value).
@@ -18,12 +20,25 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from vulnprio.config import API_KEY_ENV_VAR, MODEL_ENV_VAR, NVD_API_KEY_ENV_VAR
+from vulnprio.config import (
+    API_KEY_ENV_VAR,
+    MODEL_ENV_VAR,
+    NVD_API_KEY_ENV_VAR,
+    OLLAMA_MODEL_ENV_VAR,
+    PROVIDER_ENV_VAR,
+)
 
 log = logging.getLogger(__name__)
 
 DEFAULT_ENV_FILE = Path(".env")
-ALLOWED_VARS = (API_KEY_ENV_VAR, MODEL_ENV_VAR, NVD_API_KEY_ENV_VAR)
+# Never add OLLAMA_HOST or a URL here (see the module docstring).
+ALLOWED_VARS = (
+    API_KEY_ENV_VAR,
+    MODEL_ENV_VAR,
+    PROVIDER_ENV_VAR,
+    OLLAMA_MODEL_ENV_VAR,
+    NVD_API_KEY_ENV_VAR,
+)
 _MAX_ENV_FILE_BYTES = 64 * 1024
 _LINE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$")
 

@@ -9,13 +9,30 @@ from __future__ import annotations
 import os
 import re
 import tomllib
+from enum import StrEnum
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlsplit
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictBool,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
+
+from vulnprio.parsers.common import printable
 
 DEFAULT_MODEL = "claude-opus-5-5"
+# The Claude model: explanations, and the agent with the anthropic provider.
 MODEL_ENV_VAR = "VULNPRIO_MODEL"
+# The agent's provider (anthropic or ollama), and the Ollama model. Each provider has its
+# own model variable, so one name never has to mean two things.
+PROVIDER_ENV_VAR = "VULNPRIO_PROVIDER"
+OLLAMA_MODEL_ENV_VAR = "VULNPRIO_OLLAMA_MODEL"
 API_KEY_ENV_VAR = "ANTHROPIC_API_KEY"
 # Optional. Without it, NVD requests stay under the free rate limit.
 NVD_API_KEY_ENV_VAR = "NVD_API_KEY"
@@ -99,6 +116,73 @@ class AgentConfig(_Section):
         return cleaned
 
 
+class Provider(StrEnum):
+    ANTHROPIC = "anthropic"
+    OLLAMA = "ollama"
+
+
+LOOPBACK_HOSTS = frozenset({"127.0.0.1", "::1", "localhost"})
+
+
+def check_ollama_url(url: str, *, allow_remote: bool) -> str:
+    """Return ``url`` as ``scheme://host[:port]``, or raise ValueError.
+
+    Only http or https, with no credentials, path, query or fragment, and on this machine
+    unless ``allow_remote``.
+    """
+    if any(ch.isspace() or ch in "\\?#" or not ch.isprintable() for ch in url):
+        raise ValueError("base_url must be scheme://host[:port], with no query or fragment")
+    parts = urlsplit(url)
+    try:
+        port = parts.port
+    except ValueError:
+        raise ValueError("base_url has an invalid port") from None
+    if parts.scheme not in ("http", "https"):
+        raise ValueError("base_url must start with http:// or https://")
+    if parts.username is not None or parts.password is not None:
+        raise ValueError("base_url must not contain credentials")
+    if parts.path not in ("", "/"):
+        raise ValueError("base_url must not have a path")
+    host = (parts.hostname or "").lower()
+    if not host:
+        raise ValueError("base_url has no host")
+    if not allow_remote and host not in LOOPBACK_HOSTS:
+        raise ValueError(
+            "base_url must be on this machine (127.0.0.1, ::1 or localhost); "
+            "set allow_remote = true to use another server"
+        )
+    shown = f"[{host}]" if ":" in host else host
+    return f"{parts.scheme}://{shown}" + (f":{port}" if port is not None else "")
+
+
+class OllamaConfig(_Section):
+    # The Ollama server. It is read from the config file only, never from .env or
+    # OLLAMA_HOST: a .env file or environment in an untrusted checkout must not be able to
+    # send finding data and tool output to another machine.
+    base_url: str = "http://127.0.0.1:11434"
+    # Allow a server that is not on this machine, or a cloud model run through the local
+    # server. Either sends the prompts off this machine.
+    allow_remote: bool = False
+    # Context window sent with every request (tokens).
+    num_ctx: int = Field(default=32768, ge=2048, le=1_048_576)
+    # Output budget per request (sent as num_predict); thinking draws from it too.
+    max_output_tokens: int = Field(default=4096, ge=256, le=131_072)
+    temperature: float = Field(default=0.0, ge=0.0, le=2.0)
+    seed: int = Field(default=42, ge=0, le=2**31 - 1)
+    # Unset: the model's default. Otherwise true, false, "low", "medium" or "high".
+    think: StrictBool | Literal["low", "medium", "high"] | None = None
+    # Per model call, in seconds.
+    request_timeout_seconds: float = Field(default=300.0, gt=0, le=3600)
+    # Replace [agent] timeout_seconds and concurrency with --provider ollama.
+    finding_timeout_seconds: float = Field(default=600.0, gt=0, le=3600)
+    concurrency: int = Field(default=1, ge=1, le=10)
+
+    @model_validator(mode="after")
+    def _check_url(self) -> OllamaConfig:
+        check_ollama_url(self.base_url, allow_remote=self.allow_remote)
+        return self
+
+
 class Config(_Section):
     scoring: ScoringConfig = ScoringConfig()
     llm: LLMConfig = LLMConfig()
@@ -106,6 +190,7 @@ class Config(_Section):
     cache: CacheConfig = CacheConfig()
     input: InputConfig = InputConfig()
     agent: AgentConfig = AgentConfig()
+    ollama: OllamaConfig = OllamaConfig()
 
 
 def load_config(path: Path | None = None) -> Config:
@@ -132,6 +217,63 @@ def load_config(path: Path | None = None) -> Config:
 def model_id() -> str:
     """The Claude model to use, from VULNPRIO_MODEL or the default."""
     return os.environ.get(MODEL_ENV_VAR, "").strip() or DEFAULT_MODEL
+
+
+# An Ollama model name: optional host and namespaces, a name and an optional tag, for
+# example gpt-oss:20b or hf.co/user/Repo-GGUF:Q4_K_M.
+_SEGMENT = r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}"
+_TAG = r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}"
+OLLAMA_MODEL_NAME = re.compile(rf"^{_SEGMENT}(?:/{_SEGMENT}){{0,3}}(?::{_TAG})?$")
+
+
+def resolve_provider(cli: Provider | None = None) -> Provider:
+    """--provider, else VULNPRIO_PROVIDER, else anthropic."""
+    if cli is not None:
+        return cli
+    raw = os.environ.get(PROVIDER_ENV_VAR, "").strip().lower()
+    if not raw:
+        return Provider.ANTHROPIC
+    try:
+        return Provider(raw)
+    except ValueError:
+        choices = ", ".join(p.value for p in Provider)
+        raise ConfigError(f"{PROVIDER_ENV_VAR} must be one of: {choices}") from None
+
+
+def resolve_agent_model(provider: Provider, cli: str | None = None) -> str:
+    """The agent's model for ``provider``.
+
+    anthropic: --model, else VULNPRIO_MODEL, else the default Claude model.
+    ollama: --model, else VULNPRIO_OLLAMA_MODEL; there is no default.
+    """
+    name = (cli or "").strip()
+    if provider is Provider.ANTHROPIC:
+        return name or model_id()
+    name = name or os.environ.get(OLLAMA_MODEL_ENV_VAR, "").strip()
+    if not name:
+        raise ConfigError(
+            f"--provider ollama needs a model: pass --model NAME or set {OLLAMA_MODEL_ENV_VAR} "
+            "(for example gpt-oss:20b)"
+        )
+    if not OLLAMA_MODEL_NAME.match(name):
+        raise ConfigError(f"not a valid Ollama model name: {printable(name, 80)}")
+    return name
+
+
+def agent_config_for(config: Config, provider: Provider) -> AgentConfig:
+    """The [agent] settings in effect for ``provider``.
+
+    The [agent] timeout and concurrency suit a hosted API; a local model would time out on
+    most findings, so Ollama uses its own values from [ollama].
+    """
+    if provider is Provider.OLLAMA:
+        return config.agent.model_copy(
+            update={
+                "timeout_seconds": config.ollama.finding_timeout_seconds,
+                "concurrency": config.ollama.concurrency,
+            }
+        )
+    return config.agent
 
 
 def nvd_api_key() -> str | None:

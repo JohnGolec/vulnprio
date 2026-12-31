@@ -22,6 +22,7 @@ from pydantic import SecretStr
 from vulnprio.config import LLMConfig
 from vulnprio.parsers.common import printable
 
+from .messages import research_request
 from .prompts import (
     ASSESS_SYSTEM,
     ASSESSMENT_TOOL,
@@ -125,10 +126,7 @@ def to_messages(view: AgentView, system: str) -> list[BaseMessage]:
     """The finding, then each research step as an assistant tool call and its result."""
     messages: list[BaseMessage] = [
         SystemMessage(system),
-        HumanMessage(
-            "Research public exploit evidence for this finding.\n\n"
-            + json.dumps({"finding": view.finding}, indent=2, ensure_ascii=False)
-        ),
+        HumanMessage(research_request(view)),
     ]
     for turn in view.transcript:
         messages.append(
