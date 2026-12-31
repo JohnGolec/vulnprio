@@ -463,6 +463,34 @@ A second table lists each run's settings: Ollama version, model digest, quantiza
 `num_ctx`, `think`, temperature, seed and hardware. A value a recording doesn't have (for
 example tokens in a recording made before they were recorded) shows as n/a.
 
+Latest comparison ([full table](evals/agent/results/comparison.md)). The two local models ran
+on a MacBook Pro with an M4 Pro and 24 GB, on Ollama 0.40.21, with the default settings above;
+the Claude recording is the one from 2026-12-12.
+
+| Model | Precision | Recall | Assessments rejected once | Fell back to unknown | Seconds per finding (median) | Tokens in / out |
+|---|---|---|---|---|---|---|
+| `claude-opus-5-5` | 1.00 (10/10) | 1.00 (10/10) | 0 | 0 | n/a | n/a |
+| `gpt-oss:20b` (MXFP4) | 1.00 (10/10) | 1.00 (10/10) | 2 (1 schema, 1 consistency) | 0 | 25.5 | 95,648 / 12,566 |
+| `qwen3.5:9b` (nvfp4) | 1.00 (10/10) | 1.00 (10/10) | 1 (consistency) | 3 (bad output) | 31.1 | 114,634 / 15,723 |
+
+- **All three found every exploited case and flagged no "none" case.** Every rejected
+  assessment passed on its retry. No model made an invalid tool call or hit a time or step
+  limit.
+- **`qwen3.5:9b` fell back to `unknown` on three "none" cases** (`go-text-56851`,
+  `go-text-56852`, `qs-110816`). Each time, after its research, it replied with no text and no
+  tool call. These count as correct for "exploit found", since `unknown` is not an exploit
+  label.
+- **`crypto-69248` is the one case where the labels differ in substance.** Its advisory
+  contains a proof-of-concept script. Claude answered `unknown`. Both local models first
+  answered `poc_public`. The rules reject that, because they accept only an NVD `Exploit` tag,
+  an OSV `EVIDENCE` reference or an exploit-db page as an exploit reference. On the retry,
+  both answered `none_found`.
+- **One tool result differs from a live run.** In `qs-110816`, `qwen3.5:9b` asked for the
+  GitHub advisory page. The recorded fixtures don't include that page (the fixture script
+  records at most six pages per case), so the tool reported it unavailable. Its next
+  reply was one of the empty ones. A live run would have fetched the page.
+- The Claude recording predates token and timing data, so those show n/a.
+
 Read the comparison with its limits in mind:
 
 - **20 cases, one run per model.** Temperature 0 and a fixed seed make runs more repeatable,
