@@ -9,7 +9,8 @@ vulnerability (CISA KEV), how likely they are to start in the next 30 days (FIRS
 how bad it would be (CVSS). Plain rules rank the findings. An LLM only writes the explanation,
 and its output is checked against the data before it reaches the report. An optional
 [agent mode](#agent-mode---agent) researches public exploit evidence for the top findings and
-labels it next to the tier, without changing it.
+labels it next to the tier, without changing it. The agent can also run on a
+[local model](#local-models---provider-ollama) served by Ollama.
 
 ## Install and quick start
 
@@ -63,11 +64,21 @@ To scan a container image or a directory, generate an SBOM with [Syft](https://g
 | `--refresh` | off | Ignore cached API data |
 | `--agent` | off | Research exploit evidence for the top findings ([Agent mode](#agent-mode---agent)) |
 | `--agent-max-steps N` | 8 | Tool calls allowed per finding with `--agent` |
+| `--provider anthropic\|ollama` | `anthropic` | Where the agent's model runs ([Local models](#local-models---provider-ollama)) |
+| `--model NAME` | see below | The agent's model. Explanations always use `VULNPRIO_MODEL` |
 | `--verbose` | off | Debug logging (never includes prompts or the API key) |
 
-`vulnprio` reads `ANTHROPIC_API_KEY`, `VULNPRIO_MODEL` and, for `--agent`, the optional
-`NVD_API_KEY` from the environment, and from a `.env` file in the current directory. Only those
-three names are taken from `.env`, and a variable already set in the environment wins.
+`vulnprio` reads these variables from the environment, and from a `.env` file in the current
+directory. Only these five names are taken from `.env`, and a variable already set in the
+environment wins.
+
+| Variable | Used for |
+|---|---|
+| `ANTHROPIC_API_KEY` | Claude: explanations, and the agent with the `anthropic` provider |
+| `VULNPRIO_MODEL` | The Claude model (default `claude-opus-5-5`), for both |
+| `VULNPRIO_PROVIDER` | The agent's provider when `--provider` is not given: `anthropic` (default) or `ollama` |
+| `VULNPRIO_OLLAMA_MODEL` | The Ollama model when `--model` is not given. There is no default |
+| `NVD_API_KEY` | Optional, for `--agent`: a higher NVD rate limit |
 
 ### Exit codes
 
@@ -175,8 +186,9 @@ another interface. Put it behind your own access control before exposing it.
 
 `--agent` adds a research step for the top findings (the same `--top N` that get explanations).
 For each one, an agent built with [LangGraph](https://github.com/langchain-ai/langgraph) and
-Claude looks for public exploit evidence, and the report gets an **exploit maturity** label
-with cited evidence and a confidence:
+Claude, or a [local model](#local-models---provider-ollama), looks for public exploit
+evidence, and the report gets an **exploit maturity** label with cited evidence and a
+confidence:
 
 | Label | Meaning |
 |---|---|
@@ -198,8 +210,9 @@ find, and it stays "Fix soon". Read the label as context. For example, `weaponiz
 tier-2 finding is a reason to look at it sooner.
 
 Without `--agent`, nothing changes. With `--no-llm`, the flag is ignored with a warning. If
-the `[agent]` extra (LangGraph and langchain-anthropic) isn't installed or there is no API
-key, the scan runs without the agent and the report says why. Exit codes are the same either
+the `[agent]` extra (LangGraph and langchain-anthropic) isn't installed, there is no API key
+(for Claude), or the Ollama server or model isn't ready (for a local model), the scan runs
+without the agent and the report says why. Exit codes are the same either
 way.
 
 In the sample run, the 10 findings took 18 tool calls and about 38 model calls (3 to 5 per
@@ -309,6 +322,7 @@ and reference pages, and the model's replies are replayed from a recording.
 ```sh
 vulnprio eval-agent                         # replay offline (CI runs this)
 vulnprio eval-agent --live                  # call the model, save a new recording (~80 calls)
+vulnprio eval-agent --compare               # replay every recording, one row per model (CI too)
 python scripts/record_agent_fixtures.py     # re-record the tool responses (network, no model)
 ```
 
@@ -330,6 +344,134 @@ does and doesn't show:
   `unknown` rather than `none_found`, which counts as correct.
 - The next step is cases with a public proof of concept that are not in KEV, scored against a
   ground truth other than KEV.
+
+### Local models (`--provider ollama`)
+
+The agent can run on an open-weight model served by [Ollama](https://ollama.com) on your own
+machine. It gets the same prompts, tools and guardrails as Claude, and its answers go through
+the same validation: nothing is relaxed for a local model. Claude stays the default, and
+without `--provider ollama` (or `VULNPRIO_PROVIDER=ollama`) nothing changes.
+
+1. Install [Ollama](https://ollama.com/download) 0.12.6 or later, and start it (the desktop
+   app, or `ollama serve`).
+2. Pull a model that supports tool calling:
+
+   ```sh
+   ollama pull gpt-oss:20b
+   ```
+
+3. Run the agent with it. No `ANTHROPIC_API_KEY` is needed:
+
+   ```sh
+   pip install -c requirements-lock.txt -e ".[agent]"
+   vulnprio scan sbom.cdx.json --agent --provider ollama --model gpt-oss:20b
+   vulnprio eval-agent --live --provider ollama --model gpt-oss:20b
+   ```
+
+   `VULNPRIO_PROVIDER=ollama` and `VULNPRIO_OLLAMA_MODEL=gpt-oss:20b` in `.env` do the same
+   without the options. With `--provider ollama` there is no default model: a missing model
+   is an error, and the Claude model name is never used. `vulnprio` never pulls a model.
+
+On `scan`, `--provider` and `--model` apply to the agent only. Explanations still use Claude
+when `ANTHROPIC_API_KEY` is set (the log says so), and template text otherwise.
+
+Before the first finding, `vulnprio` checks the server and the model once. It stops with one
+message when the server is not running, is older than 0.12.6, or the model is not installed
+(with the `ollama pull` command to run), cannot call tools, or is a cloud model. In a scan,
+the agent is then skipped with that note and the rest of the report is written as usual;
+`eval-agent --live` exits 2.
+
+**Memory.** The model's weights and its context window must both fit in memory (GPU memory,
+or RAM on a CPU or Apple silicon). A larger `num_ctx` needs more memory. When the model
+doesn't fit, Ollama fails to load it (`vulnprio` reports "not enough memory") or runs it
+slowly on the CPU. `ollama ps` shows how much memory a loaded model uses, and where it runs.
+Don't lower `num_ctx` too far: the prompt grows with each tool result, and a prompt that
+fills the window is an error rather than being cut.
+
+Settings, in the `[ollama]` section of [config.toml](config.toml):
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `base_url` | `http://127.0.0.1:11434` | The Ollama server. Read from the config file only, never from `.env` or `OLLAMA_HOST` |
+| `allow_remote` | `false` | Allow a server that is not on this machine, or an Ollama cloud model |
+| `num_ctx` | 32768 | Context window sent with every request, in tokens |
+| `max_output_tokens` | 4096 | Output limit per request (`num_predict`); thinking counts toward it |
+| `temperature` | 0.0 | |
+| `seed` | 42 | |
+| `think` | unset | `true`, `false`, `"low"`, `"medium"` or `"high"`. Unset: the model's default. Checked against what the model supports |
+| `request_timeout_seconds` | 300 | Per model call |
+| `finding_timeout_seconds` | 600 | Per finding. Replaces `[agent] timeout_seconds` with Ollama |
+| `concurrency` | 1 | Findings researched at once. Replaces `[agent] concurrency` with Ollama |
+
+The `[agent]` time limit and concurrency (60 seconds, 3 at once) suit a hosted API. A local
+model would time out on most findings, so it has its own.
+
+#### What leaves the machine with `--provider ollama`
+
+- **The model's prompts and replies stay on this machine.** They go only to the Ollama server
+  at `base_url`, which must be on this machine (`127.0.0.1`, `::1` or `localhost`). Ollama can
+  also run cloud models through the local server, so a loopback address alone doesn't prove
+  that data stays local: `vulnprio` also refuses a model whose tag is `cloud` or ends in
+  `-cloud`, or that Ollama reports as remote, before any prompt is sent, and checks every
+  reply again. `allow_remote = true` lifts both rules. Proxy variables are ignored and
+  redirects are not followed, so neither can move this traffic.
+- **The tools still use the network, as with Claude.** The scan contacts OSV (package names
+  and versions), FIRST EPSS (CVE ids) and CISA KEV (a catalog download). The agent's tools
+  contact OSV (advisory ids), NVD (CVE ids) and allowlisted reference sites (the page URLs
+  they fetch).
+- **Explanations go to Claude if `ANTHROPIC_API_KEY` is set**, with the finding data and
+  advisory text, as they do without the agent. Unset the key to keep them local; explanations
+  then use template text. (`--no-llm` also turns the agent off.)
+- **Nothing is logged:** prompts, tool results, replies and the model's thinking are never
+  logged, even with `--verbose`, and LangSmith tracing is forced off.
+
+#### Comparing models
+
+Record one live run per model, then compare the recordings offline:
+
+```sh
+ollama pull gpt-oss:20b
+ollama pull qwen3.5:9b
+vulnprio eval-agent --live --provider ollama --model gpt-oss:20b --hardware "M3 Max, 64 GB"
+vulnprio eval-agent --live --provider ollama --model qwen3.5:9b --hardware "M3 Max, 64 GB"
+vulnprio eval-agent --compare
+```
+
+A recording keeps what the model really did. A tool call the model got wrong, unusable output
+and timeouts are recorded as results, and the replay gives the same outcome. Only a setup
+problem (the server stopped, say) keeps a recording from being saved. Each new recording is
+replayed before it is saved, and it is saved only if the replay gives the same results.
+`--hardware` is stored as you typed it; nothing about the machine is detected.
+
+`--compare` replays every file in [evals/agent/recordings/](evals/agent/recordings/), prints
+one table with a row per model, writes it to
+[evals/agent/results/comparison.md](evals/agent/results/comparison.md), and lists the cases
+where the models disagree. It exits 2 only when a recording is stale or invalid, never because
+of the scores; CI runs it to catch stale recordings. The table shows, per model:
+
+| Column | Meaning |
+|---|---|
+| Precision, recall | For "exploit found", as above |
+| Rejected assessments | By schema, evidence or consistency check |
+| Invalid tool calls | An unknown tool, bad arguments, or a tool call Ollama could not parse |
+| Fell back to unknown | By cause: timeout, step limit, bad output, rejected twice, other |
+| Tool calls per finding | Median |
+| Input and output tokens | The API's own counts. No cost is calculated |
+| Seconds per finding | Median time in model calls, from the live run |
+
+A second table lists each run's settings: Ollama version, model digest, quantization,
+`num_ctx`, `think`, temperature, seed and hardware. A value a recording doesn't have (for
+example tokens in a recording made before they were recorded) shows as n/a.
+
+Read the comparison with its limits in mind:
+
+- **20 cases, one run per model.** Temperature 0 and a fixed seed make runs more repeatable,
+  but not exactly, and one run is one sample. The quantization, Ollama version and hardware
+  can all change the result.
+- **The exploited cases are easy.** The finding data the agent sees already includes KEV
+  status, and every "exploited" case is in KEV. The comparison mostly shows whether a model
+  follows the rules and uses the tools correctly, not how well it finds exploits.
+- **It is not a general ranking of models.** It measures this agent, on these cases.
 
 ## How it works
 
@@ -459,10 +601,11 @@ advice for pre-release fixes.
 
 - **API key:** read from the `ANTHROPIC_API_KEY` environment variable (or `.env`) and never
   logged. `.env` is git-ignored, and [.env.example](.env.example) holds placeholders only.
-  Only `ANTHROPIC_API_KEY`, `VULNPRIO_MODEL` and `NVD_API_KEY` are read from `.env`, so a
-  `.env` in an untrusted checkout can't set, say, `HTTPS_PROXY` and route the tool's traffic
-  elsewhere. The
-  SDK's debug logging, which would include request bodies, is never enabled.
+  Only the five variables listed under [Install and quick start](#install-and-quick-start)
+  are read from `.env`, so a `.env` in an untrusted checkout can't set, say, `HTTPS_PROXY`
+  and route the tool's traffic elsewhere. For the same reason the Ollama server URL comes
+  from the config file only, never from `.env` or `OLLAMA_HOST`. The SDK's debug logging,
+  which would include request bodies, is never enabled.
 - **Untrusted input:** input files and API responses are both treated as untrusted:
   - Input files over 50 MB, binary files and invalid JSON are rejected.
   - Every structure is validated with Pydantic.
@@ -494,7 +637,8 @@ Unknown keys and out-of-range values are rejected.
 | `agent.vendor_domains` | none | Extra domains `fetch_reference` may read |
 | `agent.eval_min_precision` | 0.8 | `eval-agent` precision threshold |
 
-The model is set with `VULNPRIO_MODEL` and defaults to `claude-opus-5-5`.
+The Claude model is set with `VULNPRIO_MODEL` and defaults to `claude-opus-5-5`. The
+`[ollama]` settings are listed under [Local models](#local-models---provider-ollama).
 
 ## JSON output
 
@@ -545,6 +689,7 @@ holds the agent's counts. Version 1.1 added `fixed_version_prerelease` and `summ
 pip install -c requirements-lock.txt -e ".[dev,api,agent]"
 pytest                      # no network: HTTP is mocked with respx, the LLM with fakes
 vulnprio eval-agent         # offline agent eval (recorded tools and model replies)
+vulnprio eval-agent --compare   # replay every recording; fails only on stale recordings
 ruff check . && ruff format --check .
 mypy
 pip-audit --skip-editable
