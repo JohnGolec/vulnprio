@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import shutil
 import time
 from pathlib import Path
@@ -27,6 +28,7 @@ from vulnprio.agent.evaluation import (
     recording_stem,
     replay_differences,
     results_path,
+    run_details,
     run_eval,
     save_recording,
 )
@@ -408,7 +410,9 @@ def test_compare_with_an_invalid_recording_exits_2(tmp_path: Path) -> None:
 
 def test_compare_includes_old_recordings_with_missing_metrics(tmp_path: Path) -> None:
     directory = tmp_path / "eval"
-    shutil.copytree(REAL, directory, ignore=shutil.ignore_patterns("results"))
+    shutil.copytree(REAL, directory, ignore=shutil.ignore_patterns("results", "recordings"))
+    (directory / "recordings").mkdir()
+    shutil.copy(recording_path(REAL, "claude-opus-5-5"), directory / "recordings")
     comparison = asyncio.run(compare_recordings(directory, Config()))
     assert comparison.errors == ()
     (claude,) = comparison.reports
@@ -434,3 +438,28 @@ def test_compare_without_recordings_exits_2(tmp_path: Path) -> None:
     result = compare(make_eval_dir(tmp_path))
     assert result.exit_code == 2
     assert "no recordings in" in result.output
+
+
+@pytest.mark.parametrize(
+    ("digest", "shown"),
+    [
+        ("f38aa0c53da5" + "ab" * 26, "f38aa0c53da5"),  # /api/tags gives the bare hex
+        ("sha256:f38aa0c53da5" + "ab" * 26, "sha256:f38aa0c53da5"),
+        ("not-a-digest", "not-a-digest"),
+    ],
+)
+def test_digests_are_shortened(digest: str, shown: str) -> None:
+    details = dict(run_details(RunInfo(provider=Provider.OLLAMA, model_digest=digest)))
+    assert details["digest"] == shown
+
+
+def test_the_replay_check_does_not_repeat_the_warnings(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    directory = make_eval_dir(tmp_path)
+    live_report, recording = live(directory, Unreliable("local:7b"), FAST_TIMEOUT)
+    caplog.clear()
+    caplog.set_level(logging.INFO)
+    assert asyncio.run(replay_differences(directory, FAST_TIMEOUT, recording, live_report)) == []
+    assert "vulnprio.agent.runner" not in {r.name for r in caplog.records}
+    assert logging.getLogger("vulnprio.agent.runner").level == logging.NOTSET  # restored

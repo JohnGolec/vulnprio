@@ -32,6 +32,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import re
 import statistics
 import tempfile
 import time
@@ -776,8 +777,8 @@ def run_details(run: RunInfo) -> list[tuple[str, str]]:
     ollama = run.provider is Provider.OLLAMA
     think = shown(run.think) if run.think is not None or not ollama else "model default"
     digest = run.model_digest
-    if digest and digest.startswith("sha256:"):
-        digest = digest[: len("sha256:") + 12]
+    if digest and re.fullmatch(r"(sha256:)?[0-9a-f]{64}", digest):
+        digest = digest[: len(digest) - 64 + 12]  # the first 12 hex digits, as Ollama shows
     return [
         ("provider", run.provider.value),
         ("Ollama", shown(run.ollama_version)),
@@ -924,7 +925,16 @@ async def replay_differences(
 ) -> list[str]:
     """Replay a new recording and list the cases whose outcome differs from the live run
     (empty when the recording reproduces the run exactly)."""
-    replayed, _ = await run_eval(directory, config, model_name=recording.model, recording=recording)
+    # The live run already logged each fallback; the replay would repeat every line.
+    runner_log = logging.getLogger("vulnprio.agent.runner")
+    level = runner_log.level
+    runner_log.setLevel(logging.ERROR)
+    try:
+        replayed, _ = await run_eval(
+            directory, config, model_name=recording.model, recording=recording
+        )
+    finally:
+        runner_log.setLevel(level)
     differences = [f"recording mismatch: {m}" for m in replayed.mismatches]
     for ours, theirs in zip(live.outcomes, replayed.outcomes, strict=True):
         if ours.result != theirs.result:
