@@ -60,7 +60,7 @@ max_reference_kb = 2048
 eval_min_precision = 0.8
 
 [ollama]
-# Settings for --agent --provider ollama: a local model served by Ollama.
+# Settings for --provider ollama: explanations and --agent on a local model served by Ollama.
 # The server. Set here only: vulnprio never reads it from .env or OLLAMA_HOST.
 base_url = "http://127.0.0.1:11434"
 # Allow a server that is not on this machine, or an Ollama cloud model. Either one sends

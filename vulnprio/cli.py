@@ -27,7 +27,7 @@ from vulnprio.config import (
     ConfigError,
     Provider,
     load_config,
-    resolve_agent_model,
+    resolve_model,
     resolve_provider,
 )
 from vulnprio.parsers import InputError
@@ -139,8 +139,8 @@ def scan(
         typer.Option(
             "--agent",
             help="Research public exploit evidence for the top findings with an AI agent and "
-            "add an exploit-maturity label. Never changes tiers. Needs ANTHROPIC_API_KEY and "
-            'pip install "vulnprio\\[agent]".',
+            "add an exploit-maturity label. Never changes tiers. Needs ANTHROPIC_API_KEY (or "
+            '--provider ollama) and pip install "vulnprio\\[agent]".',
         ),
     ] = False,
     agent_max_steps: Annotated[
@@ -157,17 +157,16 @@ def scan(
         typer.Option(
             "--provider",
             case_sensitive=False,
-            help="Model provider for --agent (default: VULNPRIO_PROVIDER, else anthropic). "
-            "It applies to the agent only: explanations use Claude.",
+            help="Where the explanations and --agent run: anthropic (Claude) or ollama (a "
+            "local model). Default: VULNPRIO_PROVIDER, else anthropic.",
         ),
     ] = None,
     model: Annotated[
         str | None,
         typer.Option(
             "--model",
-            help="Model for --agent (default: VULNPRIO_MODEL for anthropic, "
-            "VULNPRIO_OLLAMA_MODEL for ollama). It applies to the agent only: explanations "
-            "use VULNPRIO_MODEL.",
+            help="Model for the explanations and --agent (default: VULNPRIO_MODEL for "
+            "anthropic, VULNPRIO_OLLAMA_MODEL for ollama).",
         ),
     ] = None,
     verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Debug logging.")] = False,
@@ -176,11 +175,11 @@ def scan(
     config = _start(verbose, config_path)
     if agent_max_steps is not None and not agent:
         log.warning("--agent-max-steps has no effect without --agent")
-    if (provider is not None or model is not None) and not agent:
-        log.warning("--provider and --model have no effect without --agent")
-    chosen, agent_model = Provider.ANTHROPIC, None
-    if agent:
-        chosen, agent_model = _agent_choice(provider, model)
+    if (provider is not None or model is not None) and no_llm:
+        log.warning("--provider and --model have no effect with --no-llm")
+    chosen, chosen_model = Provider.ANTHROPIC, None
+    if not no_llm:  # the provider and model are only checked when a model will be used
+        chosen, chosen_model = _agent_choice(provider, model)
     options = ScanOptions(
         top=top,
         use_llm=not no_llm,
@@ -188,7 +187,7 @@ def scan(
         agent=agent,
         agent_max_steps=agent_max_steps,
         provider=chosen,
-        agent_model=agent_model,
+        model=chosen_model,
     )
     try:
         report = asyncio.run(run_scan(input_file, config, options, baseline=baseline))
@@ -463,7 +462,7 @@ def _agent_choice(provider: Provider | None, model: str | None) -> tuple[Provide
     they are invalid (for example ollama with no model)."""
     try:
         chosen = resolve_provider(provider)
-        return chosen, resolve_agent_model(chosen, model)
+        return chosen, resolve_model(chosen, model)
     except ConfigError as exc:
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(EXIT_ERROR) from exc

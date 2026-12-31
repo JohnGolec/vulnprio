@@ -29,8 +29,8 @@ from vulnprio.parsers.common import printable
 DEFAULT_MODEL = "claude-opus-5-5"
 # The Claude model: explanations, and the agent with the anthropic provider.
 MODEL_ENV_VAR = "VULNPRIO_MODEL"
-# The agent's provider (anthropic or ollama), and the Ollama model. Each provider has its
-# own model variable, so one name never has to mean two things.
+# The provider for the explanations and the agent (anthropic or ollama), and the Ollama
+# model. Each provider has its own model variable, so one name never has to mean two things.
 PROVIDER_ENV_VAR = "VULNPRIO_PROVIDER"
 OLLAMA_MODEL_ENV_VAR = "VULNPRIO_OLLAMA_MODEL"
 API_KEY_ENV_VAR = "ANTHROPIC_API_KEY"
@@ -240,8 +240,8 @@ def resolve_provider(cli: Provider | None = None) -> Provider:
         raise ConfigError(f"{PROVIDER_ENV_VAR} must be one of: {choices}") from None
 
 
-def resolve_agent_model(provider: Provider, cli: str | None = None) -> str:
-    """The agent's model for ``provider``.
+def resolve_model(provider: Provider, cli: str | None = None) -> str:
+    """The model for ``provider``, used for the explanations and the agent.
 
     anthropic: --model, else VULNPRIO_MODEL, else the default Claude model.
     ollama: --model, else VULNPRIO_OLLAMA_MODEL; there is no default.

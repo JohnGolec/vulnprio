@@ -9,8 +9,8 @@ vulnerability (CISA KEV), how likely they are to start in the next 30 days (FIRS
 how bad it would be (CVSS). Plain rules rank the findings. An LLM only writes the explanation,
 and its output is checked against the data before it reaches the report. An optional
 [agent mode](#agent-mode---agent) researches public exploit evidence for the top findings and
-labels it next to the tier, without changing it. The agent can also run on a
-[local model](#local-models---provider-ollama) served by Ollama.
+labels it next to the tier, without changing it. The explanations and the agent can also run
+on a [local model](#local-models---provider-ollama) served by Ollama.
 
 ## Install and quick start
 
@@ -64,8 +64,8 @@ To scan a container image or a directory, generate an SBOM with [Syft](https://g
 | `--refresh` | off | Ignore cached API data |
 | `--agent` | off | Research exploit evidence for the top findings ([Agent mode](#agent-mode---agent)) |
 | `--agent-max-steps N` | 8 | Tool calls allowed per finding with `--agent` |
-| `--provider anthropic\|ollama` | `anthropic` | Where the agent's model runs ([Local models](#local-models---provider-ollama)) |
-| `--model NAME` | see below | The agent's model. Explanations always use `VULNPRIO_MODEL` |
+| `--provider anthropic\|ollama` | `anthropic` | Where the explanations and the agent run ([Local models](#local-models---provider-ollama)) |
+| `--model NAME` | see below | The model for the explanations and the agent |
 | `--verbose` | off | Debug logging (never includes prompts or the API key) |
 
 `vulnprio` reads these variables from the environment, and from a `.env` file in the current
@@ -74,9 +74,9 @@ environment wins.
 
 | Variable | Used for |
 |---|---|
-| `ANTHROPIC_API_KEY` | Claude: explanations, and the agent with the `anthropic` provider |
-| `VULNPRIO_MODEL` | The Claude model (default `claude-opus-5-5`), for both |
-| `VULNPRIO_PROVIDER` | The agent's provider when `--provider` is not given: `anthropic` (default) or `ollama` |
+| `ANTHROPIC_API_KEY` | Claude, for the explanations and the agent. Not used with `ollama` |
+| `VULNPRIO_MODEL` | The Claude model when `--model` is not given (default `claude-opus-5-5`) |
+| `VULNPRIO_PROVIDER` | The provider when `--provider` is not given: `anthropic` (default) or `ollama` |
 | `VULNPRIO_OLLAMA_MODEL` | The Ollama model when `--model` is not given. There is no default |
 | `NVD_API_KEY` | Optional, for `--agent`: a higher NVD rate limit |
 
@@ -347,24 +347,26 @@ does and doesn't show:
 
 ### Local models (`--provider ollama`)
 
-The agent can run on an open-weight model served by [Ollama](https://ollama.com) on your own
-machine. It gets the same prompts, tools and guardrails as Claude, and its answers go through
-the same validation: nothing is relaxed for a local model. Claude stays the default, and
-without `--provider ollama` (or `VULNPRIO_PROVIDER=ollama`) nothing changes.
+The explanations and the agent can run on an open-weight model served by
+[Ollama](https://ollama.com) on your own machine. The model gets the same prompts, tools and
+guardrails as Claude, and its answers go through the same validation and fact checks, with
+template text when they fail: nothing is relaxed for a local model. Claude stays the default,
+and without `--provider ollama` (or `VULNPRIO_PROVIDER=ollama`) nothing changes.
 
 1. Install [Ollama](https://ollama.com/download) 0.12.6 or later, and start it (the desktop
    app, or `ollama serve`).
-2. Pull a model that supports tool calling:
+2. Pull a model. The agent needs one that supports tool calling:
 
    ```sh
    ollama pull gpt-oss:20b
    ```
 
-3. Run the agent with it. No `ANTHROPIC_API_KEY` is needed:
+3. Run with it. No `ANTHROPIC_API_KEY` is needed:
 
    ```sh
+   vulnprio scan sbom.cdx.json --provider ollama --model gpt-oss:20b           # explanations
    pip install -c requirements-lock.txt -e ".[agent]"
-   vulnprio scan sbom.cdx.json --agent --provider ollama --model gpt-oss:20b
+   vulnprio scan sbom.cdx.json --agent --provider ollama --model gpt-oss:20b   # and the agent
    vulnprio eval-agent --live --provider ollama --model gpt-oss:20b
    ```
 
@@ -372,21 +374,25 @@ without `--provider ollama` (or `VULNPRIO_PROVIDER=ollama`) nothing changes.
    without the options. With `--provider ollama` there is no default model: a missing model
    is an error, and the Claude model name is never used. `vulnprio` never pulls a model.
 
-On `scan`, `--provider` and `--model` apply to the agent only. Explanations still use Claude
-when `ANTHROPIC_API_KEY` is set (the log says so), and template text otherwise.
+`--provider` and `--model` cover both the explanations and the agent, so with
+`--provider ollama` nothing is sent to Claude, even when `ANTHROPIC_API_KEY` is set. The HTTP
+API (`vulnprio serve`) always uses Claude.
 
-Before the first finding, `vulnprio` checks the server and the model once. It stops with one
+Before the model is used, `vulnprio` checks the server and the model once. It stops with one
 message when the server is not running, is older than 0.12.6, or the model is not installed
-(with the `ollama pull` command to run), cannot call tools, or is a cloud model. In a scan,
-the agent is then skipped with that note and the rest of the report is written as usual;
-`eval-agent --live` exits 2.
+(with the `ollama pull` command to run), is a cloud model, or (for the agent) cannot call
+tools. In a scan, the explanations then use template text and the agent is skipped, each with
+that note, and the rest of the report is written as usual; `eval-agent --live` exits 2.
 
 **Memory.** The model's weights and its context window must both fit in memory (GPU memory,
 or RAM on a CPU or Apple silicon). A larger `num_ctx` needs more memory. When the model
 doesn't fit, Ollama fails to load it (`vulnprio` reports "not enough memory") or runs it
 slowly on the CPU. `ollama ps` shows how much memory a loaded model uses, and where it runs.
 Don't lower `num_ctx` too far: the prompt grows with each tool result, and a prompt that
-fills the window is an error rather than being cut.
+fills the window is an error rather than being cut. Explanations are written 10 findings per
+request (`[llm] max_findings_per_request`); if a model's thinking and answer for 10 don't fit
+in `max_output_tokens`, the reply is cut off and those findings get template text. Raise
+`max_output_tokens` or lower `max_findings_per_request`.
 
 Settings, in the `[ollama]` section of [config.toml](config.toml):
 
@@ -408,7 +414,8 @@ model would time out on most findings, so it has its own.
 
 #### What leaves the machine with `--provider ollama`
 
-- **The model's prompts and replies stay on this machine.** They go only to the Ollama server
+- **The model's prompts and replies stay on this machine**, for the explanations and the
+  agent alike. They go only to the Ollama server
   at `base_url`, which must be on this machine (`127.0.0.1`, `::1` or `localhost`). Ollama can
   also run cloud models through the local server, so a loopback address alone doesn't prove
   that data stays local: `vulnprio` also refuses a model whose tag is `cloud` or ends in
@@ -419,9 +426,8 @@ model would time out on most findings, so it has its own.
   and versions), FIRST EPSS (CVE ids) and CISA KEV (a catalog download). The agent's tools
   contact OSV (advisory ids), NVD (CVE ids) and allowlisted reference sites (the page URLs
   they fetch).
-- **Explanations go to Claude if `ANTHROPIC_API_KEY` is set**, with the finding data and
-  advisory text, as they do without the agent. Unset the key to keep them local; explanations
-  then use template text. (`--no-llm` also turns the agent off.)
+- **Nothing goes to Claude**, even when `ANTHROPIC_API_KEY` is set: the explanations use the
+  same local model as the agent.
 - **Nothing is logged:** prompts, tool results, replies and the model's thinking are never
   logged, even with `--verbose`, and LangSmith tracing is forced off.
 
@@ -621,8 +627,9 @@ Latest result for `claude-opus-5-5`: all checks passed on 22 of 22 cases, and 22
 explanations passed validation ([full results](evals/results/claude-opus-5-5.md)). A test
 replays the saved replies on every CI run, so a change to the prompt or cases that isn't
 re-recorded fails the build. The word-matching checks are heuristics, and 22 cases from one run
-is a small sample: treat the score as a regression signal, not a benchmark. Building the eval
-also found a real bug: the fact check read `1.10.1.rc0` as `1.10.1`, so it rejected correct
+is a small sample: treat the score as a regression signal, not a benchmark. This eval runs
+Claude only; it does not cover the local explanations from `--provider ollama`. Building the
+eval also found a real bug: the fact check read `1.10.1.rc0` as `1.10.1`, so it rejected correct
 advice for pre-release fixes.
 
 ## Security
@@ -665,8 +672,9 @@ Unknown keys and out-of-range values are rejected.
 | `agent.vendor_domains` | none | Extra domains `fetch_reference` may read |
 | `agent.eval_min_precision` | 0.8 | `eval-agent` precision threshold |
 
-The Claude model is set with `VULNPRIO_MODEL` and defaults to `claude-opus-5-5`. The
-`[ollama]` settings are listed under [Local models](#local-models---provider-ollama).
+The Claude model is set with `--model` or `VULNPRIO_MODEL` and defaults to
+`claude-opus-5-5`. The `[ollama]` settings are listed under
+[Local models](#local-models---provider-ollama).
 
 ## JSON output
 

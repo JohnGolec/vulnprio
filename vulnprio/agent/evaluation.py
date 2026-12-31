@@ -49,6 +49,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from vulnprio.config import AgentConfig, Config, Provider, agent_config_for
 from vulnprio.explain import finding_key
 from vulnprio.models import Component, DataState, Ecosystem, EnrichedFinding, EpssScore, KevEntry
+from vulnprio.ollama_client import ModelInfo
 from vulnprio.parsers.common import normalize_pypi_name, printable
 from vulnprio.scoring import RankedFinding, rank_findings
 from vulnprio.sources.cache import JsonCache
@@ -59,7 +60,6 @@ from vulnprio.sources.osv import OsvClient, OsvRecord, build_matches
 from vulnprio.sources.ratelimit import RateLimiter
 
 from .models import AgentResult, AgentSource, ExploitMaturity, FallbackCause, IssueKind
-from .ollama import ModelInfo
 from .prompts import ASSESS_SYSTEM, ASSESSMENT_TOOL, PLAN_SYSTEM, tool_schemas
 from .protocol import (
     INVALID_TOOL_CALL_KINDS,

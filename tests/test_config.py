@@ -15,7 +15,7 @@ from vulnprio.config import (
     check_ollama_url,
     load_config,
     model_id,
-    resolve_agent_model,
+    resolve_model,
     resolve_provider,
 )
 
@@ -167,26 +167,26 @@ def test_provider_priority(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_claude_agent_model_priority(monkeypatch: pytest.MonkeyPatch) -> None:
-    assert resolve_agent_model(Provider.ANTHROPIC) == DEFAULT_MODEL
+    assert resolve_model(Provider.ANTHROPIC) == DEFAULT_MODEL
     monkeypatch.setenv("VULNPRIO_MODEL", "claude-sonnet-5-5")
     monkeypatch.setenv("VULNPRIO_OLLAMA_MODEL", "gpt-oss:20b")  # never used for Claude
-    assert resolve_agent_model(Provider.ANTHROPIC) == "claude-sonnet-5-5"
-    assert resolve_agent_model(Provider.ANTHROPIC, "claude-haiku-5-5") == "claude-haiku-5-5"
+    assert resolve_model(Provider.ANTHROPIC) == "claude-sonnet-5-5"
+    assert resolve_model(Provider.ANTHROPIC, "claude-haiku-5-5") == "claude-haiku-5-5"
 
 
 def test_ollama_agent_model_priority(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("VULNPRIO_MODEL", "claude-opus-5-5")  # never used for Ollama
     monkeypatch.setenv("VULNPRIO_OLLAMA_MODEL", "qwen3.5:9b")
-    assert resolve_agent_model(Provider.OLLAMA) == "qwen3.5:9b"
-    assert resolve_agent_model(Provider.OLLAMA, "gpt-oss:20b") == "gpt-oss:20b"
+    assert resolve_model(Provider.OLLAMA) == "qwen3.5:9b"
+    assert resolve_model(Provider.OLLAMA, "gpt-oss:20b") == "gpt-oss:20b"
 
 
 def test_ollama_needs_a_model(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("VULNPRIO_MODEL", "claude-opus-5-5")  # no fallback to the Claude id
     with pytest.raises(ConfigError, match="--provider ollama needs a model"):
-        resolve_agent_model(Provider.OLLAMA)
+        resolve_model(Provider.OLLAMA)
     with pytest.raises(ConfigError, match="not a valid Ollama model name: a\\?b"):
-        resolve_agent_model(Provider.OLLAMA, "a\x1bb")
+        resolve_model(Provider.OLLAMA, "a\x1bb")
 
 
 def test_agent_config_for_ollama() -> None:

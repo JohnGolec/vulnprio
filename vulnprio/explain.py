@@ -9,8 +9,8 @@ Guardrails:
 2. Untrusted advisory text: truncated, stripped of delimiter look-alikes, wrapped in
    marked delimiters, and declared data, never instructions, in the system prompt.
 3. Schema validation: the reply must parse as JSON matching a strict Pydantic schema (the
-   request also asks the API to constrain output to that schema). Invalid output is
-   retried once, then falls back.
+   request also asks the API, or Ollama's ``format``, to constrain output to that schema).
+   Invalid output is retried once, then falls back.
 4. Fact checks: the id must be in the request batch, and the recommended action may name
    no version except the installed version and the known fixed version.
 5. Fallback: rejected, missing or unavailable explanations become template text, labeled.
@@ -30,10 +30,13 @@ from enum import StrEnum
 from typing import Any, Protocol
 
 import anthropic
+import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from vulnprio.config import LLMConfig
+from vulnprio.agent.protocol import AgentModelError
+from vulnprio.config import LLMConfig, OllamaConfig
 from vulnprio.models import Advisory, Ecosystem, VulnMatch
+from vulnprio.ollama_client import OllamaClient
 from vulnprio.parsers.common import printable
 from vulnprio.scoring import RankedFinding, Tier, format_percentile, format_probability
 from vulnprio.sources.versions import is_prerelease
@@ -357,6 +360,49 @@ class AnthropicLLM:
         log.debug("LLM response %s: stop_reason=%s", response._request_id, response.stop_reason)
         text = "".join(block.text for block in response.content if block.type == "text")
         return LLMReply(text=text or None, stop_reason=response.stop_reason)
+
+
+class OllamaLLM:
+    """A local model served by Ollama (``--provider ollama``).
+
+    The reply is constrained to OUTPUT_SCHEMA with Ollama's ``format`` field and then goes
+    through exactly the same checks as Claude's. A reply cut off at the output limit is
+    reported as ``max_tokens`` and an empty one as no text, so both are retried once and
+    then fall back. The HTTP client, preflight and privacy rules are shared with the local
+    agent (vulnprio.ollama_client); its errors become LLMError with the same safe message.
+    """
+
+    def __init__(
+        self,
+        model: str,
+        config: OllamaConfig,
+        *,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> None:
+        try:
+            self._client = OllamaClient(model, config, transport=transport)
+        except AgentModelError as exc:
+            raise LLMError(str(exc)) from None
+        self.model = self._client.model
+
+    async def aclose(self) -> None:
+        await self._client.aclose()
+
+    async def preflight(self) -> None:
+        """Check the server and the model once (tools are not needed). Raises LLMError."""
+        try:
+            await self._client.preflight(require_tools=False)
+        except AgentModelError as exc:
+            raise LLMError(str(exc)) from None
+
+    async def complete(self, system: str, user: str) -> LLMReply:
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        try:
+            reply = await self._client.chat(messages, output_schema=OUTPUT_SCHEMA)
+        except AgentModelError as exc:
+            raise LLMError(str(exc)) from None
+        stop = "max_tokens" if reply.done_reason == "length" else reply.done_reason
+        return LLMReply(text=reply.content.strip() or None, stop_reason=stop)
 
 
 # --- Orchestration ------------------------------------------------------------------------

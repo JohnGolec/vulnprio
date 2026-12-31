@@ -15,18 +15,12 @@ import respx
 
 from tests.agent_helpers import LOG4SHELL_CVE, log4shell, mock_agent_sources, no_sleep
 from tests.test_scoring import rank_one
+from vulnprio import ollama_client
 from vulnprio.agent import ollama
 from vulnprio.agent.claude import to_messages as claude_messages
 from vulnprio.agent.factory import open_agent_model
 from vulnprio.agent.models import AgentResult, AgentSource, ExploitMaturity, IssueKind
-from vulnprio.agent.ollama import (
-    ModelInfo,
-    OllamaAgentModel,
-    check_model_name,
-    is_cloud_name,
-    ollama_tools,
-    to_messages,
-)
+from vulnprio.agent.ollama import OllamaAgentModel, ollama_tools, to_messages
 from vulnprio.agent.prompts import (
     ASSESS_SYSTEM,
     ASSESSMENT_TOOL,
@@ -45,6 +39,7 @@ from vulnprio.agent.protocol import (
 from vulnprio.agent.runner import research_findings
 from vulnprio.agent.tools import KEV_CATALOG_URL, TOOL_OPEN
 from vulnprio.config import Config, HTTPConfig, OllamaConfig, Provider, agent_config_for
+from vulnprio.ollama_client import ModelInfo, check_model_name, is_cloud_name
 from vulnprio.sources.cache import JsonCache
 from vulnprio.sources.http import HttpClient
 from vulnprio.sources.nvd import NvdClient
@@ -632,9 +627,9 @@ def test_client_ignores_proxy_settings_and_redirects(monkeypatch: pytest.MonkeyP
         monkeypatch.setenv(var, "http://proxy.invalid:3128")
     model = OllamaAgentModel(MODEL, OllamaConfig())
     try:
-        assert model._client.trust_env is False
-        assert model._client.follow_redirects is False
-        assert model._client._mounts == {}  # no proxy transport, although the env names one
+        assert model._client._http.trust_env is False
+        assert model._client._http.follow_redirects is False
+        assert model._client._http._mounts == {}  # no proxy transport, although the env names one
     finally:
         asyncio.run(model.aclose())
 
@@ -647,14 +642,14 @@ def test_redirects_are_not_followed() -> None:
 
 
 def test_large_reply_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(ollama, "MAX_REPLY_BYTES", 1024)
+    monkeypatch.setattr(ollama_client, "MAX_REPLY_BYTES", 1024)
     big = chat_reply("x" * 2000)
     with pytest.raises(AgentModelError, match="larger than 1 KB"):
         plan(FakeOllama([big]))
 
 
 def test_large_streamed_reply_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(ollama, "MAX_REPLY_BYTES", 1024)
+    monkeypatch.setattr(ollama_client, "MAX_REPLY_BYTES", 1024)
 
     async def chunks() -> AsyncIterator[bytes]:
         for _ in range(100):

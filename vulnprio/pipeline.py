@@ -21,9 +21,8 @@ from vulnprio.config import (
     ConfigError,
     Provider,
     agent_config_for,
-    model_id,
     nvd_api_key,
-    resolve_agent_model,
+    resolve_model,
 )
 from vulnprio.diff import split_new
 from vulnprio.enrich import enrich
@@ -31,6 +30,8 @@ from vulnprio.explain import (
     AnthropicLLM,
     Explanation,
     ExplanationStats,
+    LLMError,
+    OllamaLLM,
     explain_findings,
     finding_key,
     template_explanations,
@@ -65,10 +66,10 @@ class ScanOptions:
     refresh: bool = False
     agent: bool = False  # research exploit evidence for the top findings (--agent)
     agent_max_steps: int | None = None  # None: [agent] max_steps from the config
-    # The agent's provider and model (--provider, --model). The model None means the
-    # provider's environment variable (see config.resolve_agent_model).
+    # Where the explanations and the agent run (--provider), and the model (--model). The
+    # model None means the provider's environment variable (see config.resolve_model).
     provider: Provider = Provider.ANTHROPIC
-    agent_model: str | None = None
+    model: str | None = None
 
 
 @dataclass(frozen=True)
@@ -163,19 +164,6 @@ async def scan_input(
     log.info("Ranked: %s", ", ".join(f"{t.label} {counts[t]}" for t in counts))
 
     top = ranked[: options.top]
-    if (
-        top
-        and options.agent
-        and options.use_llm
-        and options.provider is Provider.OLLAMA
-        and os.environ.get(API_KEY_ENV_VAR, "").strip()
-    ):
-        log.info(
-            "--provider ollama covers the agent only: explanations still go to Claude (%s) "
-            "because %s is set. Unset it to keep them on this machine (template text).",
-            model_id(),
-            API_KEY_ENV_VAR,
-        )
     explanations, stats = await _explain(top, config, options)
     agent_results, agent_summary = await _research(top, config, options, cache)
 
@@ -222,7 +210,7 @@ async def _research(
         if not api_key:
             return skipped(NOTE_NO_KEY)
     try:
-        model_name = resolve_agent_model(provider, options.agent_model)
+        model_name = resolve_model(provider, options.model)
     except ConfigError as exc:
         return skipped(str(exc))
     try:
@@ -280,12 +268,39 @@ async def _explain(
         return (), ExplanationStats(llm_enabled=options.use_llm)
     if not options.use_llm:
         return template_explanations(top, NOTE_NO_LLM)
+    if options.provider is Provider.OLLAMA:
+        return await _explain_locally(top, config, options)
     api_key = os.environ.get(API_KEY_ENV_VAR, "").strip()
     if not api_key:
         log.warning("%s; using template text (pass --no-llm to silence this)", NOTE_NO_KEY)
         return template_explanations(top, NOTE_NO_KEY)
-    llm = AnthropicLLM(api_key, model_id(), config.llm)
+    llm = AnthropicLLM(api_key, resolve_model(Provider.ANTHROPIC, options.model), config.llm)
     try:
+        return await explain_findings(top, llm, config.llm)
+    finally:
+        await llm.aclose()
+
+
+async def _explain_locally(
+    top: Sequence[RankedFinding], config: Config, options: ScanOptions
+) -> tuple[tuple[Explanation, ...], ExplanationStats]:
+    """Explanations from a local model (--provider ollama): nothing goes to Claude, even
+    with ANTHROPIC_API_KEY set. When the server or the model is not ready, every finding
+    gets template text with the reason, as when the API is unavailable."""
+
+    def unavailable(reason: str) -> tuple[tuple[Explanation, ...], ExplanationStats]:
+        log.warning("LLM unavailable: %s; using template text", reason)
+        return template_explanations(top, f"LLM unavailable: {reason}")
+
+    try:
+        llm = OllamaLLM(resolve_model(Provider.OLLAMA, options.model), config.ollama)
+    except (ConfigError, LLMError) as exc:
+        return unavailable(str(exc))
+    try:
+        try:
+            await llm.preflight()
+        except LLMError as exc:
+            return unavailable(str(exc))
         return await explain_findings(top, llm, config.llm)
     finally:
         await llm.aclose()

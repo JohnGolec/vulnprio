@@ -33,7 +33,6 @@ from vulnprio.agent.evaluation import (
     save_recording,
 )
 from vulnprio.agent.models import AgentSource, FallbackCause
-from vulnprio.agent.ollama import ModelInfo
 from vulnprio.agent.protocol import (
     AgentOutputError,
     AgentView,
@@ -44,6 +43,7 @@ from vulnprio.agent.protocol import (
 )
 from vulnprio.cli import app
 from vulnprio.config import AgentConfig, Config, Provider
+from vulnprio.ollama_client import ModelInfo
 
 LOG4SHELL = "CVE-2021-44228"
 REQUESTS = "CVE-2026-25645"
