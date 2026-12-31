@@ -425,8 +425,8 @@ def test_server_not_running() -> None:
     )
 
 
-def test_read_timeout() -> None:
-    with pytest.raises(AgentModelError, match=r"did not answer within 300s"):
+def test_slow_chat_call_is_a_result() -> None:
+    with pytest.raises(AgentOutputError, match=r"did not answer within 300s"):
         plan(FakeOllama([httpx.ReadTimeout("slow")]))
 
 
@@ -438,8 +438,24 @@ def test_request_timeout_covers_the_whole_call() -> None:
     model = OllamaAgentModel(
         MODEL, OllamaConfig(request_timeout_seconds=0.05), transport=httpx.MockTransport(slow)
     )
-    with pytest.raises(AgentModelError, match=r"did not answer within 0.05s"):
+    with pytest.raises(AgentOutputError, match=r"did not answer within 0.05s"):
         use(model, lambda m: m.plan(VIEW))
+
+
+def test_slow_preflight_is_a_setup_problem() -> None:
+    def slow(_request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("slow")
+
+    model = OllamaAgentModel(MODEL, OllamaConfig(), transport=httpx.MockTransport(slow))
+    with pytest.raises(AgentModelError, match=r"did not answer within 300s") as caught:
+        use(model, lambda m: m.preflight())
+    assert type(caught.value) is AgentModelError
+
+
+def test_connect_timeout_is_a_setup_problem() -> None:
+    with pytest.raises(AgentModelError, match="start it with: ollama serve") as caught:
+        plan(FakeOllama([httpx.ConnectTimeout("no route")]))
+    assert type(caught.value) is AgentModelError
 
 
 # --- Preflight ------------------------------------------------------------------------------
@@ -484,6 +500,27 @@ def test_preflight_model_without_tools() -> None:
     server = FakeOllama(show={"capabilities": ["completion"]})
     with pytest.raises(AgentModelError, match=f"model {MODEL} does not support tool calling"):
         preflight(server)
+
+
+@pytest.mark.parametrize("version", ["0.12.6", "0.12.10", "0.30.0", "1.0.0"])
+def test_preflight_accepts_ollama_0_12_6_or_later(version: str) -> None:
+    preflight(FakeOllama(version={"version": version}))
+
+
+@pytest.mark.parametrize(
+    ("version", "message"),
+    [
+        ("0.12.5", "Ollama 0.12.5 is too old: vulnprio needs 0.12.6 or later"),
+        ("0.12.6-rc1", "Ollama 0.12.6-rc1 is too old"),
+        ("0.0.0", "Ollama 0.0.0 is too old"),  # a source build without a version
+        ("dev\x1b[31m", r"unrecognized version \(dev\?\[31m\)"),
+    ],
+)
+def test_preflight_refuses_older_or_unknown_versions(version: str, message: str) -> None:
+    server = FakeOllama(version={"version": version})
+    with pytest.raises(AgentModelError, match=message):
+        preflight(server)
+    assert server.paths() == ["/api/version"]  # nothing about the model was sent
 
 
 def test_preflight_needs_a_version() -> None:

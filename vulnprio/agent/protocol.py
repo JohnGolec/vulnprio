@@ -54,9 +54,10 @@ class AgentModelError(Exception):
 
 
 class AgentOutputError(AgentModelError):
-    """The model answered, but its own output was unusable: a tool call the server could not
-    parse, the output limit reached, or an empty reply. This is a result of the model, not a
-    setup problem. The message is safe to log: it never quotes the output."""
+    """The model's own output was unusable: a tool call the server could not parse, the
+    output limit reached, an empty reply, or no reply within the per-call timeout. This is a
+    result of the model, not a setup problem. The message is safe to log: it never quotes the
+    output."""
 
 
 class AgentModel(Protocol):

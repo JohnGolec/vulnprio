@@ -8,9 +8,10 @@ then decides. Nothing is repaired or guessed. Every request carries the same opt
 Ollama fails instead of silently dropping the start of the prompt (which holds the
 security rules), and ``think`` only when it is configured.
 
-Before the first finding, ``preflight`` checks the server version, that the model is
-installed and supports tools, that it is not a cloud model, and that the think setting
-fits it.
+Before the first finding, ``preflight`` checks that the server is Ollama 0.12.6 or later
+(the first release that honors ``truncate`` and ``shift``; older servers ignore them and drop
+old messages to fit), that the model is installed and supports tools, that it is not a cloud
+model, and that the think setting fits it.
 
 Privacy and safety:
 - The server must be on this machine unless [ollama] allow_remote is true. So must the
@@ -23,8 +24,9 @@ Privacy and safety:
   thinking is dropped unread. Ollama's error text is used only to classify an error and is
   never shown, because it can quote the model's output.
 
-Errors: AgentOutputError when the model's own output was unusable (a result to score), and
-AgentModelError for everything else (a setup problem). This module uses httpx only: no
+Errors: AgentOutputError when the model's own output was unusable, or a chat call took
+longer than [ollama] request_timeout_seconds (a result to score), and AgentModelError for
+everything else (a setup problem). This module uses httpx only: no
 LangChain, no Ollama SDK.
 """
 
@@ -37,6 +39,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import httpx
+from packaging.version import InvalidVersion, Version
 
 from vulnprio.config import OLLAMA_MODEL_NAME, OllamaConfig, check_ollama_url
 from vulnprio.parsers.common import printable
@@ -57,6 +60,9 @@ from .protocol import (
 # carries the model's template and license, which are rarely over a few hundred KB.
 MAX_REPLY_BYTES = 4 * 1024 * 1024
 CONNECT_TIMEOUT_SECONDS = 10.0
+# The first release whose /api/chat honors truncate and shift (ollama/ollama#12582).
+MIN_OLLAMA_VERSION = Version("0.12.6")
+CHAT_PATH = "/api/chat"
 TOOLS_CAPABILITY = "tools"
 THINKING_CAPABILITY = "thinking"
 
@@ -162,6 +168,7 @@ class OllamaAgentModel:
         version = (await self._call("GET", "/api/version")).get("version")
         if not isinstance(version, str) or not version.strip():
             raise AgentModelError("Ollama's /api/version reply has no version")
+        _check_version(version)
         entry = _find_model(await self._call("GET", "/api/tags"), self.model)
         if entry is None:
             raise AgentModelError(_not_installed(self.model))
@@ -261,13 +268,12 @@ class OllamaAgentModel:
         }
         if c.think is not None:
             body["think"] = c.think
-        data = await self._call("POST", "/api/chat", body)
+        data = await self._call("POST", CHAT_PATH, body)
         self._check_local(data)
         if data.get("done") is not True:
             raise AgentModelError("Ollama's reply is incomplete")
         prompt_tokens = data.get("prompt_eval_count")
-        # A server that ignores truncate drops old messages to fit; a prompt that used the
-        # whole window is the sign of that.
+        # Preflight already requires a server that honors truncate; this is a second check.
         if isinstance(prompt_tokens, int) and prompt_tokens >= c.num_ctx:
             raise self._context_full()
         if data.get("done_reason") == "length":
@@ -296,13 +302,16 @@ class OllamaAgentModel:
                 async with self._client.stream(method, path, json=body) as response:
                     status = response.status_code
                     raw = await _read_limited(response)
-        except (TimeoutError, httpx.TimeoutException):
-            raise AgentModelError(
-                f"Ollama did not answer within {timeout:g}s ([ollama] request_timeout_seconds)"
-            ) from None
-        except httpx.ConnectError:
+        except (httpx.ConnectError, httpx.ConnectTimeout):
             raise AgentModelError(
                 f"cannot connect to Ollama at {self.base_url}; start it with: ollama serve"
+            ) from None
+        except (TimeoutError, httpx.ReadTimeout):
+            # A slow chat call is the model's own result on this machine; a slow preflight
+            # call is a setup problem.
+            error = AgentOutputError if path == CHAT_PATH else AgentModelError
+            raise error(
+                f"Ollama did not answer within {timeout:g}s ([ollama] request_timeout_seconds)"
             ) from None
         except httpx.HTTPError as exc:
             raise AgentModelError(f"HTTP error talking to Ollama ({type(exc).__name__})") from None
@@ -341,6 +350,22 @@ class OllamaAgentModel:
         return AgentModelError(
             f"the prompt filled the context window ({self._config.num_ctx} tokens); "
             "raise [ollama] num_ctx"
+        )
+
+
+def _check_version(version: str) -> None:
+    shown = printable(version, 40)
+    try:
+        parsed = Version(version)
+    except InvalidVersion:
+        raise AgentModelError(
+            f"Ollama reports an unrecognized version ({shown}); vulnprio needs "
+            f"{MIN_OLLAMA_VERSION} or later"
+        ) from None
+    if parsed < MIN_OLLAMA_VERSION:
+        raise AgentModelError(
+            f"Ollama {shown} is too old: vulnprio needs {MIN_OLLAMA_VERSION} or later, which "
+            "refuses an over-long prompt instead of dropping its start; update Ollama"
         )
 
 
