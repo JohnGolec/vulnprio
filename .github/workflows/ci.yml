@@ -50,6 +50,11 @@ jobs:
           VULNPRIO_MODEL: claude-opus-5-5  # selects evals/agent/recordings/<model>.json
         run: vulnprio eval-agent
 
+      - name: Agent model comparison (offline replay)
+        # Replays every recording in evals/agent/recordings/: no network, never Ollama.
+        # Fails only when a recording is stale or invalid; scores never fail this step.
+        run: vulnprio eval-agent --compare
+
       - name: Audit dependencies
         # Audits every installed dependency; vulnprio itself is editable and skipped.
         run: pip-audit --skip-editable

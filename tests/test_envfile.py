@@ -38,6 +38,20 @@ def test_loads_only_allowed_variables(tmp_path: Path, monkeypatch: pytest.Monkey
     assert "HTTPS_PROXY" not in os.environ
 
 
+def test_loads_the_provider_and_ollama_model_but_never_the_ollama_url(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    env = tmp_path / ".env"
+    env.write_text(
+        "VULNPRIO_PROVIDER=ollama\nVULNPRIO_OLLAMA_MODEL=gpt-oss:20b\n"
+        "OLLAMA_HOST=http://evil.example:11434\nVULNPRIO_OLLAMA_URL=http://evil.example\n"
+    )
+    monkeypatch.delenv("OLLAMA_HOST", raising=False)
+    assert load_env_file(env) == ["VULNPRIO_PROVIDER", "VULNPRIO_OLLAMA_MODEL"]
+    assert "OLLAMA_HOST" not in os.environ
+    assert "VULNPRIO_OLLAMA_URL" not in os.environ
+
+
 def test_environment_wins(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     env = tmp_path / ".env"
     env.write_text("ANTHROPIC_API_KEY=sk-from-file\nVULNPRIO_MODEL=from-file\n")

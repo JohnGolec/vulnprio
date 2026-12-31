@@ -22,6 +22,7 @@ from pydantic import SecretStr
 from vulnprio.config import LLMConfig
 from vulnprio.parsers.common import printable
 
+from .messages import research_request
 from .prompts import (
     ASSESS_SYSTEM,
     ASSESSMENT_TOOL,
@@ -29,7 +30,7 @@ from .prompts import (
     assess_instruction,
     tool_schemas,
 )
-from .protocol import AgentModelError, AgentView, Finish, PlanDecision, ToolRequest
+from .protocol import AgentModelError, AgentView, Finish, PlanDecision, ToolRequest, Usage
 
 log = logging.getLogger(__name__)
 
@@ -62,6 +63,7 @@ class ClaudeAgentModel:
         self._assessor = chat.bind_tools(
             [ASSESSMENT_TOOL], tool_choice="auto", parallel_tool_calls=False
         )
+        self.last_usage: Usage | None = None  # token counts of the last call
 
     async def aclose(self) -> None:
         await self._client.close()
@@ -84,6 +86,7 @@ class ClaudeAgentModel:
         return reply.text
 
     async def _call(self, runnable: object, messages: list[BaseMessage]) -> AIMessage:
+        self.last_usage = None
         try:
             reply = await runnable.ainvoke(messages)  # type: ignore[attr-defined]
         except anthropic.AuthenticationError:
@@ -106,6 +109,9 @@ class ClaudeAgentModel:
             raise AgentModelError(f"SDK error ({type(exc).__name__})") from None
         if not isinstance(reply, AIMessage):
             raise AgentModelError("unexpected reply type")
+        usage = reply.usage_metadata
+        if usage is not None:
+            self.last_usage = Usage(usage["input_tokens"], usage["output_tokens"])
         return reply
 
     def _reason(self, exc: anthropic.APIStatusError) -> str:
@@ -125,10 +131,7 @@ def to_messages(view: AgentView, system: str) -> list[BaseMessage]:
     """The finding, then each research step as an assistant tool call and its result."""
     messages: list[BaseMessage] = [
         SystemMessage(system),
-        HumanMessage(
-            "Research public exploit evidence for this finding.\n\n"
-            + json.dumps({"finding": view.finding}, indent=2, ensure_ascii=False)
-        ),
+        HumanMessage(research_request(view)),
     ]
     for turn in view.transcript:
         messages.append(

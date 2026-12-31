@@ -58,3 +58,25 @@ max_reference_chars = 4000
 max_reference_kb = 2048
 # vulnprio eval-agent fails when precision for "exploit found" falls below this.
 eval_min_precision = 0.8
+
+[ollama]
+# Settings for --provider ollama: explanations and --agent on a local model served by Ollama.
+# The server. Set here only: vulnprio never reads it from .env or OLLAMA_HOST.
+base_url = "http://127.0.0.1:11434"
+# Allow a server that is not on this machine, or an Ollama cloud model. Either one sends
+# the prompts off this machine.
+allow_remote = false
+# Context window sent with every request, in tokens. Larger values need more memory.
+num_ctx = 32768
+# Output budget per request (sent as num_predict); thinking draws from it too.
+max_output_tokens = 4096
+temperature = 0.0
+seed = 42
+# Thinking: true, false, "low", "medium" or "high", if the model supports it.
+# Leave it unset to use the model's default.
+# think = "low"
+# Per model call, in seconds.
+request_timeout_seconds = 300
+# With Ollama these replace [agent] timeout_seconds and concurrency, which suit a hosted API.
+finding_timeout_seconds = 600
+concurrency = 1

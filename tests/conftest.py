@@ -27,7 +27,14 @@ def _block_network(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch: pytest.MonkeyPatch) -> None:
     """Keep the developer's real API keys and model choice out of tests."""
-    for name in ("ANTHROPIC_API_KEY", "VULNPRIO_MODEL", "NVD_API_KEY"):
+    names = (
+        "ANTHROPIC_API_KEY",
+        "VULNPRIO_MODEL",
+        "VULNPRIO_PROVIDER",
+        "VULNPRIO_OLLAMA_MODEL",
+        "NVD_API_KEY",
+    )
+    for name in names:
         # setenv first so teardown restores the original state even if a test (or the
         # .env loader) sets the variable later; delenv alone records nothing when unset.
         monkeypatch.setenv(name, "")
